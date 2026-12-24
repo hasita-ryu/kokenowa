@@ -256,6 +256,41 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #daySheet,#mossDialog,#memoDialog,#photoDialog{font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-weight:500}
 #daySheet .record-memo h3,#daySheet .record-memo p,#daySheet .memo-more,#daySheet .moss-link,#daySheet .entry-head .smallbtn,#mossDialog .moss-page-content,#mossDialog .moss-context,#memoDialog .memo-full{font-weight:500}
 #daySheet .record-date span{font-weight:400}
+
+/* Species cards — the same geometric grid as the daily record. */
+#mossDialog{position:fixed;inset:0;margin:auto;width:min(640px,calc(100vw - 24px),calc(100dvh - 24px));max-width:none;max-height:none;height:auto;aspect-ratio:1;padding:0;overflow:hidden;container-type:inline-size;background:var(--paper);border:0;border-radius:0;color:var(--green)}
+#mossDialog[open]{display:block}
+#mossDialog [hidden]{display:none!important}
+.moss-sheet{width:100%;height:100%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));position:relative;overflow:hidden}
+.moss-species-name{grid-area:1/1/4/4;z-index:1;padding:4cqi 2cqi 0 4cqi;align-self:start;min-width:0}
+#mossLatin{font-size:2.8cqi;line-height:1.25;font-style:italic;margin:0 0 1.7cqi;overflow-wrap:anywhere}
+#mossTitle{font:700 var(--moss-name-size,6.8cqi)/1.15 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;letter-spacing:-.04em;margin:0;overflow-wrap:anywhere}
+.moss-species-photo{grid-area:1/4/6/9;border-radius:0 0 0 100%;overflow:hidden;background:#dce6d4;position:relative;display:grid;place-items:center}
+.moss-species-photo img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+#mossPhotoFallback{font-size:3cqi;color:var(--green);text-align:center;padding:1em}
+#mossDialog .moss-close{position:absolute;right:3cqi;top:3cqi;width:7cqi;height:7cqi;min-width:0;min-height:0;padding:1.8cqi;border-radius:50%;display:grid;place-items:center;z-index:4;color:#fff;background:#07583Bda;border:0}
+.moss-close svg{width:100%;height:100%}
+.moss-tiles{grid-area:4/1/6/3;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+.moss-tiles i:nth-child(1){background:#B7D719;border-radius:100% 0 0 0}
+.moss-tiles i:nth-child(2){background:#009E98;border-radius:0 100% 0 0}
+.moss-tiles i:nth-child(3){background:#A01864;border-radius:0 0 0 100%}
+.moss-tiles i:nth-child(4){background:#692A80;border-radius:0 0 100% 0}
+#mossDescription{grid-area:6/1/8/6;margin:0;padding:3cqi 2cqi 0 4cqi;font-size:3.3cqi;line-height:1.65;overflow-wrap:anywhere;color:var(--ink);font-weight:500;align-self:start}
+.moss-leaves{grid-area:6/6/8/9;display:grid;grid-template-columns:repeat(2,1fr);align-items:end;justify-items:stretch;gap:0}
+.moss-leaves i{aspect-ratio:1;border-radius:100% 0 100% 0;background:#B7D719}
+.moss-leaves i+ i{background:#15934D}
+#mossCredits{grid-area:8/1/9/6;color:#59675b;font-size:1.8cqi;line-height:1.35;align-self:end;padding:0 2cqi 3cqi 4cqi;overflow-wrap:anywhere}
+#mossCredits a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+#mossPager{grid-area:8/6/9/9;display:flex;align-items:center;justify-content:flex-end;gap:2cqi;padding:0 3cqi 1cqi 0;white-space:nowrap;font-size:3cqi}
+#mossPager button{width:7cqi;height:7cqi;border-radius:50%;background:var(--green);color:var(--paper);padding:0;display:grid;place-items:center;font:500 4.3cqi/1 sans-serif}
+#mossPager button:disabled{opacity:.24}
+.moss-choice-field{border:0;margin:0;padding:0;min-width:0}
+.moss-choice-field legend{padding:0;margin-bottom:8px;font-weight:600;color:var(--ink)}
+.moss-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px}
+.moss-choice{position:relative;display:flex;align-items:center;gap:7px;border:1px solid var(--border);border-radius:8px;padding:9px 11px;cursor:pointer;line-height:1.35;background:var(--paper);font-size:13px;color:var(--green);overflow-wrap:anywhere}
+.moss-choice:has(input:checked){background:#e1ebd3;border-color:var(--green)}
+.moss-choice input{width:16px;height:16px;margin:0;flex:none;accent-color:var(--green)}
+
 </style>
 </head>
 <body>
@@ -272,7 +307,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="modalhead"><div><h2 id="dayTitle"></h2><div class="date-label" id="dayCount"></div></div><button class="iconbtn" type="button" data-close="dayDialog" data-icon="x" aria-label="閉じる"></button></div>
   <div id="dayRecords"></div>
 </div><div id="puzzleMotion" aria-hidden="true"></div></dialog>
-<dialog id="mossDialog" aria-labelledby="mossTitle"><div class="modalhead"><div><h2 id="mossTitle">使用した苔</h2><div class="date-label" id="mossDate"></div></div><button type="button" class="iconbtn" aria-label="記録に戻る" data-close="mossDialog" data-icon="x"></button></div><div id="mossContent"></div></dialog>
+<dialog id="mossDialog" aria-labelledby="mossTitle">
+  <div id="mossContent" class="moss-sheet">
+    <div class="moss-species-name"><p id="mossLatin"></p><h2 id="mossTitle"></h2></div>
+    <div class="moss-species-photo"><img id="mossImage" alt="" hidden><span id="mossPhotoFallback">写真未登録</span></div>
+    <button type="button" class="moss-close" aria-label="記録に戻る" data-close="mossDialog" data-icon="x"></button>
+    <div class="moss-tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p id="mossDescription"></p>
+    <div class="moss-leaves" aria-hidden="true"><i></i><i></i></div>
+    <div id="mossCredits"></div>
+    <nav id="mossPager" aria-label="苔のページ"><button type="button" id="mossPrev" aria-label="前の苔">←</button><span id="mossPosition" aria-live="polite"></span><button type="button" id="mossNext" aria-label="次の苔">→</button></nav>
+  </div>
+</dialog>
 <dialog id="photoDialog" aria-labelledby="photoTitle"><div class="modalhead"><h2 id="photoTitle">制作写真</h2><button type="button" class="iconbtn" aria-label="記録に戻る" data-close="photoDialog" data-icon="x"></button></div><img class="full-photo" id="fullPhoto" alt="制作写真"><div class="photo-controls"><button type="button" id="photoPrev" aria-label="前の写真">←</button><span id="photoPosition"></span><button type="button" id="photoNext" aria-label="次の写真">→</button></div></dialog>
 <dialog id="memoDialog" aria-labelledby="memoTitle"><div class="modalhead"><div><h2 id="memoTitle">制作メモ</h2><div id="memoDate" class="date-label"></div></div><button type="button" class="iconbtn" data-close="memoDialog" data-icon="x" aria-label="記録に戻る"></button></div><div id="memoFull" class="memo-full"></div></dialog>
 <dialog id="editor" aria-labelledby="editorTitle">
@@ -285,7 +331,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <input id="photo" type="file" accept="image/*" multiple hidden>
     </div>
     <label class="field">制作メモ<textarea id="memo" maxlength="3000" placeholder="今日作った苔テラリウムについて"></textarea></label>
-    <label class="field">使用した苔・植物（任意）<input id="moss" type="text" maxlength="200" placeholder="例：ホウオウゴケ、タマゴケ"></label>
+    <fieldset class="field moss-choice-field"><legend>使用した苔（任意・複数選択可）</legend><div id="mossChoices" class="moss-choices"></div></fieldset>
     <div class="savebar"><button id="deleteRecord" type="button" class="danger" hidden>削除</button><button class="primary" id="saveRecord" type="submit">記録を保存</button></div>
   </form>
 </dialog>
@@ -693,19 +739,39 @@ function openPhotoViewer(photos,i){
 }
 $('photoPrev').onclick=()=>{if(galleryIndex>0){galleryIndex--;renderPhotoViewer()}};
 $('photoNext').onclick=()=>{if(galleryIndex<galleryPhotos.length-1){galleryIndex++;renderPhotoViewer()}};
-function openMossDetail(r){
-  const content=$('mossContent');content.replaceChildren();
-  $('mossDate').textContent=dated(r.date);
-  content.append(el('div','moss-page-content',r.moss||'苔の情報はまだ記録されていません。'));
-  const photos=photosOf(r);
-  if(photos.length){
-    content.append(el('p','moss-context','制作写真'));
-    const grid=el('div','photo-grid'+(photos.length===1?' single':''));
-    photos.forEach((src,i)=>{const b=el('button');b.type='button';b.setAttribute('aria-label','制作写真 '+(i+1)+' を拡大');b.style.padding='0';b.onclick=()=>openPhotoViewer(photos,i);b.append(photoImage(src,i));grid.append(b)});
-    content.append(grid)
-  }
-  if(!$('mossDialog').open)$('mossDialog').showModal()
+const mossCatalog=[["fissidens","ホウオウゴケ","Fissidens nobilis","鳥の羽のように葉が左右に並ぶ苔。渓流沿いの湿った岩や斜面に生育する。","Fissidens_nobilis_-_National_Museum_of_Nature_and_Science,_Tokyo_-_DSC06825.JPG","Daderot","CC0 1.0","標本写真"],["bartramia","タマゴケ","Bartramia pomiformis","細い葉が密集して丸みのある群落をつくる。球形の胞子嚢が特徴で、湿った土や岩に生育する。","Bartramia_pomiformis_(b,_152752-482425)_8589.JPG","HermannSchachner","CC0 1.0"],["pyrrhobryum","ヒノキゴケ","Pyrrhobryum dozyanum","細長い葉が茎を包み、小さな針葉樹のように見える。湿った林内の地面などに生育する。","Pyrrhobryum_dozyanum.jpg","Show ryu","CC BY-SA 3.0"],["hypnum","ハイゴケ","Hypnum plumaeforme","地面を這うように枝を伸ばして広がる苔。林内の地面や岩などを覆う緑のじゅうたんをつくる。","Hypnum_plumaeforme.JPG","Imuzak","Public domain"],["plagiomnium","コツボゴケ","Plagiomnium acutum","丸みのある葉が特徴で、湿ったときは葉が広がる。湿り気のある林内の地面などに生育する。","Plagiomnium_acutum.jpg","Show ryu","CC BY-SA 3.0"],["leucobryum","ホソバオキナゴケ","Leucobryum juniperoideum","白緑色の細い葉が集まってクッション状の群落をつくる。林内の地面や樹木の根元に見られる。","Leucobryum_juniperoideum_(a,_143222-475506)_1261.JPG","HermannSchachner","CC0 1.0"],["bryum","ギンゴケ","Bryum argenteum","葉の先が白っぽく、銀緑色に見える小さな苔。街中の石垣や舗装の隙間でも見られる。","Bryum_argenteum,_silvergreen_bryum_moss_or_silvery_thread_moss_on_dark_moist_ground.jpg","Leo219","CC BY-SA 4.0"],["pogonatum","コスギゴケ","Pogonatum inflexum","細い葉が茎を取り囲み、上から見ると小さな星のように見える。土の斜面などに生育する。","Pogonatum_inflexum.jpg","Show ryu","CC BY-SA 3.0"],["polytrichum","ウマスギゴケ","Polytrichum commune","直立する茎に細長い葉がつく大型の苔。湿った地面にまとまって生育する。","Polytrichum_commune_.jpg","Hans Hillewaert","CC BY-SA 4.0"]].map(([id,name,latin,description,file,author,license,note])=>({id,name,latin,description,file,author,license,note}));
+const mossAliases={'鳳凰ゴケ':'ホウオウゴケ','鳳凰ごけ':'ホウオウゴケ','たまコケ':'タマゴケ','タマコケ':'タマゴケ'};
+function parseMoss(value){return [...new Set(String(value||'').split(/[、,，;；\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>Object.hasOwn(mossAliases,s)?mossAliases[s]:s))]}
+function renderMossChoices(value){
+  const selected=parseMoss(value), known=mossCatalog.map(m=>m.name), names=[...known,'種類不明',...selected.filter(v=>!known.includes(v)&&v!=='種類不明')];
+  $('mossChoices').replaceChildren(...names.map(name=>{
+    const label=el('label','moss-choice'), input=el('input');input.type='checkbox';input.name='mossChoice';input.value=name;input.checked=selected.includes(name);
+    label.append(input,el('span','',name));return label;
+  }));
 }
+function selectedMoss(){return Array.from($('mossChoices').querySelectorAll('input:checked'),input=>input.value)}
+let mossPages=[],mossIndex=0;
+function mossLicenseUrl(license){if(license==='CC0 1.0')return 'https://creativecommons.org/publicdomain/zero/1.0/';if(license.startsWith('CC BY-SA '))return 'https://creativecommons.org/licenses/by-sa/'+license.split(' ').pop()+'/';return null}
+function mossCreditLink(title,href){const a=el('a','',title);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a}
+function renderMossPage(){
+  const name=mossPages[mossIndex]||'未登録',m=mossCatalog.find(item=>item.name===name),title=$('mossTitle'),image=$('mossImage'),fallback=$('mossPhotoFallback'),credits=$('mossCredits');
+  title.textContent=name;title.style.setProperty('--moss-name-size',name.length>10?'3.6cqi':name.length>7?'4.6cqi':name.length>5?'5.5cqi':'6.8cqi');
+  $('mossLatin').textContent=m?.latin||'';$('mossLatin').hidden=!m;
+  $('mossDescription').textContent=m?.description||(mossPages.length?'この苔の写真・説明はまだ登録されていません。':'使用した苔はまだ記録されていません。');
+  image.hidden=true;image.removeAttribute('src');fallback.hidden=false;fallback.textContent=m?'写真を読み込み中…':'写真未登録';
+  credits.replaceChildren();
+  if(m){
+    image.alt=m.name+(m.note?'（'+m.note+'）':'の写真');image.onload=()=>{image.hidden=false;fallback.hidden=true};image.onerror=()=>{image.hidden=true;fallback.hidden=false;fallback.textContent='写真を読み込めません'};
+    image.src='assets/moss/'+m.id+'.jpg';
+    credits.append(mossCreditLink(m.author,'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(m.file)),document.createTextNode(' · '));
+    const license=mossLicenseUrl(m.license);credits.append(license?mossCreditLink(m.license,license):document.createTextNode(m.license),document.createTextNode(' / '),mossCreditLink('Wikimedia Commons','https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(m.file)),document.createTextNode('（'+(m.note?m.note+'・':'')+'表示時にトリミング）'));
+  }
+  $('mossPager').hidden=mossPages.length<2;$('mossPosition').textContent=(mossIndex+1)+' / '+mossPages.length;$('mossPrev').disabled=mossIndex===0;$('mossNext').disabled=mossIndex>=mossPages.length-1;
+}
+function moveMoss(delta){const next=mossIndex+delta;if(next>=0&&next<mossPages.length){mossIndex=next;renderMossPage()}}
+$('mossPrev').onclick=()=>moveMoss(-1);$('mossNext').onclick=()=>moveMoss(1);
+$('mossDialog').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();moveMoss(e.key==='ArrowLeft'?-1:1)}});
+function openMossDetail(r){mossPages=parseMoss(r.moss);mossIndex=0;renderMossPage();if(!$('mossDialog').open)$('mossDialog').showModal()}
 function recordHero(date,photos){
   const hero=el('div','record-hero'),d=fromKey(date);
   const makeImage=(cls,idx)=>{
@@ -790,7 +856,7 @@ function openEditor(date,r=null){
   if($('dayDialog').open)$('dayDialog').close();
   editing=r;photoData=[...photosOf(r)];$('editorTitle').textContent=r?'制作記録を編集':'制作記録を追加';
   $('dateInput').value=date;$('dateInput').max=todayKey();
-  $('moss').value=r?.moss||'';$('memo').value=r?.memo||'';$('photo').value='';
+  renderMossChoices(r?.moss||'');$('memo').value=r?.memo||'';$('photo').value='';
   $('deleteRecord').hidden=!r;updatePreview();$('editor').showModal()
 }
 function returnToDay(){if(busy)return;let d=editing?.date||selected;$('editor').close();openDay(d)}
@@ -808,7 +874,7 @@ $('photo').onchange=async()=>{
 $('recordForm').onsubmit=async e=>{
   e.preventDefault();if(busy||!isAdmin)return;
   let date=$('dateInput').value;if(date>todayKey()){toast('今日以前の日付を選んでください');return}
-  let rec={id:editing?.id||crypto.randomUUID?.()||String(Date.now())+'-'+Math.random(),date,moss:$('moss').value.trim(),memo:$('memo').value.trim(),photos:[...photoData],created:editing?.created||Date.now(),updated:Date.now()};
+  let rec={id:editing?.id||crypto.randomUUID?.()||String(Date.now())+'-'+Math.random(),date,moss:selectedMoss().join('、'),memo:$('memo').value.trim(),photos:[...photoData],created:editing?.created||Date.now(),updated:Date.now()};
   busy=true;$('saveRecord').disabled=true;$('deleteRecord').disabled=true;
   try{await store.write([rec]);records=await store.all();selected=date;month=new Date(fromKey(date).getFullYear(),fromKey(date).getMonth(),1);$('editor').close();render();openDay(date,rec.id);toast('記録を保存しました')}
   catch(e){toast('保存できませんでした。通信状態と編集権限を確認してください')}
