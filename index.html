@@ -215,7 +215,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .day-record .entry-head{position:absolute;z-index:3;top:15cqi;right:2.5cqi;margin:0}
 .day-record .entry-head .smallbtn{background:var(--record-surface);border-color:transparent;min-height:30px;padding:3px 10px}
 #daySheet>.day-add{margin:0;border-radius:0;background:var(--green);min-height:38px;padding:8px 12px;font-size:12px}
-#dayRecords .empty-record{display:flex;flex-direction:column;justify-content:center}
+#dayRecords .empty-record{justify-content:stretch}
 #dayRecords .empty-record .record-memo{flex:1;display:grid;place-items:center;min-height:25cqi;color:var(--muted)}
 #dayRecords .empty-record .record-memo p{font-size:clamp(12px,2.66cqi,17px)}
 #mossDialog,#photoDialog{background:var(--paper);border:0;border-radius:0;width:min(640px,calc(100% - 24px));padding:24px}
@@ -229,9 +229,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
 /* A daily card always occupies exactly one square; no internal scrolling. */
-#dayRecords{display:grid;grid-template-rows:minmax(0,1fr);overflow:hidden;overscroll-behavior:none}
-#dayRecords>.day-record{height:100%;min-height:0;display:grid;grid-template-rows:minmax(0,5fr) minmax(0,2fr) minmax(0,1fr);overflow:hidden}
-#dayRecords>.day-record .record-hero{height:100%;min-height:0;aspect-ratio:auto}
+#dayRecords{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden;overscroll-behavior:none}
+#dayRecords>.day-record{width:100%;height:100%;min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,5fr) minmax(0,2fr) minmax(0,1fr);justify-content:stretch;justify-items:stretch;overflow:hidden}
+#dayRecords>.day-record .record-hero{grid-column:1;grid-row:1;width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:auto}
 #dayRecords>.day-record .record-memo{min-height:0;height:100%;display:flex;flex-direction:column;overflow:hidden;padding:2.1cqi 3.75cqi 1.5cqi}
 .record-memo .memo-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;margin-bottom:1.3cqi;min-height:0}
 .record-memo .memo-heading h3{margin:0;line-height:1.35}
@@ -241,7 +241,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #dayRecords>.day-record .record-footer{min-height:0;height:100%;overflow:hidden;align-items:center}
 .record-footer .moss-link{min-height:0;height:100%;height:min(44px,100%);padding:0 2.5cqi}
 .record-footer .fm1,.record-footer .fm2,.record-footer .fm3{height:100%;width:100%;aspect-ratio:1}
-#dayRecords>.empty-record .record-memo{grid-row:2/4;display:grid;place-items:center}
+#dayRecords>.empty-record .record-memo{grid-area:2/1/4/2;width:100%;display:grid;place-items:center}
 .record-pager{position:absolute;left:12.5%;bottom:1.8%;width:25%;height:9%;display:flex;align-items:center;justify-content:space-evenly;gap:2px;color:var(--green);font:700 clamp(10px,2.1cqi,14px)/1 Jost,system-ui,sans-serif;z-index:3;background:var(--paper)}
 .record-pager button{display:grid;place-items:center;padding:0;width:30%;height:100%;border-radius:50%;background:var(--record-surface);font-size:clamp(12px,2.7cqi,18px)}
 .record-pager button:disabled{opacity:.35}
