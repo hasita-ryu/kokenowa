@@ -1,0 +1,1 @@
+const cloud = supabase.createClient("https://tlsjapczbbeoajxrkneh.supabase.co","sb_publishable_p1trv9wld9jhqDNBJpfsKQ_p93SxwdQ",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
