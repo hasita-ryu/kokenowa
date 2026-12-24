@@ -264,6 +264,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .moss-sheet{width:100%;height:100%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));position:relative;overflow:hidden}
 .moss-species-name{grid-area:1/1/4/4;z-index:1;padding:4cqi 2cqi 0 4cqi;align-self:start;min-width:0}
 #mossLatin{font-size:2.8cqi;line-height:1.25;font-style:italic;margin:0 0 1.7cqi;overflow-wrap:anywhere}
+#mossPhotoNote{font-size:2.4cqi;line-height:1.35;margin:1.4cqi 0 0;color:#59675b}
 #mossTitle{font:700 var(--moss-name-size,6.8cqi)/1.15 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;letter-spacing:-.04em;margin:0;overflow-wrap:anywhere}
 .moss-species-photo{grid-area:1/4/6/9;border-radius:0 0 0 100%;overflow:hidden;background:#dce6d4;position:relative;display:grid;place-items:center}
 .moss-species-photo img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
@@ -309,7 +310,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div><div id="puzzleMotion" aria-hidden="true"></div></dialog>
 <dialog id="mossDialog" aria-labelledby="mossTitle">
   <div id="mossContent" class="moss-sheet">
-    <div class="moss-species-name"><p id="mossLatin"></p><h2 id="mossTitle"></h2></div>
+    <div class="moss-species-name"><p id="mossLatin"></p><h2 id="mossTitle"></h2><p id="mossPhotoNote" hidden></p></div>
     <div class="moss-species-photo"><img id="mossImage" alt="" hidden><span id="mossPhotoFallback">写真未登録</span></div>
     <button type="button" class="moss-close" aria-label="記録に戻る" data-close="mossDialog" data-icon="x"></button>
     <div class="moss-tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -739,7 +740,7 @@ function openPhotoViewer(photos,i){
 }
 $('photoPrev').onclick=()=>{if(galleryIndex>0){galleryIndex--;renderPhotoViewer()}};
 $('photoNext').onclick=()=>{if(galleryIndex<galleryPhotos.length-1){galleryIndex++;renderPhotoViewer()}};
-const mossCatalog=[["fissidens","ホウオウゴケ","Fissidens nobilis","鳥の羽のように葉が左右に並ぶ苔。渓流沿いの湿った岩や斜面に生育する。","Fissidens_nobilis_-_National_Museum_of_Nature_and_Science,_Tokyo_-_DSC06825.JPG","Daderot","CC0 1.0","標本写真"],["bartramia","タマゴケ","Bartramia pomiformis","細い葉が密集して丸みのある群落をつくる。球形の胞子嚢が特徴で、湿った土や岩に生育する。","Bartramia_pomiformis_(b,_152752-482425)_8589.JPG","HermannSchachner","CC0 1.0"],["pyrrhobryum","ヒノキゴケ","Pyrrhobryum dozyanum","細長い葉が茎を包み、小さな針葉樹のように見える。湿った林内の地面などに生育する。","Pyrrhobryum_dozyanum.jpg","Show ryu","CC BY-SA 3.0"],["hypnum","ハイゴケ","Hypnum plumaeforme","地面を這うように枝を伸ばして広がる苔。林内の地面や岩などを覆う緑のじゅうたんをつくる。","Hypnum_plumaeforme.JPG","Imuzak","Public domain"],["plagiomnium","コツボゴケ","Plagiomnium acutum","丸みのある葉が特徴で、湿ったときは葉が広がる。湿り気のある林内の地面などに生育する。","Plagiomnium_acutum.jpg","Show ryu","CC BY-SA 3.0"],["leucobryum","ホソバオキナゴケ","Leucobryum juniperoideum","白緑色の細い葉が集まってクッション状の群落をつくる。林内の地面や樹木の根元に見られる。","Leucobryum_juniperoideum_(a,_143222-475506)_1261.JPG","HermannSchachner","CC0 1.0"],["bryum","ギンゴケ","Bryum argenteum","葉の先が白っぽく、銀緑色に見える小さな苔。街中の石垣や舗装の隙間でも見られる。","Bryum_argenteum,_silvergreen_bryum_moss_or_silvery_thread_moss_on_dark_moist_ground.jpg","Leo219","CC BY-SA 4.0"],["pogonatum","コスギゴケ","Pogonatum inflexum","細い葉が茎を取り囲み、上から見ると小さな星のように見える。土の斜面などに生育する。","Pogonatum_inflexum.jpg","Show ryu","CC BY-SA 3.0"],["polytrichum","ウマスギゴケ","Polytrichum commune","直立する茎に細長い葉がつく大型の苔。湿った地面にまとまって生育する。","Polytrichum_commune_.jpg","Hans Hillewaert","CC BY-SA 4.0"]].map(([id,name,latin,description,file,author,license,note])=>({id,name,latin,description,file,author,license,note}));
+const mossCatalog=[["fissidens","ホウオウゴケ","Fissidens nobilis","鳥の羽のように葉が左右に並ぶ苔。渓流沿いの湿った岩や斜面に生育する。","","agnestrekker","CC0 1.0","同定未確定の参考写真","https://www.inaturalist.org/photos/347317518","fissidens-natural.jpg"],["bartramia","タマゴケ","Bartramia pomiformis","細い葉が密集して丸みのある群落をつくる。球形の胞子嚢が特徴で、湿った土や岩に生育する。","Bartramia_pomiformis_(b,_152752-482425)_8589.JPG","HermannSchachner","CC0 1.0"],["pyrrhobryum","ヒノキゴケ","Pyrrhobryum dozyanum","細長い葉が茎を包み、小さな針葉樹のように見える。湿った林内の地面などに生育する。","Pyrrhobryum_dozyanum.jpg","Show ryu","CC BY-SA 3.0"],["hypnum","ハイゴケ","Hypnum plumaeforme","地面を這うように枝を伸ばして広がる苔。林内の地面や岩などを覆う緑のじゅうたんをつくる。","","damienxw","CC0 1.0","","https://www.inaturalist.org/photos/626258222","hypnum-natural.jpg"],["plagiomnium","コツボゴケ","Plagiomnium acutum","丸みのある葉が特徴で、湿ったときは葉が広がる。湿り気のある林内の地面などに生育する。","Plagiomnium_acutum.jpg","Show ryu","CC BY-SA 3.0"],["leucobryum","ホソバオキナゴケ","Leucobryum juniperoideum","白緑色の細い葉が集まってクッション状の群落をつくる。林内の地面や樹木の根元に見られる。","Leucobryum_juniperoideum_(a,_143222-475506)_1261.JPG","HermannSchachner","CC0 1.0"],["bryum","ギンゴケ","Bryum argenteum","葉の先が白っぽく、銀緑色に見える小さな苔。街中の石垣や舗装の隙間でも見られる。","Bryum_argenteum,_silvergreen_bryum_moss_or_silvery_thread_moss_on_dark_moist_ground.jpg","Leo219","CC BY-SA 4.0"],["pogonatum","コスギゴケ","Pogonatum inflexum","細い葉が茎を取り囲み、上から見ると小さな星のように見える。土の斜面などに生育する。","","harum.koh","CC BY-SA","","https://www.inaturalist.org/photos/2707143","pogonatum-natural.jpg"],["polytrichum","ウマスギゴケ","Polytrichum commune","直立する茎に細長い葉がつく大型の苔。湿った地面にまとまって生育する。","Polytrichum_commune_.jpg","Hans Hillewaert","CC BY-SA 4.0"]].map(([id,name,latin,description,file,author,license,note,source,asset])=>({id,name,latin,description,file,author,license,note,source,asset}));
 const mossAliases={'鳳凰ゴケ':'ホウオウゴケ','鳳凰ごけ':'ホウオウゴケ','たまコケ':'タマゴケ','タマコケ':'タマゴケ'};
 function parseMoss(value){return [...new Set(String(value||'').split(/[、,，;；\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>Object.hasOwn(mossAliases,s)?mossAliases[s]:s))]}
 function renderMossChoices(value){
@@ -757,14 +758,16 @@ function renderMossPage(){
   const name=mossPages[mossIndex]||'未登録',m=mossCatalog.find(item=>item.name===name),title=$('mossTitle'),image=$('mossImage'),fallback=$('mossPhotoFallback'),credits=$('mossCredits');
   title.textContent=name;title.style.setProperty('--moss-name-size',Math.min(6.8,30/Math.min(8,Math.max(1,name.length)))+'cqi');
   $('mossLatin').textContent=m?.latin||'';$('mossLatin').hidden=!m;
+  $('mossPhotoNote').textContent=m?.note==='同定未確定の参考写真'?'写真：同定未確定':'';$('mossPhotoNote').hidden=m?.note!=='同定未確定の参考写真';
   $('mossDescription').textContent=m?.description||(mossPages.length?'この苔の写真・説明はまだ登録されていません。':'使用した苔はまだ記録されていません。');
   image.hidden=true;image.removeAttribute('src');fallback.hidden=false;fallback.textContent=m?'写真を読み込み中…':'写真未登録';
   credits.replaceChildren();
   if(m){
     image.alt=m.name+(m.note?'（'+m.note+'）':'の写真');image.onload=()=>{image.hidden=false;fallback.hidden=true};image.onerror=()=>{image.hidden=true;fallback.hidden=false;fallback.textContent='写真を読み込めません'};
-    image.src='assets/moss/'+m.id+'.jpg';
-    credits.append(mossCreditLink(m.author,'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(m.file)),document.createTextNode(' · '));
-    const license=mossLicenseUrl(m.license);credits.append(license?mossCreditLink(m.license,license):document.createTextNode(m.license),document.createTextNode(' / '),mossCreditLink('Wikimedia Commons','https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(m.file)),document.createTextNode('（'+(m.note?m.note+'・':'')+'表示時にトリミング）'));
+    image.src='assets/moss/'+(m.asset||m.id+'.jpg');
+    const source=m.source||'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(m.file);
+    credits.append(mossCreditLink(m.author,source),document.createTextNode(' · '));
+    const license=mossLicenseUrl(m.license)||(m.source?source:null);credits.append(license?mossCreditLink(m.license,license):document.createTextNode(m.license),document.createTextNode(' / '),mossCreditLink(m.source?'iNaturalist':'Wikimedia Commons',source),document.createTextNode('（'+(m.note?m.note+'・':'')+'表示時にトリミング）'));
   }
   $('mossPager').hidden=mossPages.length<2;$('mossPosition').textContent=(mossIndex+1)+' / '+mossPages.length;$('mossPrev').disabled=mossIndex===0;$('mossNext').disabled=mossIndex>=mossPages.length-1;
 }
