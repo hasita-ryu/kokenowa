@@ -726,7 +726,7 @@ function makeMemo(r){
     copy.style.webkitLineClamp='unset';
     const lh=parseFloat(getComputedStyle(copy).lineHeight)||20;
     const lines=Math.max(1,Math.floor((copy.clientHeight+0.5)/lh));
-    const exceeds=copy.scrollHeight>lines*lh+1;
+    const exceeds=copy.scrollHeight>copy.clientHeight+1;
     copy.style.webkitLineClamp=exceeds?String(lines):'unset';
     more.hidden=!exceeds||!r.memo;
   };
