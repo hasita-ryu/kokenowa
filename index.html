@@ -168,6 +168,64 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .puzzle-original .puzzle-num{position:absolute;right:7%;bottom:5%;font-family:Jost,system-ui,sans-serif;font-weight:700;font-size:27cqi;line-height:1;color:#F9F6E8}
 .puzzle-piece svg{display:block;width:100%;height:100%;overflow:visible;stroke:none;fill:none}
 @media(max-width:750px){#dayDialog{padding:0}#daySheet{padding:18px}}
+
+/* KOKENOWA — C案。8列×8行の幾何学モジュールを基準とする。 */
+#daySheet{--day-edge:min(640px,calc(100vw - 24px),calc(100dvh - 32px));--record-surface:#EEF0E3;padding:0;background:var(--paper)}
+#daySheet>.modalhead{position:absolute;right:2.5%;top:2.5%;z-index:5;margin:0}
+#daySheet>.modalhead>div{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#daySheet>.modalhead .iconbtn{height:clamp(28px,7cqi,48px);width:clamp(28px,7cqi,48px);border:0;background:var(--record-surface);color:var(--green)}
+#daySheet>.modalhead .iconbtn svg{width:55%;height:55%}
+#daySheet{container-type:inline-size}
+#dayRecords{scrollbar-width:thin;scrollbar-color:#a6b6a5 transparent}
+.day-record{container-type:inline-size;position:relative;padding:0;margin:0;border:0;background:var(--paper);min-height:100%;isolation:isolate}
+.day-record+.day-record{border-top:3px solid var(--paper)}
+.record-hero{position:relative;width:100%;aspect-ratio:8/5;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));overflow:hidden}
+.record-hero>*,.record-footer>*{min-width:0;min-height:0}
+.record-photo{padding:0;overflow:hidden;position:relative;display:block;background:#dce5d5;isolation:isolate}
+.record-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.record-photo.main{grid-area:1/1/5/5;border-radius:50%;z-index:1}
+.record-photo.detail-cut{grid-area:3/6/6/9;border-radius:100% 0 100% 0;z-index:1}
+.record-photo.detail-cut img{object-position:50% 64%}
+.record-photo.detail-cut.is-crop img{transform:scale(1.75);transform-origin:50% 66%}
+.record-photo.empty-photo{background:#dce5d5;color:var(--green);display:grid;place-items:center}
+.record-photo.empty-photo svg{width:28%;height:28%;stroke-width:1.3}
+.record-photo:focus-visible{outline-offset:-5px}
+.record-date{grid-area:1/5/3/9;align-self:start;margin:5% 0 0 5%;position:relative;z-index:2;color:var(--green);line-height:1}
+.record-date strong{font-family:Jost,system-ui,sans-serif;font-size:11.25cqi;letter-spacing:-.035em;display:block;font-weight:700}
+.record-date span{font-family:Jost,system-ui,sans-serif;font-size:2.45cqi;display:block;margin-top:2%;letter-spacing:.015em}
+.record-motif{display:block;pointer-events:none}
+.rm-lime{grid-area:1/5/2/6;background:#B7D719;border-radius:0 0 100% 0}
+.rm-teal{grid-area:2/8/3/9;background:#009E98;border-radius:100% 0 0 0}
+.rm-leaf{grid-area:4/5/5/6;background:#009E98;border-radius:100% 0 100% 0}
+.rm-green{grid-area:5/1/6/2;background:#15934D;border-radius:100% 0 0 0}
+.rm-lime2{grid-area:5/4/6/5;background:#B7D719;border-radius:0 0 100% 0}
+.rm-berry{grid-area:5/5/6/6;background:#A01864;border-radius:50%;width:60%;height:60%;place-self:center}
+.record-memo{background:var(--record-surface);min-height:25cqi;padding:2.7cqi 3.75cqi 2cqi}
+.record-memo h3{font-size:clamp(11px,2.35cqi,15px);color:var(--green);margin:0 0 1.6cqi;font-weight:700}
+.record-memo p{font-size:clamp(12px,2.66cqi,17px);line-height:1.65;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.record-footer{min-height:12.5cqi;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:center;background:var(--record-surface)}
+.record-footer .fm1,.record-footer .fm2,.record-footer .fm3{aspect-ratio:1;display:block;align-self:end}
+.fm1{grid-column:1;background:#009E98;border-radius:100% 0 100% 0}
+.fm2{grid-column:2;background:#B7D719;border-radius:100% 0 0 0}
+.fm3{grid-column:3;background:#692A80;border-radius:100% 0 100% 0}
+.moss-link{grid-column:6/9;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:clamp(11px,2.8cqi,18px);color:var(--green);background:transparent;border:0;border-radius:999px;min-height:44px;margin:0 2.5cqi 0 0;padding:0 2.5cqi;white-space:nowrap}
+.moss-link .moss-arrow{font:inherit;font-size:1.5em;font-weight:400;line-height:1}
+.moss-link:hover,.moss-link:focus-visible{background:#dce5d5}
+.day-record .entry-head{position:absolute;z-index:3;top:15cqi;right:2.5cqi;margin:0}
+.day-record .entry-head .smallbtn{background:var(--record-surface);border-color:transparent;min-height:30px;padding:3px 10px}
+#daySheet>.day-add{margin:0;border-radius:0;background:var(--green);min-height:38px;padding:8px 12px;font-size:12px}
+#dayRecords .empty-record{display:flex;flex-direction:column;justify-content:center}
+#dayRecords .empty-record .record-memo{flex:1;display:grid;place-items:center;min-height:25cqi;color:var(--muted)}
+#dayRecords .empty-record .record-memo p{font-size:clamp(12px,2.66cqi,17px)}
+#mossDialog,#photoDialog{background:var(--paper);border:0;border-radius:0;width:min(640px,calc(100% - 24px));padding:24px}
+#mossDialog .moss-page-content{background:var(--record-surface);padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--green);line-height:1.85}
+#mossDialog .moss-context{color:var(--muted);margin:20px 0 8px;font-size:12px}
+#mossDialog .photo-grid img{object-fit:contain;aspect-ratio:auto;max-height:360px}
+#photoDialog .full-photo{display:block;width:100%;max-height:65dvh;object-fit:contain;background:var(--record-surface)}
+#photoDialog .photo-controls{display:flex;align-items:center;justify-content:space-between;padding-top:12px}
+#photoDialog .photo-controls button{border:1px solid var(--border);border-radius:999px;min-width:44px;min-height:44px;color:var(--green)}
+@media(max-width:750px){#daySheet{padding:0}#mossDialog,#photoDialog{padding:16px}}
+
 </style>
 </head>
 <body>
@@ -185,6 +243,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div id="dayRecords"></div>
   <button class="primary day-add" id="addSelected"><span data-icon="plus"></span>記録を追加</button>
 </div><div id="puzzleMotion" aria-hidden="true"></div></dialog>
+<dialog id="mossDialog" aria-labelledby="mossTitle"><div class="modalhead"><div><h2 id="mossTitle">使用した苔</h2><div class="date-label" id="mossDate"></div></div><button type="button" class="iconbtn" aria-label="記録に戻る" data-close="mossDialog" data-icon="x"></button></div><div id="mossContent"></div></dialog>
+<dialog id="photoDialog" aria-labelledby="photoTitle"><div class="modalhead"><h2 id="photoTitle">制作写真</h2><button type="button" class="iconbtn" aria-label="記録に戻る" data-close="photoDialog" data-icon="x"></button></div><img class="full-photo" id="fullPhoto" alt="制作写真"><div class="photo-controls"><button type="button" id="photoPrev" aria-label="前の写真">←</button><span id="photoPosition"></span><button type="button" id="photoNext" aria-label="次の写真">→</button></div></dialog>
 <dialog id="editor" aria-labelledby="editorTitle">
   <div class="modalhead"><h2 id="editorTitle">制作記録を追加</h2><button class="iconbtn" type="button" id="closeEditor" data-icon="x" aria-label="閉じる"></button></div>
   <form id="recordForm">
@@ -589,25 +649,71 @@ async function animateCloseDay(){
   finally{dlg.close();puzzleSession=null;clearPuzzle();button.focus({preventScroll:true})}
 }
 $('dayDialog').addEventListener('cancel',e=>{e.preventDefault();animateCloseDay()});
-function openDay(date){
-  if(date>todayKey())return;
-  if(puzzleSession&&puzzleSession.date!==date)puzzleSession=null;
-  selected=date;const rs=sorted(records).filter(r=>r.date===date),dest=$('dayRecords');
-  $('dayTitle').textContent=dated(date);$('dayCount').textContent=rs.length?rs.length+'件の制作記録':'制作記録なし';
-  $('addSelected').hidden=!isAdmin||date>todayKey();
-  dest.replaceChildren();
-  if(!rs.length){let empty=el('div','empty');empty.innerHTML=icon('leaf')+'<div><strong>まだ記録がありません</strong></div>';dest.append(empty)}
-  for(let r of rs){
-    const entry=el('article','day-record'),head=el('div','entry-head'),edit=el('button','smallbtn','編集');
-    if(isAdmin){edit.type='button';edit.onclick=()=>openEditor(date,r);head.append(edit);entry.append(head)}
-    let photos=photosOf(r);
-    if(photos.length){let grid=el('div','photo-grid'+(photos.length===1?' single':''));photos.forEach((src,i)=>grid.append(photoImage(src,i)));entry.append(grid)}
-    if(r.memo){entry.append(el('p','entry-meta','制作メモ'),el('p','entry-text',r.memo))}
-    if(r.moss){entry.append(el('p','entry-meta','使用した苔・植物'),el('p','entry-text',r.moss))}
-    if(!photos.length&&!r.memo&&!r.moss)entry.append(el('p','entry-text','内容はまだありません'));
-    dest.append(entry)
+let galleryPhotos=[],galleryIndex=0;
+function renderPhotoViewer(){
+  $('fullPhoto').src=galleryPhotos[galleryIndex];
+  $('fullPhoto').alt='制作写真 '+(galleryIndex+1);
+  $('photoPosition').textContent=(galleryIndex+1)+' / '+galleryPhotos.length;
+  $('photoPrev').disabled=galleryIndex===0;
+  $('photoNext').disabled=galleryIndex===galleryPhotos.length-1;
+}
+function openPhotoViewer(photos,i){
+  if(!photos.length)return;galleryPhotos=photos;galleryIndex=i;renderPhotoViewer();
+  if(!$('photoDialog').open)$('photoDialog').showModal();
+}
+$('photoPrev').onclick=()=>{if(galleryIndex>0){galleryIndex--;renderPhotoViewer()}};
+$('photoNext').onclick=()=>{if(galleryIndex<galleryPhotos.length-1){galleryIndex++;renderPhotoViewer()}};
+function openMossDetail(r){
+  const content=$('mossContent');content.replaceChildren();
+  $('mossDate').textContent=dated(r.date);
+  content.append(el('div','moss-page-content',r.moss||'苔の情報はまだ記録されていません。'));
+  const photos=photosOf(r);
+  if(photos.length){
+    content.append(el('p','moss-context','制作写真'));
+    const grid=el('div','photo-grid'+(photos.length===1?' single':''));
+    photos.forEach((src,i)=>{const b=el('button');b.type='button';b.setAttribute('aria-label','制作写真 '+(i+1)+' を拡大');b.style.padding='0';b.onclick=()=>openPhotoViewer(photos,i);b.append(photoImage(src,i));grid.append(b)});
+    content.append(grid)
   }
-  if(!$('dayDialog').open)$('dayDialog').showModal();
+  if(!$('mossDialog').open)$('mossDialog').showModal()
+}
+function recordHero(date,photos){
+  const hero=el('div','record-hero'),d=fromKey(date);
+  const makeImage=(cls,idx)=>{
+    if(!photos.length){const blank=el('div','record-photo '+cls+' empty-photo');blank.setAttribute('aria-hidden','true');blank.innerHTML=icon('leaf');return blank}
+    const b=el('button','record-photo '+cls);b.type='button';b.setAttribute('aria-label','制作写真 '+(idx+1)+' を拡大');b.onclick=()=>openPhotoViewer(photos,idx);const img=photoImage(photos[idx],idx);img.loading='eager';b.append(img);return b;
+  };
+  hero.append(makeImage('main',0),makeImage('detail-cut'+(photos.length===1?' is-crop':''),photos.length>1?1:0));
+  for(const c of ['rm-lime','rm-teal','rm-leaf','rm-green','rm-lime2','rm-berry']){const m=el('span','record-motif '+c);m.setAttribute('aria-hidden','true');hero.append(m)}
+  const dt=el('div','record-date');dt.append(el('strong','',String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')),el('span','',d.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase()+' / '+d.getFullYear()));hero.append(dt);
+  return hero
+}
+function recordFooter(r){
+  const footer=el('div','record-footer');
+  for(const c of ['fm1','fm2','fm3']){const m=el('span',c);m.setAttribute('aria-hidden','true');footer.append(m)}
+  const link=el('button','moss-link');link.type='button';link.append(el('span','','使用した苔'),el('span','moss-arrow','→'));link.onclick=()=>openMossDetail(r);footer.append(link);
+  return footer
+}
+function openDay(date){
+   if(date>todayKey())return;
+   if(puzzleSession&&puzzleSession.date!==date)puzzleSession=null;
+   selected=date;const rs=sorted(records).filter(r=>r.date===date),dest=$('dayRecords');
+   $('dayTitle').textContent=dated(date);$('dayCount').textContent=rs.length?rs.length+'件の制作記録':'制作記録なし';
+   $('addSelected').hidden=!isAdmin||date>todayKey();
+   dest.replaceChildren();dest.scrollTop=0;
+   if(!rs.length){
+     const empty=el('article','day-record empty-record');
+     empty.append(recordHero(date,[]));const msg=el('div','record-memo');msg.append(el('p','','まだ記録がありません'));empty.append(msg);
+     dest.append(empty)
+   }
+   for(let r of rs){
+     const entry=el('article','day-record'),photos=photosOf(r);
+     entry.append(recordHero(date,photos));
+     if(isAdmin){const head=el('div','entry-head'),edit=el('button','smallbtn','編集');edit.type='button';edit.onclick=()=>openEditor(date,r);head.append(edit);entry.append(head)}
+     const memo=el('section','record-memo');
+     memo.append(el('h3','','制作メモ'),el('p','',r.memo||'まだ制作メモがありません。'));entry.append(memo,recordFooter(r));
+     dest.append(entry)
+   }
+   if(!$('dayDialog').open)$('dayDialog').showModal();
 }
 function updatePreview(){
   const p=$('preview');p.replaceChildren();p.hidden=!photoData.length;
