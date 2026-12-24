@@ -203,7 +203,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .rm-leaf{grid-area:4/5/5/6;background:#009E98;border-radius:100% 0 100% 0}
 .rm-green{grid-area:5/1/6/2;background:#15934D;border-radius:100% 0 0 0}
 .rm-lime2{grid-area:5/4/6/5;background:#B7D719;border-radius:0 0 100% 0}
-.rm-berry{grid-area:5/5/6/6;background:#A01864;border-radius:50%;width:60%;height:60%;place-self:center}
+.rm-berry{grid-area:5/5/6/6;background:#9D1D62;border-radius:50%;width:60%;height:60%;place-self:center}
 .record-memo{background:var(--record-surface);min-height:25cqi;padding:2.7cqi 3.75cqi 2cqi}
 .record-memo h3{font-size:clamp(11px,2.35cqi,15px);color:var(--green);margin:0 0 1.6cqi;font-weight:700}
 .record-memo p{font-size:clamp(12px,2.66cqi,17px);line-height:1.65;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -755,7 +755,7 @@ function mossLicenseUrl(license){if(license==='CC0 1.0')return 'https://creative
 function mossCreditLink(title,href){const a=el('a','',title);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a}
 function renderMossPage(){
   const name=mossPages[mossIndex]||'未登録',m=mossCatalog.find(item=>item.name===name),title=$('mossTitle'),image=$('mossImage'),fallback=$('mossPhotoFallback'),credits=$('mossCredits');
-  title.textContent=name;title.style.setProperty('--moss-name-size',name.length>10?'3.6cqi':name.length>7?'4.6cqi':name.length>5?'5.5cqi':'6.8cqi');
+  title.textContent=name;title.style.setProperty('--moss-name-size',Math.min(6.8,30/Math.min(8,Math.max(1,name.length)))+'cqi');
   $('mossLatin').textContent=m?.latin||'';$('mossLatin').hidden=!m;
   $('mossDescription').textContent=m?.description||(mossPages.length?'この苔の写真・説明はまだ登録されていません。':'使用した苔はまだ記録されていません。');
   image.hidden=true;image.removeAttribute('src');fallback.hidden=false;fallback.textContent=m?'写真を読み込み中…':'写真未登録';
