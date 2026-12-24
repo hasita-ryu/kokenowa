@@ -226,6 +226,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #photoDialog .photo-controls button{border:1px solid var(--border);border-radius:999px;min-width:44px;min-height:44px;color:var(--green)}
 @media(max-width:750px){#daySheet{padding:0}#mossDialog,#photoDialog{padding:16px}}
 
+
+/* A daily card always occupies exactly one square; no internal scrolling. */
+#dayRecords{display:grid;grid-template-rows:minmax(0,1fr);overflow:hidden;overscroll-behavior:none}
+#dayRecords>.day-record{height:100%;min-height:0;display:grid;grid-template-rows:minmax(0,5fr) minmax(0,2fr) minmax(0,1fr);overflow:hidden}
+#dayRecords>.day-record .record-hero{height:100%;min-height:0;aspect-ratio:auto}
+#dayRecords>.day-record .record-memo{min-height:0;height:100%;display:flex;flex-direction:column;overflow:hidden;padding:2.1cqi 3.75cqi 1.5cqi}
+.record-memo .memo-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;margin-bottom:1.3cqi;min-height:0}
+.record-memo .memo-heading h3{margin:0;line-height:1.35}
+.record-memo .memo-more{color:var(--green);font-size:clamp(10px,1.9cqi,12px);font-weight:650;padding:2px 0;white-space:nowrap}
+.record-memo .memo-more:hover{text-decoration:underline}
+.record-memo .memo-copy{flex:1;min-height:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical}
+#dayRecords>.day-record .record-footer{min-height:0;height:100%;overflow:hidden;align-items:center}
+.record-footer .moss-link{min-height:0;height:100%;height:min(44px,100%);padding:0 2.5cqi}
+.record-footer .fm1,.record-footer .fm2,.record-footer .fm3{height:100%;width:100%;aspect-ratio:1}
+#dayRecords>.empty-record .record-memo{grid-row:2/4;display:grid;place-items:center}
+.record-pager{position:absolute;left:12.5%;bottom:1.8%;width:25%;height:9%;display:flex;align-items:center;justify-content:space-evenly;gap:2px;color:var(--green);font:700 clamp(10px,2.1cqi,14px)/1 Jost,system-ui,sans-serif;z-index:3;background:var(--paper)}
+.record-pager button{display:grid;place-items:center;padding:0;width:30%;height:100%;border-radius:50%;background:var(--record-surface);font-size:clamp(12px,2.7cqi,18px)}
+.record-pager button:disabled{opacity:.35}
+#memoDialog{width:min(640px,calc(100% - 24px));background:var(--paper);border:0;border-radius:0;padding:24px}
+#memoDialog .memo-full{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.8;background:#EEF0E3;padding:20px}
+@media(max-width:750px){#memoDialog{padding:16px}}
+
 </style>
 </head>
 <body>
@@ -241,10 +263,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <dialog id="dayDialog" aria-labelledby="dayTitle"><div id="daySheet">
   <div class="modalhead"><div><h2 id="dayTitle"></h2><div class="date-label" id="dayCount"></div></div><button class="iconbtn" type="button" data-close="dayDialog" data-icon="x" aria-label="閉じる"></button></div>
   <div id="dayRecords"></div>
-  <button class="primary day-add" id="addSelected"><span data-icon="plus"></span>記録を追加</button>
 </div><div id="puzzleMotion" aria-hidden="true"></div></dialog>
 <dialog id="mossDialog" aria-labelledby="mossTitle"><div class="modalhead"><div><h2 id="mossTitle">使用した苔</h2><div class="date-label" id="mossDate"></div></div><button type="button" class="iconbtn" aria-label="記録に戻る" data-close="mossDialog" data-icon="x"></button></div><div id="mossContent"></div></dialog>
 <dialog id="photoDialog" aria-labelledby="photoTitle"><div class="modalhead"><h2 id="photoTitle">制作写真</h2><button type="button" class="iconbtn" aria-label="記録に戻る" data-close="photoDialog" data-icon="x"></button></div><img class="full-photo" id="fullPhoto" alt="制作写真"><div class="photo-controls"><button type="button" id="photoPrev" aria-label="前の写真">←</button><span id="photoPosition"></span><button type="button" id="photoNext" aria-label="次の写真">→</button></div></dialog>
+<dialog id="memoDialog" aria-labelledby="memoTitle"><div class="modalhead"><div><h2 id="memoTitle">制作メモ</h2><div id="memoDate" class="date-label"></div></div><button type="button" class="iconbtn" data-close="memoDialog" data-icon="x" aria-label="記録に戻る"></button></div><div id="memoFull" class="memo-full"></div></dialog>
 <dialog id="editor" aria-labelledby="editorTitle">
   <div class="modalhead"><h2 id="editorTitle">制作記録を追加</h2><button class="iconbtn" type="button" id="closeEditor" data-icon="x" aria-label="閉じる"></button></div>
   <form id="recordForm">
@@ -693,25 +715,52 @@ function recordFooter(r){
   const link=el('button','moss-link');link.type='button';link.append(el('span','','使用した苔'),el('span','moss-arrow','→'));link.onclick=()=>openMossDetail(r);footer.append(link);
   return footer
 }
-function openDay(date){
+let dayRecordId=null,dayMemoObserver=null;
+function makeMemo(r){
+  const memo=el('section','record-memo'),heading=el('div','memo-heading'),more=el('button','memo-more','続きを読む →'),copy=el('p','memo-copy',r.memo||'まだ制作メモがありません。');
+  more.type='button';more.hidden=true;
+  more.onclick=()=>{$('memoDate').textContent=dated(r.date);$('memoFull').textContent=r.memo;$('memoDialog').showModal()};
+  heading.append(el('h3','','制作メモ'),more);memo.append(heading,copy);
+  const fit=()=>{
+    if(!memo.isConnected||!copy.clientHeight)return;
+    copy.style.webkitLineClamp='unset';
+    const lh=parseFloat(getComputedStyle(copy).lineHeight)||20;
+    const lines=Math.max(1,Math.floor((copy.clientHeight+0.5)/lh));
+    const exceeds=copy.scrollHeight>lines*lh+1;
+    copy.style.webkitLineClamp=exceeds?String(lines):'unset';
+    more.hidden=!exceeds||!r.memo;
+  };
+  requestAnimationFrame(fit);
+  if(typeof ResizeObserver!=='undefined'){dayMemoObserver=new ResizeObserver(fit);dayMemoObserver.observe(memo)}
+  if(document.fonts?.ready)document.fonts.ready.then(fit);
+  return memo;
+}
+function openDay(date,recordId=null){
    if(date>todayKey())return;
    if(puzzleSession&&puzzleSession.date!==date)puzzleSession=null;
    selected=date;const rs=sorted(records).filter(r=>r.date===date),dest=$('dayRecords');
    $('dayTitle').textContent=dated(date);$('dayCount').textContent=rs.length?rs.length+'件の制作記録':'制作記録なし';
-   $('addSelected').hidden=!isAdmin||date>todayKey();
-   dest.replaceChildren();dest.scrollTop=0;
+   if(dayMemoObserver){dayMemoObserver.disconnect();dayMemoObserver=null}
+   dest.replaceChildren();
    if(!rs.length){
+     dayRecordId=null;
      const empty=el('article','day-record empty-record');
      empty.append(recordHero(date,[]));const msg=el('div','record-memo');msg.append(el('p','','まだ記録がありません'));empty.append(msg);
      dest.append(empty)
-   }
-   for(let r of rs){
-     const entry=el('article','day-record'),photos=photosOf(r);
-     entry.append(recordHero(date,photos));
+   }else{
+     const idx=Math.max(0,rs.findIndex(r=>r.id===(recordId||dayRecordId))),r=rs[idx];
+     dayRecordId=r.id;
+     const entry=el('article','day-record'),hero=recordHero(date,photosOf(r));
+     if(rs.length>1){
+       const pager=el('div','record-pager'),prev=el('button','','←'),next=el('button','','→');
+       prev.type=next.type='button';prev.setAttribute('aria-label','前の記録');next.setAttribute('aria-label','次の記録');
+       prev.disabled=idx===0;next.disabled=idx===rs.length-1;
+       prev.onclick=()=>{if(idx>0)openDay(date,rs[idx-1].id)};next.onclick=()=>{if(idx<rs.length-1)openDay(date,rs[idx+1].id)};
+       pager.append(prev,el('span','',(idx+1)+'/'+rs.length),next);hero.append(pager)
+     }
+     entry.append(hero);
      if(isAdmin){const head=el('div','entry-head'),edit=el('button','smallbtn','編集');edit.type='button';edit.onclick=()=>openEditor(date,r);head.append(edit);entry.append(head)}
-     const memo=el('section','record-memo');
-     memo.append(el('h3','','制作メモ'),el('p','',r.memo||'まだ制作メモがありません。'));entry.append(memo,recordFooter(r));
-     dest.append(entry)
+     entry.append(makeMemo(r),recordFooter(r));dest.append(entry)
    }
    if(!$('dayDialog').open)$('dayDialog').showModal();
 }
@@ -753,7 +802,7 @@ $('recordForm').onsubmit=async e=>{
   let date=$('dateInput').value;if(date>todayKey()){toast('今日以前の日付を選んでください');return}
   let rec={id:editing?.id||crypto.randomUUID?.()||String(Date.now())+'-'+Math.random(),date,moss:$('moss').value.trim(),memo:$('memo').value.trim(),photos:[...photoData],created:editing?.created||Date.now(),updated:Date.now()};
   busy=true;$('saveRecord').disabled=true;$('deleteRecord').disabled=true;
-  try{await store.write([rec]);records=await store.all();selected=date;month=new Date(fromKey(date).getFullYear(),fromKey(date).getMonth(),1);$('editor').close();render();openDay(date);toast('記録を保存しました')}
+  try{await store.write([rec]);records=await store.all();selected=date;month=new Date(fromKey(date).getFullYear(),fromKey(date).getMonth(),1);$('editor').close();render();openDay(date,rec.id);toast('記録を保存しました')}
   catch(e){toast('保存できませんでした。通信状態と編集権限を確認してください')}
   finally{busy=false;$('saveRecord').disabled=false;$('deleteRecord').disabled=false}
 };
@@ -765,7 +814,6 @@ $('deleteRecord').onclick=async()=>{
 };
 $('prev').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);selected=key(month);render()};$('next').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);selected=key(month);render()};
 $('today').onclick=()=>{let d=calendarToday();selected=key(d);month=new Date(d.getFullYear(),d.getMonth(),1);render()};
-$('addSelected').onclick=()=>openEditor(selected);
 $('newTop').onclick=()=>{let date=todayKey();selected=date;month=new Date(fromKey(date).getFullYear(),fromKey(date).getMonth(),1);render();openEditor(date)};
 $('settings').onclick=()=>$('settingsDialog').showModal();document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.dataset.close==='dayDialog'?animateCloseDay():$(b.dataset.close).close());
 async function exportRecord(r){
