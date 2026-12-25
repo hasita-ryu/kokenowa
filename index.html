@@ -189,6 +189,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .record-photo.main{grid-area:1/1/5/5;border-radius:50%;z-index:1}
 .record-photo.detail-cut{grid-area:3/6/6/9;border-radius:100% 0 0 0;z-index:1}
 .record-photo.detail-cut img{object-position:50% 64%}
+.record-photo.third-cut{grid-area:3/4/5/6;border-radius:0 100% 0 100%;z-index:2}
+.record-hero:has(.third-cut) .record-photo.main{grid-area:1/1/4/4}
+.record-hero:has(.third-cut) .rm-leaf{display:none}
 .record-photo.detail-cut.is-crop img{transform:scale(1.75);transform-origin:50% 66%}
 .record-photo.empty-photo{background:#D9E5D3;color:var(--green);display:grid;place-items:center}
 
@@ -777,10 +780,10 @@ function openMossDetail(r){mossPages=parseMoss(r.moss);mossIndex=0;renderMossPag
 function recordHero(date,photos){
   const hero=el('div','record-hero'),d=fromKey(date);
   const makeImage=(cls,idx)=>{
-    if(!photos.length){const blank=el('div','record-photo '+cls+' empty-photo');blank.setAttribute('aria-hidden','true');return blank}
+    if(!photos[idx]){const blank=el('div','record-photo '+cls+' empty-photo');blank.setAttribute('aria-hidden','true');return blank}
     const b=el('button','record-photo '+cls);b.type='button';b.setAttribute('aria-label','制作写真 '+(idx+1)+' を拡大');b.onclick=()=>openPhotoViewer(photos,idx);const img=photoImage(photos[idx],idx);img.loading='eager';b.append(img);return b;
   };
-  hero.append(makeImage('main',0),makeImage('detail-cut'+(photos.length===1?' is-crop':''),photos.length>1?1:0));
+  hero.append(makeImage('main',0),makeImage('detail-cut',1),makeImage('third-cut',2));
   for(const c of ['rm-lime','rm-teal','rm-leaf','rm-green','rm-lime2','rm-berry']){const m=el('span','record-motif '+c);m.setAttribute('aria-hidden','true');hero.append(m)}
   const dt=el('div','record-date');dt.append(el('strong','',String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')),el('span','',d.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase()+' / '+d.getFullYear()));hero.append(dt);
   return hero
