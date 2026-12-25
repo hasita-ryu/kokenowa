@@ -547,6 +547,50 @@ body{background:#fff}
 .wardian-flight-stage .puzzle-piece{overflow:visible}
 body.view-transitioning :is(#calendarView,#worksView,#cornerMenu){pointer-events:none}
 
+/* Unified dialog layers */
+.day.selected,.day[aria-pressed=true]{outline:none!important;box-shadow:none!important;border:0!important}
+#settingsDialog{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+#settingsDialog .admin-grid{display:flex;flex-direction:column;aspect-ratio:auto;padding:6.25cqi;gap:3cqi;position:relative}
+#settingsDialog .admin-heading{background:none;color:var(--green);padding:0;min-height:8cqi;margin-bottom:3cqi}
+#settingsDialog .admin-heading h2{font-size:5cqi}
+#settingsDialog .admin-close{position:absolute;right:0;top:0;width:12.5cqi;height:12.5cqi}
+#settingsDialog .admin-ornament{display:none}
+#settingsDialog #loginForm,#settingsDialog #ownerSettings{display:flex;flex-direction:column;gap:2.5cqi}
+#settingsDialog .admin-action{background:#EAEEDF;color:var(--green);font-size:clamp(14px,2.8cqi,18px);padding:2.5cqi 3.75cqi;min-height:10cqi}
+#settingsDialog #loginSubmit{background:var(--green);color:var(--paper)}
+#settingsDialog .admin-action svg{width:24px;height:24px}
+#settingsDialog .admin-field{background:none;padding:0;font-size:clamp(13px,2.5cqi,16px);gap:1cqi}
+#settingsDialog .admin-field input{background:#EAEEDF;padding:2cqi;font-size:clamp(14px,2.5cqi,16px)}
+#settingsDialog .admin-status{font-size:clamp(12px,2.5cqi,16px);padding:0 6.25cqi 2cqi}
+#settingsDialog .admin-footer{padding:2cqi 6.25cqi 5cqi}
+#settingsDialog .admin-footer img{width:25%}
+#settingsDialog .admin-close svg,#photoDialog .photo-close svg{transform:translate(29%,-29%);width:26%;height:26%}
+#photoDialog #photoPrev svg{transform:translate(-25%,25%)}
+#photoDialog #photoNext svg{transform:translate(25%,25%)}
+#mossDialog{width:min(720px,calc(100vw - 24px),calc(100dvh - 24px))}
+#mossDialog .moss-sheet{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+#mossDialog .moss-species-name{grid-area:1/1/2/4;align-self:stretch;padding:5cqi;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate}
+#mossDialog .moss-species-name:before{content:"";position:absolute;inset:0 auto auto 0;width:25cqi;height:25cqi;background:#B7D719;border-radius:0 0 100% 0;z-index:-1}
+#mossDialog #mossTitle{order:-1;font-size:6.5cqi;line-height:1.2;margin:0}
+#mossDialog #mossLatin{font-size:3cqi;margin:1cqi 0 0}
+#mossDialog .moss-species-photo{grid-area:2/1/4/3;border-radius:0}
+#mossDialog .moss-close{grid-area:1/4/2/5;position:static;width:100%;height:100%;padding:0;border-radius:0 0 0 100%;background:#009E98;color:var(--paper)}
+#mossDialog .moss-close svg{width:26%;height:26%;transform:translate(29%,-29%)}
+#mossDialog .moss-tiles,#mossDialog .moss-leaves{display:none}
+#mossDialog #mossDescription{grid-area:2/3/4/5;padding:4cqi;font-size:3.1cqi;max-height:84%;overflow:auto}
+#mossDialog #mossCredits{grid-area:3/3/4/5;padding:0 3cqi 2cqi;font-size:1.8cqi;z-index:1}
+#mossDialog #mossPager{grid-area:4/1/5/5;display:grid;grid-template-columns:repeat(4,1fr);padding:0;gap:0;align-items:stretch}
+#mossDialog #mossPager>button{width:100%;height:100%;border-radius:0;background:var(--green)}
+#mossDialog #mossPrev{border-radius:0 100% 0 0!important;background:#009E98!important}
+#mossDialog #mossNext{border-radius:100% 0 0 0!important}
+#mossDialog #mossPager>button svg{width:30%;height:30%}
+#mossDialog #mossPrev svg{transform:translate(-25%,25%)}
+#mossDialog #mossNext svg{transform:translate(25%,25%)}
+.moss-progress{grid-column:2/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqi}
+#mossPosition{font:700 5.7cqi/1 Jost,sans-serif}
+#mossSteps{display:flex;gap:1cqi;flex-wrap:wrap;justify-content:center}
+#mossDialog #mossSteps button{width:2.8cqi;height:2.8cqi;border-radius:0 100% 0 0;background:#CBD9CA}
+#mossDialog #mossSteps button[aria-current=true]{background:var(--green)}
 </style>
 </head>
 <body>
@@ -601,7 +645,7 @@ body.view-transitioning :is(#calendarView,#worksView,#cornerMenu){pointer-events
     <p id="mossDescription"></p>
     <div class="moss-leaves" aria-hidden="true"><i></i><i></i></div>
     <div id="mossCredits"></div>
-    <nav id="mossPager" aria-label="苔のページ"><button type="button" id="mossPrev" aria-label="前の苔">←</button><span id="mossPosition" aria-live="polite"></span><button type="button" id="mossNext" aria-label="次の苔">→</button></nav>
+    <nav id="mossPager" aria-label="苔のページ"><button type="button" id="mossPrev" data-icon="left" aria-label="前の苔"></button><div class="moss-progress"><span id="mossPosition" aria-live="polite"></span><div id="mossSteps"></div></div><button type="button" id="mossNext" data-icon="right" aria-label="次の苔"></button></nav>
   </div>
 </dialog>
 <dialog id="photoDialog" aria-labelledby="photoTitle">
@@ -638,12 +682,12 @@ body.view-transitioning :is(#calendarView,#worksView,#cornerMenu){pointer-events
     <form id="loginForm">
       <label class="admin-field">メールアドレス<input id="loginEmail" type="email" required autocomplete="username"></label>
       <label class="admin-field">パスワード<input id="loginPassword" type="password" required autocomplete="current-password"></label>
-      <button type="submit" class="admin-action" id="loginSubmit">ログイン <span aria-hidden="true">→</span></button>
+      <button type="submit" class="admin-action" id="loginSubmit">ログイン <span data-icon="right"></span></button>
     </form>
     <div id="ownerSettings" hidden>
       <button class="admin-action" id="export">バックアップを書き出す<span data-icon="download"></span></button>
       <button class="admin-action" id="import">旧版・バックアップを読み込む<span data-icon="upload"></span></button>
-      <button class="admin-action" id="logout">ログアウト<span aria-hidden="true">→</span></button>
+      <button class="admin-action" id="logout">ログアウト<span data-icon="right"></span></button>
       <input type="file" accept=".json,application/json" id="backupInput" hidden>
     </div>
   </div>
@@ -881,10 +925,10 @@ function render(force=false){
   for(let d=1;d<=new Date(y,m+1,0).getDate();d++){
     let k=key(new Date(y,m,d));
     const future=k>today;
-    let rs=future?[]:(byDate.get(k)||[]),b=el('button','day'+(k===selected?' selected':'')+(k===today?' today':'')+(rs.length?' has':'')+(future?' future':''));
+    let rs=future?[]:(byDate.get(k)||[]),b=el('button','day'+(k===today?' today':'')+(rs.length?' has':'')+(future?' future':''));
     if(d===1)b.style.gridColumnStart=String(month.getDay()+1);
     b.disabled=future;
-    b.setAttribute('aria-label',k+(future?'（まだ開けません）':' '+rs.length+'件'));b.setAttribute('aria-pressed',String(k===selected));
+    b.setAttribute('aria-label',k+(future?'（まだ開けません）':' '+rs.length+'件'));
     b.insertAdjacentHTML('afterbegin',patternSvg(patterns.get(d)));b.append(el('span','num',d));
     if(rs.length){const mark=el('span','count');if([[9,9],[10,20],[18,18],[24,27]].some(([x,y])=>patternColorAt(patterns.get(d),x,y)===PATTERN_COLORS.forest))mark.classList.add('needs-contrast');mark.append(el('span','',rs.length));b.append(mark)}
     b.dataset.date=k;if(!future)b.onclick=()=>animateOpenDay(k,patterns.get(d),d,b);days.append(b);
@@ -985,7 +1029,7 @@ function buildMotionPieces(v,session,regions){
 }
 function clearPuzzle(){const dlg=$('dayDialog'),sheet=$('daySheet');$('puzzleMotion').replaceChildren();dlg.classList.remove('puzzle-active');sheet.style.opacity='';sheet.style.transform='';sheet.inert=false;puzzleBusy=false}
 function selectDayCard(date){
-  selected=date;document.querySelectorAll('#days .day[data-date]').forEach(b=>{const yes=b.dataset.date===date;b.classList.toggle('selected',yes);b.setAttribute('aria-pressed',String(yes))})
+  selected=date;
 }
 async function animateOpenDay(date,pattern,d,button){
   if(puzzleBusy||monthMotionBusy||viewMotionBusy||$('dayDialog').open||date>todayKey())return;
@@ -1114,7 +1158,7 @@ function renderMossPage(){
     credits.append(mossCreditLink(m.author,source),document.createTextNode(' · '));
     const license=mossLicenseUrl(m.license)||(m.source?source:null);credits.append(license?mossCreditLink(m.license,license):document.createTextNode(m.license),document.createTextNode(' / '),mossCreditLink(m.source?'iNaturalist':'Wikimedia Commons',source),document.createTextNode('（'+(m.note?m.note+'・':'')+'表示時にトリミング）'));
   }
-  $('mossPager').hidden=mossPages.length<2;$('mossPosition').textContent=(mossIndex+1)+' / '+mossPages.length;$('mossPrev').disabled=mossIndex===0;$('mossNext').disabled=mossIndex>=mossPages.length-1;
+  $('mossPager').hidden=false;$('mossSteps').replaceChildren(...mossPages.map((_,i)=>{const b=el('button');b.type='button';b.setAttribute('aria-label',(i+1)+'番目の苔');b.setAttribute('aria-current',String(i===mossIndex));b.onclick=()=>{mossIndex=i;renderMossPage()};return b}));$('mossPosition').textContent=String(mossPages.length?mossIndex+1:0).padStart(2,'0')+' / '+String(mossPages.length).padStart(2,'0');$('mossPrev').disabled=mossIndex===0;$('mossNext').disabled=mossIndex>=mossPages.length-1;
 }
 function moveMoss(delta){const next=mossIndex+delta;if(next>=0&&next<mossPages.length){mossIndex=next;renderMossPage()}}
 $('mossPrev').onclick=()=>moveMoss(-1);$('mossNext').onclick=()=>moveMoss(1);
@@ -1186,8 +1230,8 @@ const visibleRect=r=>r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth
 function calendarColumn(date){return fromKey(date).getDay()}
 function tileMotion(tile,incoming,duration,delay=0,angle=90){
   tile.classList.add('tile-motion');
-  const elements=[...tile.querySelectorAll('.day-pattern rect,.day-pattern circle,.day-pattern path,.day-pattern polygon,.day-pattern ellipse,.num,.count')];
-  const from={transform:'rotate('+angle+'deg) scale(.08)',opacity:0},to={transform:'none',opacity:1};
+  const elements=[tile];
+  const from={opacity:0},to={opacity:1};
   return elements.map(part=>part.animate(incoming?[from,to]:[to,from],{duration,delay,fill:'both',easing:incoming?'cubic-bezier(.18,.75,.24,1)':'cubic-bezier(.55,0,.7,.4)'}));
 }
 function clearTileMotion(tiles,animations){animations.forEach(a=>a.cancel());tiles.forEach(t=>t.classList.remove('tile-motion'))}
@@ -1202,13 +1246,13 @@ async function navigateMonth(target,selection=key(target)){
   const grid=$('days'),old=grid.cloneNode(true),oldTiles=[...old.children],top=grid.offsetTop;
   old.removeAttribute('id');old.classList.add('month-old-grid');old.style.top=top+'px';old.inert=true;old.setAttribute('aria-hidden','true');
   grid.before(old);grid.classList.add('is-animating');grid.inert=true;
-  const columnDelay=t=>(change>0?calendarColumn(t.dataset.date):6-calendarColumn(t.dataset.date))*25;
+  const columnDelay=t=>0;
   let fresh=[],animations=[];
   try{
-    animations.push(...oldTiles.flatMap(t=>tileMotion(t,false,220,columnDelay(t),change>0?90:-90)));
+    animations.push(...oldTiles.flatMap(t=>tileMotion(t,false,140,0)));
     setMonthNow(target,selection);
     fresh=[...grid.children];
-    animations.push(...fresh.flatMap(t=>tileMotion(t,true,420,220+columnDelay(t),change>0?-90:90)));
+    animations.push(...fresh.flatMap(t=>tileMotion(t,true,180,140)));
     await animationDone(animations);
   }finally{
     old.remove();clearTileMotion(fresh,animations);grid.classList.remove('is-animating');grid.inert=false;monthMotionBusy=false;
@@ -1233,10 +1277,10 @@ async function flightPieces(stage,tile,date,incoming){
     const regions=await getPuzzleRegions(pattern),serial=++puzzleSerial;
     const pieces=regions.map((region,i)=>{
       const part=el('div','puzzle-piece');part.innerHTML=puzzlePieceMarkup(pattern,region,d.getDate(),false,'flight'+serial+'p'+i);
-      stage.append(part);return {part,travel:puzzleVector(region,r.width,i)}
+      stage.append(part);return {part,travel:puzzleVector(region,r.width*.35,i).split(' rotate(')[0]}
     });
     tile.hidden=true;
-    const stagger=Math.min(22,100/Math.max(1,pieces.length-1));
+    const stagger=Math.min(16,80/Math.max(1,pieces.length-1));
     const animations=pieces.map(({part,travel},i)=>part.animate(incoming?
       [{transform:travel,opacity:0},{transform:'none',opacity:1}]:[{transform:'none',opacity:1},{transform:travel,opacity:0}],
       {duration:350-stagger*(pieces.length-1),delay:i*stagger,fill:'both',easing:'cubic-bezier(.22,.75,.25,1)'}));
