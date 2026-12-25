@@ -294,6 +294,39 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .moss-choice:has(input:checked){background:#e1ebd3;border-color:var(--green)}
 .moss-choice input{width:16px;height:16px;margin:0;flex:none;accent-color:var(--green)}
 
+/* Approved Wardian daily card — 640-unit square, 40-unit sub-grid. */
+#dayRecords>.day-record{display:block;position:relative}
+#dayRecords>.day-record .record-hero{position:absolute;inset:0;display:block;pointer-events:none;overflow:hidden}
+#dayRecords>.day-record .record-photo{position:absolute;pointer-events:auto;z-index:1}
+#dayRecords>.day-record .record-photo.main{left:0;top:0;width:50%;height:50%;border-radius:50%}
+#dayRecords>.day-record .record-photo.detail-cut{left:68.75%;top:25%;width:31.25%;height:31.25%;border-radius:100% 0 0 0}
+#dayRecords>.day-record .record-photo.third-cut{left:68.75%;top:56.25%;width:31.25%;height:31.25%;border-radius:0 0 0 100%}
+#dayRecords>.day-record .record-photo img{object-position:center}
+#dayRecords>.day-record .record-motif{position:absolute;width:12.5%;height:12.5%}
+#dayRecords>.day-record .rm-lime{top:0;left:50%}
+#dayRecords>.day-record .rm-teal{top:12.5%;left:87.5%}
+#dayRecords>.day-record .rm-leaf{display:block;top:37.5%;left:50%}
+#dayRecords>.day-record .record-date{position:absolute;top:4.5%;left:52.5%;width:43%;margin:0;z-index:2}
+#dayRecords>.day-record .record-date strong{font-size:11.25cqi;line-height:1.15}
+#dayRecords>.day-record .record-date span{font-size:2.5cqi;font-weight:700;margin-top:1.4cqi}
+#dayRecords>.day-record .record-memo{position:absolute;top:50%;left:0;width:62.5%;height:37.5%;background:transparent;padding:3.75cqi;z-index:2}
+#dayRecords>.day-record .record-memo .memo-heading{margin-bottom:2.15cqi}
+#dayRecords>.day-record .record-memo h3{font-size:clamp(12px,2.8125cqi,18px);font-weight:700}
+#dayRecords>.day-record .record-memo p{font-size:clamp(11px,2.65625cqi,17px);line-height:1.7;font-weight:500}
+#dayRecords>.day-record .record-footer{position:absolute;bottom:0;left:0;width:100%;height:12.5%;background:transparent;z-index:3;pointer-events:none}
+#dayRecords>.day-record .record-footer .moss-link{grid-column:6/9;width:100%;height:100%;margin:0;padding:0 3.75cqi;background:#EAEEDF;border-radius:0;pointer-events:auto;font-size:clamp(12px,3.125cqi,20px);font-weight:700}
+#dayRecords>.day-record .record-footer .moss-link:hover,#dayRecords>.day-record .record-footer .moss-link:focus-visible{background:#DCE5D5}
+#dayRecords>.day-record .record-pager{top:28%;left:50%;bottom:auto;width:17%;height:7%;pointer-events:auto}
+#dayRecords>.day-record .entry-head{top:20%;right:13%;z-index:4}
+#dayRecords>.day-record .entry-head .smallbtn{min-height:0;padding:.6cqi 1.5cqi;font-size:clamp(10px,2cqi,13px)}
+#dayRecords>.empty-record .record-memo{display:grid;place-items:center;color:var(--muted)}
+#daySheet>.modalhead .iconbtn{width:7.5cqi;height:7.5cqi;min-width:0;min-height:0}
+#photoDialog .full-photo{background:#EAEEDF;touch-action:pan-y}
+#photoDialog .detail-empty{padding:36px 12px;color:var(--muted);text-align:center;background:#EAEEDF}
+#photoDialog .detail-memo{margin:20px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
+#photoDialog .detail-memo h3{font-size:16px;color:var(--green);margin:0 0 8px}
+#photoDialog .detail-memo p{margin:0}
+#photoDialog .detail-moss{display:flex;align-items:center;justify-content:space-between;background:#EAEEDF;color:var(--green);width:100%;padding:15px 18px;font-weight:700;margin-top:16px}
 </style>
 </head>
 <body>
@@ -322,7 +355,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <nav id="mossPager" aria-label="苔のページ"><button type="button" id="mossPrev" aria-label="前の苔">←</button><span id="mossPosition" aria-live="polite"></span><button type="button" id="mossNext" aria-label="次の苔">→</button></nav>
   </div>
 </dialog>
-<dialog id="photoDialog" aria-labelledby="photoTitle"><div class="modalhead"><h2 id="photoTitle">制作写真</h2><button type="button" class="iconbtn" aria-label="記録に戻る" data-close="photoDialog" data-icon="x"></button></div><img class="full-photo" id="fullPhoto" alt="制作写真"><div class="photo-controls"><button type="button" id="photoPrev" aria-label="前の写真">←</button><span id="photoPosition"></span><button type="button" id="photoNext" aria-label="次の写真">→</button></div></dialog>
+<dialog id="photoDialog" aria-labelledby="photoTitle"><div class="modalhead"><h2 id="photoTitle">制作写真</h2><button type="button" class="iconbtn" aria-label="記録に戻る" data-close="photoDialog" data-icon="x"></button></div><img class="full-photo" id="fullPhoto" alt="制作写真"><p id="detailNoPhoto" class="detail-empty" hidden>写真はまだ登録されていません</p><div class="photo-controls" id="photoControls"><button type="button" id="photoPrev" aria-label="前の写真">←</button><span id="photoPosition" aria-live="polite"></span><button type="button" id="photoNext" aria-label="次の写真">→</button></div><section class="detail-memo" id="detailMemo" hidden><h3>制作メモ</h3><p id="detailMemoText"></p></section><button type="button" id="detailMoss" class="detail-moss" hidden><span>使用した苔</span><span aria-hidden="true">→</span></button></dialog>
 <dialog id="memoDialog" aria-labelledby="memoTitle"><div class="modalhead"><div><h2 id="memoTitle">制作メモ</h2><div id="memoDate" class="date-label"></div></div><button type="button" class="iconbtn" data-close="memoDialog" data-icon="x" aria-label="記録に戻る"></button></div><div id="memoFull" class="memo-full"></div></dialog>
 <dialog id="editor" aria-labelledby="editorTitle">
   <div class="modalhead"><h2 id="editorTitle">制作記録を追加</h2><button class="iconbtn" type="button" id="closeEditor" data-icon="x" aria-label="閉じる"></button></div>
@@ -728,20 +761,34 @@ async function animateCloseDay(){
   finally{dlg.close();puzzleSession=null;clearPuzzle();button.focus({preventScroll:true})}
 }
 $('dayDialog').addEventListener('cancel',e=>{e.preventDefault();animateCloseDay()});
-let galleryPhotos=[],galleryIndex=0;
+let galleryPhotos=[],galleryIndex=0,detailRecord=null;
 function renderPhotoViewer(){
-  $('fullPhoto').src=galleryPhotos[galleryIndex];
-  $('fullPhoto').alt='制作写真 '+(galleryIndex+1);
-  $('photoPosition').textContent=(galleryIndex+1)+' / '+galleryPhotos.length;
+  const has=galleryPhotos.length>0,img=$('fullPhoto');
+  img.hidden=!has;$('detailNoPhoto').hidden=has;$('photoControls').hidden=!has;
+  if(has){img.src=galleryPhotos[galleryIndex];img.alt='制作写真 '+(galleryIndex+1)}else img.removeAttribute('src');
+  $('photoPosition').textContent=has?(galleryIndex+1)+' / '+galleryPhotos.length:'';
   $('photoPrev').disabled=galleryIndex===0;
-  $('photoNext').disabled=galleryIndex===galleryPhotos.length-1;
+  $('photoNext').disabled=galleryIndex>=galleryPhotos.length-1;
 }
-function openPhotoViewer(photos,i){
-  if(!photos.length)return;galleryPhotos=photos;galleryIndex=i;renderPhotoViewer();
+function openPhotoViewer(photos,i,record=null){
+  if(!photos.length&&!record)return;
+  detailRecord=record;galleryPhotos=photos;galleryIndex=Math.max(0,Math.min(i,photos.length-1));
+  $('photoTitle').textContent=record?dated(record.date)+'の記録':'制作写真';
+  $('detailMemo').hidden=!record?.memo;$('detailMemoText').textContent=record?.memo||'';
+  $('detailMoss').hidden=!record;
+  renderPhotoViewer();
   if(!$('photoDialog').open)$('photoDialog').showModal();
 }
-$('photoPrev').onclick=()=>{if(galleryIndex>0){galleryIndex--;renderPhotoViewer()}};
-$('photoNext').onclick=()=>{if(galleryIndex<galleryPhotos.length-1){galleryIndex++;renderPhotoViewer()}};
+function openRecordDetail(r){openPhotoViewer(photosOf(r),0,r)}
+function movePhoto(delta){const next=galleryIndex+delta;if(next>=0&&next<galleryPhotos.length){galleryIndex=next;renderPhotoViewer()}}
+$('photoPrev').onclick=()=>movePhoto(-1);
+$('photoNext').onclick=()=>movePhoto(1);
+$('detailMoss').onclick=()=>{if(detailRecord)openMossDetail(detailRecord)};
+$('photoDialog').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();movePhoto(e.key==='ArrowLeft'?-1:1)}});
+let photoTouchStart=null;
+$('fullPhoto').addEventListener('touchstart',e=>{const t=e.changedTouches[0];photoTouchStart={x:t.clientX,y:t.clientY}},{passive:true});
+$('fullPhoto').addEventListener('touchend',e=>{if(!photoTouchStart)return;const t=e.changedTouches[0],dx=t.clientX-photoTouchStart.x,dy=t.clientY-photoTouchStart.y;photoTouchStart=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)movePhoto(dx<0?1:-1)},{passive:true});
+$('fullPhoto').addEventListener('touchcancel',()=>{photoTouchStart=null},{passive:true});
 const mossCatalog=[["fissidens","ホウオウゴケ","Fissidens nobilis","鳥の羽のように葉が左右に並ぶ苔。渓流沿いの湿った岩や斜面に生育する。","","agnestrekker","CC0 1.0","同定未確定の参考写真","https://www.inaturalist.org/photos/347317518","fissidens-natural.jpg"],["bartramia","タマゴケ","Bartramia pomiformis","細い葉が密集して丸みのある群落をつくる。球形の胞子嚢が特徴で、湿った土や岩に生育する。","Bartramia_pomiformis_(b,_152752-482425)_8589.JPG","HermannSchachner","CC0 1.0"],["pyrrhobryum","ヒノキゴケ","Pyrrhobryum dozyanum","細長い葉が茎を包み、小さな針葉樹のように見える。湿った林内の地面などに生育する。","Pyrrhobryum_dozyanum.jpg","Show ryu","CC BY-SA 3.0"],["hypnum","ハイゴケ","Hypnum plumaeforme","地面を這うように枝を伸ばして広がる苔。林内の地面や岩などを覆う緑のじゅうたんをつくる。","","damienxw","CC0 1.0","","https://www.inaturalist.org/photos/626258222","hypnum-natural.jpg"],["plagiomnium","コツボゴケ","Plagiomnium acutum","丸みのある葉が特徴で、湿ったときは葉が広がる。湿り気のある林内の地面などに生育する。","Plagiomnium_acutum.jpg","Show ryu","CC BY-SA 3.0"],["leucobryum","ホソバオキナゴケ","Leucobryum juniperoideum","白緑色の細い葉が集まってクッション状の群落をつくる。林内の地面や樹木の根元に見られる。","Leucobryum_juniperoideum_(a,_143222-475506)_1261.JPG","HermannSchachner","CC0 1.0"],["bryum","ギンゴケ","Bryum argenteum","葉の先が白っぽく、銀緑色に見える小さな苔。街中の石垣や舗装の隙間でも見られる。","Bryum_argenteum,_silvergreen_bryum_moss_or_silvery_thread_moss_on_dark_moist_ground.jpg","Leo219","CC BY-SA 4.0"],["pogonatum","コスギゴケ","Pogonatum inflexum","細い葉が茎を取り囲み、上から見ると小さな星のように見える。土の斜面などに生育する。","","harum.koh","CC BY-SA","","https://www.inaturalist.org/photos/2707143","pogonatum-natural.jpg"],["polytrichum","ウマスギゴケ","Polytrichum commune","直立する茎に細長い葉がつく大型の苔。湿った地面にまとまって生育する。","Polytrichum_commune_.jpg","Hans Hillewaert","CC BY-SA 4.0"]].map(([id,name,latin,description,file,author,license,note,source,asset])=>({id,name,latin,description,file,author,license,note,source,asset}));
 const mossAliases={'鳳凰ゴケ':'ホウオウゴケ','鳳凰ごけ':'ホウオウゴケ','たまコケ':'タマゴケ','タマコケ':'タマゴケ'};
 function parseMoss(value){return [...new Set(String(value||'').split(/[、,，;；\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>Object.hasOwn(mossAliases,s)?mossAliases[s]:s))]}
@@ -784,14 +831,14 @@ function recordHero(date,photos){
     const b=el('button','record-photo '+cls);b.type='button';b.setAttribute('aria-label','制作写真 '+(idx+1)+' を拡大');b.onclick=()=>openPhotoViewer(photos,idx);const img=photoImage(photos[idx],idx);img.loading='eager';b.append(img);return b;
   };
   hero.append(makeImage('main',0),makeImage('detail-cut',1),makeImage('third-cut',2));
-  for(const c of ['rm-lime','rm-teal','rm-leaf','rm-green','rm-lime2','rm-berry']){const m=el('span','record-motif '+c);m.setAttribute('aria-hidden','true');hero.append(m)}
+  for(const c of ['rm-lime','rm-teal','rm-leaf']){const m=el('span','record-motif '+c);m.setAttribute('aria-hidden','true');hero.append(m)}
   const dt=el('div','record-date');dt.append(el('strong','',String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')),el('span','',d.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase()+' / '+d.getFullYear()));hero.append(dt);
   return hero
 }
 function recordFooter(r){
   const footer=el('div','record-footer');
   for(const c of ['fm1','fm2','fm3']){const m=el('span',c);m.setAttribute('aria-hidden','true');footer.append(m)}
-  const link=el('button','moss-link');link.type='button';link.append(el('span','','使用した苔'),el('span','moss-arrow','→'));link.onclick=()=>openMossDetail(r);footer.append(link);
+  const link=el('button','moss-link');link.type='button';link.append(el('span','','詳細'),el('span','moss-arrow','→'));link.onclick=()=>openRecordDetail(r);footer.append(link);
   return footer
 }
 let dayRecordId=null,dayMemoObserver=null;
