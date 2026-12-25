@@ -473,7 +473,7 @@ body{background:#fff}
 .week{font-family:Jost,system-ui,sans-serif;font-weight:700}
 .day .count{position:absolute;top:4%;left:4%;right:auto;bottom:auto;width:22%;height:22%;padding:0;display:grid;place-items:center;border-radius:0 100% 0 0;background:var(--green);color:var(--paper);font:700 12cqi/1 Jost,system-ui,sans-serif;box-shadow:none;z-index:4;isolation:isolate}
 .day .count>span{transform:translate(-12%,13%)}
-.day .count.needs-contrast{box-shadow:inset 0 0 0 1px var(--paper)}
+.day .count.needs-contrast{box-shadow:none}
 .calendarfoot .dot{width:14px;height:14px;border-radius:0 100% 0 0;background:var(--green);display:inline-block}
 #settingsDialog{width:min(492px,calc(100vw - 28px),calc((100dvh - 105px)*.75));max-height:calc(100dvh - 24px);background:var(--paper);border:0;border-radius:0;padding:0;box-shadow:none;color:var(--green);container-type:inline-size;font-family:"Zen Kaku Gothic New",sans-serif}
 #settingsDialog [hidden]{display:none!important}
@@ -930,7 +930,7 @@ function render(force=false){
     b.disabled=future;
     b.setAttribute('aria-label',k+(future?'（まだ開けません）':' '+rs.length+'件'));
     b.insertAdjacentHTML('afterbegin',patternSvg(patterns.get(d)));b.append(el('span','num',d));
-    if(rs.length){const mark=el('span','count');if([[9,9],[10,20],[18,18],[24,27]].some(([x,y])=>patternColorAt(patterns.get(d),x,y)===PATTERN_COLORS.forest))mark.classList.add('needs-contrast');mark.append(el('span','',rs.length));b.append(mark)}
+    if(rs.length){const mark=el('span','count');mark.append(el('span','',rs.length));b.append(mark)}
     b.dataset.date=k;if(!future)b.onclick=()=>animateOpenDay(k,patterns.get(d),d,b);days.append(b);
   }
   if(showingWorks)renderWorks();
@@ -1280,10 +1280,10 @@ async function flightPieces(stage,tile,date,incoming){
       stage.append(part);return {part,travel:puzzleVector(region,r.width*.35,i).split(' rotate(')[0]}
     });
     tile.hidden=true;
-    const stagger=Math.min(16,80/Math.max(1,pieces.length-1));
+    const stagger=incoming?Math.min(55,300/Math.max(1,pieces.length-1)):Math.min(65,360/Math.max(1,pieces.length-1));
     const animations=pieces.map(({part,travel},i)=>part.animate(incoming?
-      [{transform:travel,opacity:0},{transform:'none',opacity:1}]:[{transform:'none',opacity:1},{transform:travel,opacity:0}],
-      {duration:350-stagger*(pieces.length-1),delay:i*stagger,fill:'both',easing:'cubic-bezier(.22,.75,.25,1)'}));
+      [{transform:travel,opacity:0},{transform:travel,opacity:1,offset:.22},{transform:'none',opacity:1}]:[{transform:'none',opacity:1},{transform:travel,opacity:1,offset:.78},{transform:travel,opacity:0}],
+      {duration:incoming?320:360,delay:(incoming?pieces.length-1-i:i)*stagger,fill:'both',easing:incoming?'cubic-bezier(.2,.7,.25,1)':'cubic-bezier(.3,.05,.35,1)'}));
     await animationDone(animations);
     if(incoming)tile.hidden=false;
     pieces.forEach(({part})=>part.remove());
