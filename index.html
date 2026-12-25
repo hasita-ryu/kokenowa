@@ -111,7 +111,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 /* Geometric calendar: square tiles and a reserved, dark lower-right color field. */
 .days{gap:2px;background:transparent}
 .week{gap:2px}
-.day{border:0;border-radius:0;aspect-ratio:1/1;overflow:hidden;background:#F9F6E8;container-type:inline-size}
+.day{border:0;border-radius:0;aspect-ratio:1/1;overflow:hidden;background:transparent;container-type:inline-size}
+.day.has.no-photo{background:transparent}
 .day.blank{background:transparent}
 .day .day-pattern{display:block;width:100%;height:100%;stroke:none;position:absolute;inset:0}
 .day.future .day-pattern{opacity:.8}
@@ -165,7 +166,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #puzzleMotion{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
 .puzzle-stage{position:absolute;transform-origin:50% 50%;will-change:transform;overflow:visible;pointer-events:none}
 .puzzle-original,.puzzle-piece{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform-origin:50% 50%;will-change:transform,opacity}
-.puzzle-original{container-type:inline-size;background:#F9F6E8}
+.puzzle-original{container-type:inline-size;background:transparent}
 .puzzle-original .day-pattern{position:absolute;inset:0;width:100%;height:100%;stroke:none;display:block}
 .puzzle-original.future .day-pattern{opacity:.8}
 .puzzle-original .puzzle-num{position:absolute;right:7%;bottom:5%;font-family:Jost,system-ui,sans-serif;font-weight:700;font-size:27cqi;line-height:1;color:#F9F6E8}
@@ -575,7 +576,7 @@ function makePattern(rng,accent){
   }return p;
 }
 function patternColorAt(p,x,y){
-  if(p.dateQuarter&&x>=60&&y>=60&&(x-120)**2+(y-120)**2<=3600)return p.dateQuarter;
+  if(p.dateQuarter&&x>=60&&y>=60)return (x-120)**2+(y-120)**2<=3600?p.dateQuarter:null;
   let [u,v]=quarterRotate(x-60,y-60,-p.rot);
   if(p.mirror)u=-u;
   if(p.mode==='whole'){u+=60;v+=60;let c=p.colors[0];for(const l of p.layers)if(contains(l.kind,u,v,120))c=l.color;return c}
@@ -603,13 +604,17 @@ function fallbackDatePattern(rng,accent){
   const fg=weightedColor(rng,[bg,...(accent?[PATTERN_COLORS.ivory,PATTERN_COLORS.berry,PATTERN_COLORS.violet]:[])]);
   return {colors:[bg,fg],rot:0,mirror:false,layers:[{kind:'half',color:fg}],code:'whole-1',mode:'whole'};
 }
+let patternSvgSerial=0;
 function patternSvg(p){
   let inside='<rect width="120" height="120" fill="'+p.colors[0]+'"/>';
   if(p.mode==='whole'){for(const l of p.layers)inside+=shapeSvg(l.kind,120,l.color)}
   else for(let i=0;i<4;i++){let s=p.quads[i],a=p.colors[0],b=p.quadColors[i],inv=s%2;
     inside+='<g transform="translate(60 60) rotate('+(i*90)+')">'+shapeSvg('full',60,s<2?(s===0?a:b):(inv?b:a))+(s<2?'':shapeSvg(shapeKinds[Math.floor(s/2)-1],60,inv?a:b))+'</g>';
   }
-  return '<svg class="day-pattern" viewBox="0 0 120 120" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="rotate('+(p.rot*90)+' 60 60)">'+(p.mirror?'<g transform="translate(120 0) scale(-1 1)">':'')+inside+(p.mirror?'</g>':'')+'</g>'+(p.dateQuarter?'<path d="M120 120 H60 A60 60 0 0 1 120 60 Z" fill="'+p.dateQuarter+'"/>':'')+'</svg>';
+  const original='<g transform="rotate('+(p.rot*90)+' 60 60)">'+(p.mirror?'<g transform="translate(120 0) scale(-1 1)">':'')+inside+(p.mirror?'</g>':'')+'</g>';
+  const clipId='date-quarter-clip-'+(++patternSvgSerial);
+  const artwork=p.dateQuarter?'<defs><clipPath id="'+clipId+'" clipPathUnits="userSpaceOnUse"><path d="M0 0 H120 V60 H60 V120 H0 Z" fill="white"/></clipPath></defs><g clip-path="url(#'+clipId+')">'+original+'</g><path d="M120 120 H60 A60 60 0 0 1 120 60 Z" fill="'+p.dateQuarter+'"/>':original;
+  return '<svg class="day-pattern" viewBox="0 0 120 120" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'+artwork+'</svg>';
 }
 function patternEdge(p,side){const ep=.05;return [10,30,50,70,90,110].map(n=>side==='left'?patternColorAt(p,ep,n):side==='right'?patternColorAt(p,120-ep,n):side==='top'?patternColorAt(p,n,ep):patternColorAt(p,n,120-ep))}
 function edgeScore(a,b){let score=0;for(let i=0;i<a.length;i++){if(a[i]===b[i])score+=1.55;if(i>0&&(a[i]!==a[i-1])===(b[i]!==b[i-1]))score+=.28;}return score}
@@ -750,7 +755,7 @@ const PUZZLE_RES=144;
 function puzzleRegions(labels,n,palette){
   const seen=new Uint8Array(n*n),regions=[];
   for(let start=0;start<labels.length;start++){
-    if(seen[start])continue;
+    if(seen[start]||labels[start]===255)continue;
     const ci=labels[start],queue=[start],rows=new Map();seen[start]=1;
     let sx=0,sy=0,rightBottom=false;
     for(let i=0;i<queue.length;i++){
@@ -785,6 +790,7 @@ async function getPuzzleRegions(p){
     const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,n,n);
     const data=ctx.getImageData(0,0,n,n).data;
     for(let i=0;i<labels.length;i++){
+      if(data[i*4+3]<128){labels[i]=255;continue}
       let best=Infinity,ci=0;for(let j=0;j<rgb.length;j++){let c=rgb[j],k=i*4,d=(data[k]-c[0])**2+(data[k+1]-c[1])**2+(data[k+2]-c[2])**2;if(d<best){best=d;ci=j}}
       labels[i]=ci
     }
