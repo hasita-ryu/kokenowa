@@ -591,6 +591,11 @@ body.view-transitioning :is(#calendarView,#worksView,#cornerMenu){pointer-events
 #mossSteps{display:flex;gap:1cqi;flex-wrap:wrap;justify-content:center}
 #mossDialog #mossSteps button{width:2.8cqi;height:2.8cqi;border-radius:0 100% 0 0;background:#CBD9CA}
 #mossDialog #mossSteps button[aria-current=true]{background:var(--green)}
+/* Shared quarter-circle close control for the day record. */
+#daySheet>.modalhead{right:0;top:0}
+#daySheet>.modalhead .iconbtn{width:12.5cqi;height:12.5cqi;min-width:0;min-height:0;border:0;border-radius:0 0 0 100%;background:#009E98;color:var(--paper);padding:0;box-shadow:none}
+#daySheet>.modalhead .iconbtn svg{width:30%;height:30%;transform:translate(25%,-25%)}
+#daySheet>.modalhead .iconbtn:focus-visible{outline:2px solid var(--paper);outline-offset:-5px}
 </style>
 </head>
 <body>
