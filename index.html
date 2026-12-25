@@ -333,7 +333,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #photoDialog .detail-memo h3{font-size:16px;color:var(--green);margin:0 0 8px}
 #photoDialog .detail-memo p{margin:0}
 #photoDialog .detail-moss{display:flex;align-items:center;justify-content:space-between;background:#EAEEDF;color:var(--green);width:100%;padding:15px 18px;font-weight:700;margin-top:16px}
-#editCard{width:100%;aspect-ratio:1;margin:12px 0 20px}
+.editor-card-wrap{position:relative;width:100%;aspect-ratio:1;margin:12px 0 20px}
+#editCard{width:100%;height:100%;aspect-ratio:1;margin:0}
+#dateInput{position:absolute;top:4.5%;left:52.5%;width:43%;height:20%;min-width:0;min-height:0;z-index:8;margin:0;padding:0;border:0;opacity:0;cursor:pointer;pointer-events:auto}
+#dateInput::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
+.editor-card-wrap:has(#dateInput:focus-visible) #editCard .record-date{outline:2px solid #739768;outline-offset:3px}
 #editCard>.day-record{min-height:0;height:100%}
 #editCard .record-photo{display:grid;place-items:center;cursor:pointer}
 #editCard .record-photo img{position:absolute;inset:0}
@@ -484,8 +488,10 @@ body{background:#fff}
 <dialog id="editor" aria-labelledby="editorTitle">
   <div class="modalhead"><h2 id="editorTitle">制作記録を追加</h2><button class="iconbtn" type="button" id="closeEditor" data-icon="x" aria-label="閉じる"></button></div>
   <form id="recordForm">
-    <label class="field">制作日<input id="dateInput" type="date" required></label>
-    <div id="editCard"></div>
+    <div class="editor-card-wrap">
+      <div id="editCard"></div>
+      <input id="dateInput" type="date" required aria-label="制作日を変更" title="制作日を変更">
+    </div>
     <input id="photo" type="file" accept="image/*" hidden>
     <p class="caption">写真枠をタップして写真を登録・調整できます。</p>
     <fieldset class="field moss-choice-field"><legend>使用した苔（任意・複数選択可）</legend><div id="mossChoices" class="moss-choices"></div></fieldset>
@@ -1073,6 +1079,16 @@ $('cropClose').onclick=()=>$('cropDialog').close();
 $('cropReplace').onclick=()=>$('photo').click();
 $('cropRemove').onclick=()=>{photoData[editSlot]=null;$('cropDialog').close();updatePreview()};
 $('cropSave').onclick=()=>{if(!cropState)return;try{const g=cropGeometry(),c=document.createElement('canvas');c.width=c.height=1200;const ctx=c.getContext('2d'),scale=1200/g.n;ctx.drawImage($('cropImage'),g.left*scale,g.top*scale,g.w*scale,g.h*scale);photoData[editSlot]=c.toDataURL('image/jpeg',.9);$('cropDialog').close();updatePreview()}catch(e){toast('写真の調整を保存できませんでした。写真を再選択してください')}};
+// The native date control covers the card's visible date; its value and
+// max constraint remain part of the record form.
+function showEditorDatePicker(e){
+ const input=$('dateInput');
+ if(typeof input.showPicker==='function'){
+   try{input.showPicker();e.preventDefault()}catch(_){/* Native input remains clickable on browsers without showPicker support. */}
+ }
+}
+$('dateInput').addEventListener('click',showEditorDatePicker);
+$('dateInput').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')showEditorDatePicker(e)});
 $('dateInput').onchange=()=>{if($('dateInput').value)updatePreview()};
 function openEditor(date,r=null){
   if(!isAdmin)return;
