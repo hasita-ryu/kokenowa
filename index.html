@@ -113,6 +113,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .week{gap:2px}
 .day{border:0;border-radius:0;aspect-ratio:1/1;overflow:hidden;background:#F9F6E8;container-type:inline-size}
 .day.blank{background:transparent}
+/* Hover grows only the pointed-at tile, without moving the calendar grid. */
+@media(hover:hover) and (pointer:fine){
+  #days .day:not(.blank){z-index:1;transform:scale(1);transition:transform 320ms cubic-bezier(.22,.75,.25,1),z-index 0s 320ms}
+  #days .day:not(.blank):hover{z-index:5;transform:scale(1.045);transition:transform 320ms cubic-bezier(.22,.75,.25,1),z-index 0s}
+}
+@media(prefers-reduced-motion:reduce){#days .day:not(.blank){transition:none!important;transform:none!important}}
 .day .day-pattern{display:block;width:100%;height:100%;stroke:none;position:absolute;inset:0}
 .day.future .day-pattern{opacity:.8}
 .day.future:disabled{opacity:1;cursor:default}
