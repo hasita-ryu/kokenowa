@@ -117,7 +117,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .day.future .day-pattern{opacity:.8}
 .day.future:disabled{opacity:1;cursor:default}
 .day.has:after,.day.has.no-photo:after{display:none}
-.day .num,.day.has .num,.day.has.no-photo .num,.day.today .num{top:auto;left:auto;right:7%;bottom:5%;min-width:0;width:auto;height:auto;line-height:1;padding:0;background:none;color:#F9F6E8;text-align:right;font-family:Jost,system-ui,sans-serif;font-size:18px;font-size:27cqi;font-weight:700;text-shadow:none;border:0;border-radius:0;z-index:3;font-variant-numeric:tabular-nums}
+.day .num,.day.has .num,.day.has.no-photo .num,.day.today .num{top:auto;left:auto;right:11%;bottom:5%;min-width:0;width:auto;height:auto;line-height:1;padding:0;background:none;color:#F9F6E8;text-align:right;font-family:Jost,system-ui,sans-serif;font-size:18px;font-size:27cqi;font-weight:700;text-shadow:none;border:0;border-radius:0;z-index:3;font-variant-numeric:tabular-nums}
 .day.selected{border:0;box-shadow:none}
 .day.today:before{content:"";position:absolute;inset:0;border:1px solid #F9F6E8;box-shadow:inset 0 0 0 1px #07583B;pointer-events:none;z-index:2}
 .day .count{z-index:4;left:3px;top:3px;right:auto;bottom:auto;background:#F9F6E8;color:#07583B;padding:1px 4px;border-radius:3px;font-weight:700;line-height:15px;font-size:10px}
@@ -168,7 +168,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .puzzle-original{container-type:inline-size;background:#F9F6E8}
 .puzzle-original .day-pattern{position:absolute;inset:0;width:100%;height:100%;stroke:none;display:block}
 .puzzle-original.future .day-pattern{opacity:.8}
-.puzzle-original .puzzle-num{position:absolute;right:7%;bottom:5%;font-family:Jost,system-ui,sans-serif;font-weight:700;font-size:27cqi;line-height:1;color:#F9F6E8}
+.puzzle-original .puzzle-num{position:absolute;right:11%;bottom:5%;font-family:Jost,system-ui,sans-serif;font-weight:700;font-size:27cqi;line-height:1;color:#F9F6E8}
 .puzzle-piece svg{display:block;width:100%;height:100%;overflow:visible;stroke:none;fill:none}
 @media(max-width:750px){#dayDialog{padding:0}#daySheet{padding:18px}}
 
@@ -575,6 +575,7 @@ function makePattern(rng,accent){
   }return p;
 }
 function patternColorAt(p,x,y){
+  if(p.dateQuarter&&x>=60&&y>=60&&(x-60)**2+(y-120)**2<=3600)return p.dateQuarter;
   let [u,v]=quarterRotate(x-60,y-60,-p.rot);
   if(p.mirror)u=-u;
   if(p.mode==='whole'){u+=60;v+=60;let c=p.colors[0];for(const l of p.layers)if(contains(l.kind,u,v,120))c=l.color;return c}
@@ -608,7 +609,7 @@ function patternSvg(p){
   else for(let i=0;i<4;i++){let s=p.quads[i],a=p.colors[0],b=p.quadColors[i],inv=s%2;
     inside+='<g transform="translate(60 60) rotate('+(i*90)+')">'+shapeSvg('full',60,s<2?(s===0?a:b):(inv?b:a))+(s<2?'':shapeSvg(shapeKinds[Math.floor(s/2)-1],60,inv?a:b))+'</g>';
   }
-  return '<svg class="day-pattern" viewBox="0 0 120 120" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="rotate('+(p.rot*90)+' 60 60)">'+(p.mirror?'<g transform="translate(120 0) scale(-1 1)">':'')+inside+(p.mirror?'</g>':'')+'</g></svg>';
+  return '<svg class="day-pattern" viewBox="0 0 120 120" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="rotate('+(p.rot*90)+' 60 60)">'+(p.mirror?'<g transform="translate(120 0) scale(-1 1)">':'')+inside+(p.mirror?'</g>':'')+'</g>'+(p.dateQuarter?'<path d="M60 120 V60 A60 60 0 0 1 120 120 Z" fill="'+p.dateQuarter+'"/>':'')+'</svg>';
 }
 function patternEdge(p,side){const ep=.05;return [10,30,50,70,90,110].map(n=>side==='left'?patternColorAt(p,ep,n):side==='right'?patternColorAt(p,120-ep,n):side==='top'?patternColorAt(p,n,ep):patternColorAt(p,n,120-ep))}
 function edgeScore(a,b){let score=0;for(let i=0;i<a.length;i++){if(a[i]===b[i])score+=1.55;if(i>0&&(a[i]!==a[i-1])===(b[i]!==b[i-1]))score+=.28;}return score}
@@ -630,7 +631,12 @@ function monthPatterns(y,m){
     }
     if(!best)best=fallbackDatePattern(rng,accentDays.get(d));
     slots.set(pos,best);days.set(d,best)
-  }if(patternCache.size>=36)patternCache.delete(patternCache.keys().next().value);patternCache.set(id,days);return days;
+  }
+  // Preserve every existing tile selection, then replace only its date quadrant
+  // with the same upper-right quarter circle. Independent seeded colors keep dates stable.
+  const quarterColors=[PATTERN_COLORS.forest,PATTERN_COLORS.green,PATTERN_COLORS.teal,PATTERN_COLORS.violet,PATTERN_COLORS.berry];
+  for(const [d,p] of days){const base=patternColorAt(p,119.99,119.99),choices=quarterColors.filter(c=>c!==base),rng=seededRandom(seedHash('WARDIAN/date-quarter/'+y+'/'+m+'/'+d));days.set(d,{...p,dateQuarter:choices[Math.floor(rng()*choices.length)]})}
+  if(patternCache.size>=36)patternCache.delete(patternCache.keys().next().value);patternCache.set(id,days);return days;
 }
 
 let selected=todayKey(),month=new Date(calendarToday().getFullYear(),calendarToday().getMonth(),1),records=[],editing=null,photoData=[],busy=false,db,toastTimer;
@@ -771,7 +777,7 @@ function puzzleRegions(labels,n,palette){
 }
 function puzzleRgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))}
 async function getPuzzleRegions(p){
-  const n=PUZZLE_RES,colors=[...new Set(p.colors)],rgb=colors.map(puzzleRgb),labels=new Uint8Array(n*n);
+  const n=PUZZLE_RES,colors=[...new Set([...p.colors,...(p.dateQuarter?[p.dateQuarter]:[])])],rgb=colors.map(puzzleRgb),labels=new Uint8Array(n*n);
   try{
     let svg=patternSvg(p).replace('<svg ','<svg width="'+n+'" height="'+n+'" ');
     let im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();
@@ -791,7 +797,7 @@ async function getPuzzleRegions(p){
 function puzzleFill(c,future){if(!future)return c;let rgb=puzzleRgb(c),ivory=puzzleRgb(PATTERN_COLORS.ivory);return '#'+rgb.map((v,i)=>Math.round(.8*v+.2*ivory[i]).toString(16).padStart(2,'0')).join('')}
 function puzzlePieceMarkup(pattern,r,d,future,id){
   const inner=patternSvg(pattern).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'').replace(/fill="(#[0-9A-Fa-f]{6})"/g,(_,c)=>'fill="'+(c===r.color?'white':'black')+'"');
-  const digit=r.date?'<text x="111.6" y="111" text-anchor="end" font-family="Jost, sans-serif" font-size="32.4" font-weight="700" fill="#F9F6E8">'+d+'</text>':'';
+  const digit=r.date?'<text x="106.8" y="111" text-anchor="end" font-family="Jost, sans-serif" font-size="32.4" font-weight="700" fill="#F9F6E8">'+d+'</text>':'';
   return '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><mask id="'+id+'m" x="0" y="0" width="120" height="120" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" style="mask-type:luminance">'+inner+'</mask><clipPath id="'+id+'c" clipPathUnits="userSpaceOnUse"><path fill="white" d="'+r.clip+'"/></clipPath></defs><g clip-path="url(#'+id+'c)" mask="url(#'+id+'m)"><rect width="120" height="120" fill="'+puzzleFill(r.color,future)+'"/></g>'+digit+'</svg>';
 }
 function puzzleVector(r,size,i){
