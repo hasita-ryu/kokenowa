@@ -446,7 +446,7 @@ body{background:#fff}
 <div class="layout">
 <section aria-label="制作カレンダー"><div class="calendar-heading"><div class="monthbar"><h2 class="monthtitle" id="monthTitle"></h2><div class="monthnav"><button data-icon="left" id="prev" aria-label="前の月"></button><button class="today-btn" id="today">TODAY</button><button data-icon="right" id="next" aria-label="次の月"></button></div></div>
 <div class="stats"><div class="stat stat-total"><small>TOTAL WORKS</small><strong id="total">0</strong></div><div class="stat stat-month"><small>THIS MONTH</small><strong id="monthCount">0</strong></div><div class="stat stat-streak"><small>STREAK</small><strong id="streak">0</strong><span class="unit">DAYS</span></div></div></div>
-<div class="calendar"><div class="week"><span aria-label="Sunday" title="Sunday">S</span><span aria-label="Monday" title="Monday">M</span><span aria-label="Tuesday" title="Tuesday">T</span><span aria-label="Wednesday" title="Wednesday">W</span><span aria-label="Thursday" title="Thursday">T</span><span aria-label="Friday" title="Friday">F</span><span aria-label="Saturday" title="Saturday">S</span></div><div class="days" id="days"></div><div class="calendarfoot"><span class="dot"></span>制作記録あり </div></div></section>
+<div class="calendar"><div class="week"><span aria-label="Sunday" title="Sunday">S</span><span aria-label="Monday" title="Monday">M</span><span aria-label="Tuesday" title="Tuesday">T</span><span aria-label="Wednesday" title="Wednesday">W</span><span aria-label="Thursday" title="Thursday">T</span><span aria-label="Friday" title="Friday">F</span><span aria-label="Saturday" title="Saturday">S</span></div><div class="days" id="days"></div><div class="calendarfoot" title="制作記録あり"><span class="dot"></span>RECORDED</div></div></section>
 </div></main>
 <main id="worksView" hidden aria-labelledby="worksTitle">
   <h2 class="monthtitle" id="worksTitle">ALL WORKS</h2>
@@ -460,7 +460,7 @@ body{background:#fff}
   <div id="cornerActions" inert aria-hidden="true">
     <button type="button" class="corner-item" id="newTop" hidden><span>記録を追加</span><span data-icon="plus"></span></button>
     <button type="button" class="corner-item" id="settings"><span id="settingsMenuLabel">管理者ログイン</span><span data-icon="settings"></span></button>
-    <button type="button" class="corner-item" id="switchWorks"><span id="switchWorksLabel">作品一覧</span><span id="switchWorksIcon" data-icon="gallery"></span></button>
+    <button type="button" class="corner-item" id="switchWorks"><span id="switchWorksLabel">WORKS</span><span id="switchWorksIcon" data-icon="gallery"></span></button>
   </div>
 </div>
 <dialog id="dayDialog" aria-labelledby="dayTitle"><div id="daySheet">
@@ -1009,7 +1009,7 @@ function renderWorks(){
 function setWorksView(show){
   showingWorks=show;
   $('calendarView').hidden=show;$('worksView').hidden=!show;
-  $('switchWorksLabel').textContent=show?'カレンダー':'作品一覧';
+  $('switchWorksLabel').textContent=show?'CALENDAR':'WORKS';
   $('switchWorksIcon').innerHTML=icon(show?'calendar':'gallery');
   if(show)renderWorks();else clearWorks();
   window.scrollTo(0,0);
