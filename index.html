@@ -596,6 +596,8 @@ body.view-transitioning :is(#calendarView,#worksView,#cornerMenu){pointer-events
 #daySheet>.modalhead .iconbtn{width:12.5cqi;height:12.5cqi;min-width:0;min-height:0;border:0;border-radius:0 0 0 100%;background:#009E98;color:var(--paper);padding:0;box-shadow:none}
 #daySheet>.modalhead .iconbtn svg{width:30%;height:30%;transform:translate(25%,-25%)}
 #daySheet>.modalhead .iconbtn:focus-visible{outline:2px solid var(--paper);outline-offset:-5px}
+/* Keep the close control visually independent on the day sheet. */
+#dayRecords>.day-record .rm-teal{display:none}
 </style>
 </head>
 <body>
