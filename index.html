@@ -235,15 +235,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 /* A daily card always occupies exactly one square; no internal scrolling. */
 #dayRecords{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden;overscroll-behavior:none}
-:is(#dayRecords,#editCard)>.day-record{width:100%;height:100%;min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,5fr) minmax(0,2fr) minmax(0,1fr);justify-content:stretch;justify-items:stretch;overflow:hidden}
-:is(#dayRecords,#editCard)>.day-record .record-hero{grid-column:1;grid-row:1;width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:auto}
-:is(#dayRecords,#editCard)>.day-record .record-memo{min-height:0;height:100%;display:flex;flex-direction:column;overflow:hidden;padding:2.1cqi 3.75cqi 1.5cqi}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record{width:100%;height:100%;min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,5fr) minmax(0,2fr) minmax(0,1fr);justify-content:stretch;justify-items:stretch;overflow:hidden}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-hero{grid-column:1;grid-row:1;width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:auto}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-memo{min-height:0;height:100%;display:flex;flex-direction:column;overflow:hidden;padding:2.1cqi 3.75cqi 1.5cqi}
 .record-memo .memo-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;margin-bottom:1.3cqi;min-height:0}
 .record-memo .memo-heading h3{margin:0;line-height:1.35}
 .record-memo .memo-more{color:var(--green);font-size:clamp(10px,1.9cqi,12px);font-weight:650;padding:2px 0;white-space:nowrap}
 .record-memo .memo-more:hover{text-decoration:underline}
 .record-memo .memo-copy{flex:1;min-height:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical}
-:is(#dayRecords,#editCard)>.day-record .record-footer{min-height:0;height:100%;overflow:hidden;align-items:center}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-footer{min-height:0;height:100%;overflow:hidden;align-items:center}
 .record-footer .moss-link{min-height:0;height:100%;height:min(44px,100%);padding:0 2.5cqi}
 .record-footer .fm1,.record-footer .fm2,.record-footer .fm3{height:100%;width:100%;aspect-ratio:1}
 #dayRecords>.empty-record .record-memo{grid-area:2/1/4/2;width:100%;display:grid;place-items:center}
@@ -295,30 +295,30 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .moss-choice input{width:16px;height:16px;margin:0;flex:none;accent-color:var(--green)}
 
 /* Approved Wardian daily card — 640-unit square, 40-unit sub-grid. */
-:is(#dayRecords,#editCard)>.day-record{display:block;position:relative}
-:is(#dayRecords,#editCard)>.day-record .record-hero{position:absolute;inset:0;display:block;pointer-events:none;overflow:hidden}
-:is(#dayRecords,#editCard)>.day-record .record-photo{position:absolute;pointer-events:auto;z-index:1}
-:is(#dayRecords,#editCard)>.day-record .record-photo.main{left:0;top:0;width:50%;height:50%;border-radius:50%}
-:is(#dayRecords,#editCard)>.day-record .record-photo.detail-cut{left:68.75%;top:25%;width:31.25%;height:31.25%;border-radius:100% 0 0 0}
-:is(#dayRecords,#editCard)>.day-record .record-photo.third-cut{left:68.75%;top:56.25%;width:31.25%;height:31.25%;border-radius:0 0 0 100%}
-:is(#dayRecords,#editCard)>.day-record .record-photo img{object-position:center}
-:is(#dayRecords,#editCard)>.day-record .record-motif{position:absolute;width:12.5%;height:12.5%}
-:is(#dayRecords,#editCard)>.day-record .rm-lime{top:0;left:50%}
-:is(#dayRecords,#editCard)>.day-record .rm-teal{top:12.5%;left:87.5%}
-:is(#dayRecords,#editCard)>.day-record .rm-leaf{display:block;top:37.5%;left:50%}
-:is(#dayRecords,#editCard)>.day-record .record-date{position:absolute;top:4.5%;left:52.5%;width:43%;margin:0;z-index:2}
-:is(#dayRecords,#editCard)>.day-record .record-date strong{font-size:11.25cqi;line-height:1.15}
-:is(#dayRecords,#editCard)>.day-record .record-date span{font-size:2.5cqi;font-weight:700;margin-top:1.4cqi}
-:is(#dayRecords,#editCard)>.day-record .record-memo{position:absolute;top:50%;left:0;width:62.5%;height:37.5%;background:transparent;padding:3.75cqi;z-index:2}
-:is(#dayRecords,#editCard)>.day-record .record-memo .memo-heading{margin-bottom:2.15cqi}
-:is(#dayRecords,#editCard)>.day-record .record-memo h3{font-size:clamp(12px,2.8125cqi,18px);font-weight:700}
-:is(#dayRecords,#editCard)>.day-record .record-memo p{font-size:clamp(11px,2.65625cqi,17px);line-height:1.7;font-weight:500}
-:is(#dayRecords,#editCard)>.day-record .record-footer{position:absolute;bottom:0;left:0;width:100%;height:12.5%;background:transparent;z-index:3;pointer-events:none}
-:is(#dayRecords,#editCard)>.day-record .record-footer .moss-link{grid-column:6/9;width:100%;height:100%;margin:0;padding:0 3.75cqi;background:#EAEEDF;border-radius:0;pointer-events:auto;font-size:clamp(12px,3.125cqi,20px);font-weight:700}
-:is(#dayRecords,#editCard)>.day-record .record-footer .moss-link:hover,:is(#dayRecords,#editCard)>.day-record .record-footer .moss-link:focus-visible{background:#DCE5D5}
-:is(#dayRecords,#editCard)>.day-record .record-pager{top:28%;left:50%;bottom:auto;width:17%;height:7%;pointer-events:auto}
-:is(#dayRecords,#editCard)>.day-record .entry-head{top:20%;right:13%;z-index:4}
-:is(#dayRecords,#editCard)>.day-record .entry-head .smallbtn{min-height:0;padding:.6cqi 1.5cqi;font-size:clamp(10px,2cqi,13px)}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record{display:block;position:relative}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-hero{position:absolute;inset:0;display:block;pointer-events:none;overflow:hidden}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-photo{position:absolute;pointer-events:auto;z-index:1}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-photo.main{left:0;top:0;width:50%;height:50%;border-radius:50%}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-photo.detail-cut{left:68.75%;top:25%;width:31.25%;height:31.25%;border-radius:100% 0 0 0}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-photo.third-cut{left:68.75%;top:56.25%;width:31.25%;height:31.25%;border-radius:0 0 0 100%}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-photo img{object-position:center}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-motif{position:absolute;width:12.5%;height:12.5%}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .rm-lime{top:0;left:50%}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .rm-teal{top:12.5%;left:87.5%}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .rm-leaf{display:block;top:37.5%;left:50%}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-date{position:absolute;top:4.5%;left:52.5%;width:43%;margin:0;z-index:2}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-date strong{font-size:11.25cqi;line-height:1.15}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-date span{font-size:2.5cqi;font-weight:700;margin-top:1.4cqi}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-memo{position:absolute;top:50%;left:0;width:62.5%;height:37.5%;background:transparent;padding:3.75cqi;z-index:2}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-memo .memo-heading{margin-bottom:2.15cqi}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-memo h3{font-size:clamp(12px,2.8125cqi,18px);font-weight:700}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-memo p{font-size:clamp(11px,2.65625cqi,17px);line-height:1.7;font-weight:500}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-footer{position:absolute;bottom:0;left:0;width:100%;height:12.5%;background:transparent;z-index:3;pointer-events:none}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-footer .moss-link{grid-column:6/9;width:100%;height:100%;margin:0;padding:0 3.75cqi;background:#EAEEDF;border-radius:0;pointer-events:auto;font-size:clamp(12px,3.125cqi,20px);font-weight:700}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-footer .moss-link:hover,:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-footer .moss-link:focus-visible{background:#DCE5D5}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .record-pager{top:28%;left:50%;bottom:auto;width:17%;height:7%;pointer-events:auto}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .entry-head{top:20%;right:13%;z-index:4}
+:is(#dayRecords,#editCard,#worksGrid)>.day-record .entry-head .smallbtn{min-height:0;padding:.6cqi 1.5cqi;font-size:clamp(10px,2cqi,13px)}
 #dayRecords>.empty-record .record-memo{display:grid;place-items:center;color:var(--muted)}
 #daySheet>.modalhead .iconbtn{width:7.5cqi;height:7.5cqi;min-width:0;min-height:0}
 #photoDialog .full-photo{background:#EAEEDF;touch-action:pan-y}
@@ -394,17 +394,62 @@ body{background:#fff}
  .stat .unit{font-size:9px}
 }
 @media(max-width:350px){.app{padding-inline:8px}.stat{padding-left:18px}.stat strong::before{left:-18px;width:14px}.stat small{font-size:9px}.stats{gap:5px}.monthnav{gap:0}}
+
+/* Corner menu: animate a true circular radius from the top-right viewport corner. */
+#menuDismiss{position:fixed;inset:0 0 0 0;z-index:29}
+#cornerMenu{--menu-radius:min(330px,100vw,100dvh);--menu-small:70px;position:fixed;z-index:30;top:0;right:0;width:var(--menu-radius);height:var(--menu-radius);pointer-events:none;isolation:isolate;clip-path:circle(var(--menu-small) at 100% 0%);transition:clip-path 480ms cubic-bezier(.2,.75,.25,1);background:var(--green);color:var(--paper)}
+#cornerMenu.is-open{clip-path:circle(var(--menu-radius) at 100% 0%)}
+#cornerToggle{position:absolute;top:0;right:0;width:var(--menu-small);height:var(--menu-small);border-radius:0 0 0 100%;padding:0;pointer-events:auto;display:block;color:var(--paper);background:transparent}
+#cornerToggle>span{position:absolute;left:58%;top:42%;transform:translate(-50%,-50%);display:grid;place-items:center}
+#cornerToggle svg{width:25px;height:25px;stroke-width:2}
+#cornerToggle:focus-visible{outline-offset:-6px;outline-color:var(--paper)}
+#cornerActions{position:absolute;top:calc(var(--menu-radius)*.23);right:calc(var(--menu-radius)*.075);width:calc(var(--menu-radius)*.67);display:flex;flex-direction:column;align-items:stretch;gap:4px;visibility:hidden;transition:visibility 0ms 480ms}
+#cornerMenu.is-open #cornerActions{visibility:visible;transition-delay:0ms}
+#cornerMenu .corner-item,#cornerMenu #newTop{position:relative;display:flex;justify-content:flex-end;align-items:center;gap:12px;width:100%;height:auto;min-height:44px;padding:5px 4px;background:transparent;color:var(--paper);border:0;border-radius:0;font:500 clamp(13px,4.2vw,17px)/1.3 "Zen Kaku Gothic New",sans-serif;white-space:nowrap;opacity:0;transform:translate(10px,-5px);pointer-events:none;transition:opacity 150ms ease,transform 180ms ease}
+#cornerMenu #newTop>span{position:static;transform:none;display:inline}
+#cornerMenu #newTop svg,#cornerMenu .corner-item svg{width:23px;height:23px;stroke-width:1.8}
+#cornerMenu .corner-item:hover,#cornerMenu #newTop:hover{color:#B7D719;background:transparent}
+#cornerMenu.is-open .corner-item,#cornerMenu.is-open #newTop{pointer-events:auto;opacity:1;transform:none;transition:opacity 240ms ease 180ms,transform 250ms ease 180ms}
+#cornerMenu.is-open #settings{transition-delay:235ms}
+#cornerMenu.is-open #switchWorks{transition-delay:290ms}
+#cornerMenu .corner-item:focus-visible{outline-offset:-2px;outline-color:var(--paper)}
+#worksTitle{margin:0 0 clamp(16px,2.3vw,32px);font-size:clamp(40px,6vw,76px)}
+#worksGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,26px)}
+#worksGrid>.day-record{width:100%;height:auto;aspect-ratio:1;min-height:0;border:0;overflow:hidden;font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif}
+#worksGrid .record-memo h3,#worksGrid .record-memo p,#worksGrid .memo-more,#worksGrid .moss-link{font-weight:500}
+#worksGrid .record-date span{font-weight:400}
+#worksGrid .record-memo p{font-size:clamp(10px,2.65625cqi,17px)}
+#worksGrid .record-memo h3{font-size:clamp(11px,2.8125cqi,18px)}
+#worksEmpty{color:var(--muted);margin:32px 0}
+@media(min-width:1500px){#worksGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:750px){#cornerMenu{--menu-small:58px}#worksGrid{grid-template-columns:1fr;gap:16px}#worksTitle{font-size:clamp(32px,10vw,54px)}}
+@media(max-height:300px){#cornerActions{top:54px;gap:0}#cornerMenu .corner-item,#cornerMenu #newTop{min-height:34px;font-size:13px;gap:7px}}
+@media(prefers-reduced-motion:reduce){#cornerMenu,#cornerMenu .corner-item,#cornerMenu #newTop,#cornerActions{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="header"><div class="brand"><h1><img class="wardian-wordmark" src="assets/wardian.svg?v=mixed" alt="Wardian" width="794" height="165"></h1></div><div class="header-actions"><button class="primary" id="newTop" aria-label="記録する" title="記録する" hidden><span data-icon="plus"></span></button><button class="iconbtn" id="settings" aria-label="管理者ログイン・設定" data-icon="settings"></button></div></header>
+<header class="header"><div class="brand"><h1><img class="wardian-wordmark" src="assets/wardian.svg?v=mixed" alt="Wardian" width="794" height="165"></h1></div><div class="header-actions" aria-hidden="true"></div></header>
 <main id="calendarView">
 <div class="layout">
 <section aria-label="制作カレンダー"><div class="calendar-heading"><div class="monthbar"><h2 class="monthtitle" id="monthTitle"></h2><div class="monthnav"><button data-icon="left" id="prev" aria-label="前の月"></button><button class="today-btn" id="today">今日</button><button data-icon="right" id="next" aria-label="次の月"></button></div></div>
 <div class="stats"><div class="stat stat-total"><small>TOTAL WORKS</small><strong id="total">0</strong></div><div class="stat stat-month"><small>THIS MONTH</small><strong id="monthCount">0</strong></div><div class="stat stat-streak"><small>STREAK</small><strong id="streak">0</strong><span class="unit">DAYS</span></div></div></div>
 <div class="calendar"><div class="week"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div><div class="days" id="days"></div><div class="calendarfoot"><span class="dot"></span>制作記録あり </div></div></section>
 </div></main>
+<main id="worksView" hidden aria-labelledby="worksTitle">
+  <h2 class="monthtitle" id="worksTitle">ALL WORKS</h2>
+  <div id="worksGrid"></div>
+  <p id="worksEmpty" hidden>まだ記録がありません</p>
+</main>
+</div>
+<div id="menuDismiss" hidden aria-hidden="true"></div>
+<div id="cornerMenu">
+  <button type="button" id="cornerToggle" aria-expanded="false" aria-controls="cornerActions" aria-label="メニューを開く"><span data-icon="menu"></span></button>
+  <div id="cornerActions" inert aria-hidden="true">
+    <button type="button" class="corner-item" id="newTop" hidden><span>記録を追加</span><span data-icon="plus"></span></button>
+    <button type="button" class="corner-item" id="settings"><span id="settingsMenuLabel">管理者ログイン</span><span data-icon="settings"></span></button>
+    <button type="button" class="corner-item" id="switchWorks"><span id="switchWorksLabel">作品一覧</span><span id="switchWorksIcon" data-icon="gallery"></span></button>
+  </div>
 </div>
 <dialog id="dayDialog" aria-labelledby="dayTitle"><div id="daySheet">
   <div class="modalhead"><div><h2 id="dayTitle"></h2><div class="date-label" id="dayCount"></div></div><button class="iconbtn" type="button" data-close="dayDialog" data-icon="x" aria-label="閉じる"></button></div>
@@ -455,7 +500,7 @@ body{background:#fff}
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
 <script>
-const paths={settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.9l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.6v.1a2 2 0 0 1-4 0V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.34l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.6-1h-.1a2 2 0 0 1 0-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.34-1.9l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3v-.1a2 2 0 0 1 4 0V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.34l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9 1.7 1.7 0 0 0 21 10h.1a2 2 0 0 1 0 4H21a1.7 1.7 0 0 0-1.6 1Z"/>',plus:'<path d="M12 5v14M5 12h14"/>',left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/>',gallery:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',camera:'<path d="M5 6h3l2-3h4l2 3h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 17v4h16v-4"/>'};
+const paths={menu:'<path d="M5 7h14M5 12h14M5 17h14"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.9l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.6v.1a2 2 0 0 1-4 0V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.34l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.6-1h-.1a2 2 0 0 1 0-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.34-1.9l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3v-.1a2 2 0 0 1 4 0V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.34l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9 1.7 1.7 0 0 0 21 10h.1a2 2 0 0 1 0 4H21a1.7 1.7 0 0 0-1.6 1Z"/>',plus:'<path d="M12 5v14M5 12h14"/>',left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/>',gallery:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',camera:'<path d="M5 6h3l2-3h4l2 3h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 17v4h16v-4"/>'};
 const icon=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[n]+'</svg>';document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
 const $=id=>document.getElementById(id);
 const key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -583,7 +628,7 @@ function monthPatterns(y,m){
 }
 
 let selected=todayKey(),month=new Date(calendarToday().getFullYear(),calendarToday().getMonth(),1),records=[],editing=null,photoData=[],busy=false,db,toastTimer;
-let isAdmin=false;
+let isAdmin=false,showingWorks=false;const worksMemoObservers=[];
 const BUCKET='kokenowa-photos';
 const photosBucket=cloud.storage.from(BUCKET);
 function publicPhoto(path){return photosBucket.getPublicUrl(path).data.publicUrl}
@@ -634,7 +679,8 @@ async function syncAdmin(){
   let allowed=false;
   if(session){let result=await cloud.from('kokenowa_admin_access').select('singleton').maybeSingle();allowed=!result.error&&!!result.data}
   isAdmin=allowed;
-  $('newTop').hidden=!allowed;$('loginForm').hidden=allowed;$('ownerSettings').hidden=!allowed;
+  $('newTop').hidden=!allowed;$('loginForm').hidden=allowed;$('ownerSettings').hidden=!allowed;$('settingsMenuLabel').textContent=allowed?'管理者設定':'管理者ログイン';
+  if(showingWorks)renderWorks();
   $('adminTitle').textContent=allowed?'管理者設定':'管理者ログイン';
   if(!allowed&&$('editor').open)$('editor').close();
   if($('dayDialog').open&&!puzzleBusy)openDay(selected);
@@ -681,6 +727,7 @@ function render(){
     if(rs.length)b.append(el('span','count','● '+rs.length));
     b.dataset.date=k;if(!future)b.onclick=()=>animateOpenDay(k,patterns.get(d),d,b);days.append(b);
   }
+  if(showingWorks)renderWorks();
 }
 
 // Connected color regions are identified from the actual rendered SVG. Each
@@ -889,25 +936,25 @@ function moveMoss(delta){const next=mossIndex+delta;if(next>=0&&next<mossPages.l
 $('mossPrev').onclick=()=>moveMoss(-1);$('mossNext').onclick=()=>moveMoss(1);
 $('mossDialog').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();moveMoss(e.key==='ArrowLeft'?-1:1)}});
 function openMossDetail(r){mossPages=parseMoss(r.moss);mossIndex=0;renderMossPage();if(!$('mossDialog').open)$('mossDialog').showModal()}
-function recordHero(date,photos){
+function recordHero(date,photos,lazy=false){
   const hero=el('div','record-hero'),d=fromKey(date);
   const makeImage=(cls,idx)=>{
     if(!photos[idx]){const blank=el('div','record-photo '+cls+' empty-photo');blank.setAttribute('aria-hidden','true');return blank}
-    const b=el('button','record-photo '+cls);b.type='button';b.setAttribute('aria-label','制作写真 '+(idx+1)+' を拡大');b.onclick=()=>openPhotoViewer(photos.slice(0,3),idx);const img=photoImage(photos[idx],idx);img.loading='eager';b.append(img);return b;
+    const b=el('button','record-photo '+cls);b.type='button';b.setAttribute('aria-label','制作写真 '+(idx+1)+' を拡大');b.onclick=()=>openPhotoViewer(photos.slice(0,3),idx);const img=photoImage(photos[idx],idx);img.loading=lazy?'lazy':'eager';b.append(img);return b;
   };
   hero.append(makeImage('main',0),makeImage('detail-cut',1),makeImage('third-cut',2));
   for(const c of ['rm-lime','rm-teal','rm-leaf']){const m=el('span','record-motif '+c);m.setAttribute('aria-hidden','true');hero.append(m)}
   const dt=el('div','record-date');dt.append(el('strong','',String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')),el('span','',d.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase()+' / '+d.getFullYear()));hero.append(dt);
   return hero
 }
-function recordFooter(r){
+function recordFooter(r,details=false){
   const footer=el('div','record-footer');
   for(const c of ['fm1','fm2','fm3']){const m=el('span',c);m.setAttribute('aria-hidden','true');footer.append(m)}
-  const link=el('button','moss-link');link.type='button';link.append(el('span','','使用した苔'),el('span','moss-arrow','→'));link.onclick=()=>openMossDetail(r);footer.append(link);
+  const link=el('button','moss-link');link.type='button';link.append(el('span','',details?'詳細':'使用した苔'),el('span','moss-arrow','→'));link.onclick=()=>details?openPhotoViewer(photosOf(r),0,r):openMossDetail(r);footer.append(link);
   return footer
 }
 let dayRecordId=null,dayMemoObserver=null;
-function makeMemo(r){
+function makeMemo(r,forWorks=false){
   const memo=el('section','record-memo'),heading=el('div','memo-heading'),more=el('button','memo-more','続きを読む →'),copy=el('p','memo-copy',r.memo||'まだ制作メモがありません。');
   more.type='button';more.hidden=true;
   more.onclick=()=>{$('memoDate').textContent=dated(r.date);$('memoFull').textContent=r.memo;$('memoDialog').showModal()};
@@ -922,9 +969,32 @@ function makeMemo(r){
     more.hidden=!exceeds||!r.memo;
   };
   requestAnimationFrame(fit);
-  if(typeof ResizeObserver!=='undefined'){dayMemoObserver=new ResizeObserver(fit);dayMemoObserver.observe(memo)}
+  if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(fit);observer.observe(memo);if(forWorks)worksMemoObservers.push(observer);else dayMemoObserver=observer}
   if(document.fonts?.ready)document.fonts.ready.then(fit);
   return memo;
+}
+function clearWorks(){for(const o of worksMemoObservers.splice(0))o.disconnect();$('worksGrid').replaceChildren()}
+function renderWorks(){
+  clearWorks();
+  const dest=$('worksGrid'),rs=sorted(records).filter(r=>r.date<=todayKey());
+  $('worksEmpty').hidden=rs.length!==0;
+  const fragment=document.createDocumentFragment();
+  for(const r of rs){
+    const entry=el('article','day-record');
+    entry.setAttribute('aria-label',dated(r.date)+'の制作記録');
+    entry.append(recordHero(r.date,photosOf(r),true));
+    if(isAdmin){const head=el('div','entry-head'),edit=el('button','smallbtn','編集');edit.type='button';edit.onclick=()=>openEditor(r.date,r);head.append(edit);entry.append(head)}
+    entry.append(makeMemo(r,true),recordFooter(r,true));fragment.append(entry);
+  }
+  dest.append(fragment);
+}
+function setWorksView(show){
+  showingWorks=show;
+  $('calendarView').hidden=show;$('worksView').hidden=!show;
+  $('switchWorksLabel').textContent=show?'カレンダー':'作品一覧';
+  $('switchWorksIcon').innerHTML=icon(show?'calendar':'gallery');
+  if(show)renderWorks();else clearWorks();
+  window.scrollTo(0,0);
 }
 function openDay(date,recordId=null){
    if(date>todayKey())return;
@@ -996,7 +1066,7 @@ function openEditor(date,r=null){
   renderMossChoices(r?.moss||'');$('photo').value='';
   $('deleteRecord').hidden=!r;updatePreview();$('editor').showModal()
 }
-function returnToDay(){if(busy)return;let d=editing?.date||selected;$('editor').close();openDay(d)}
+function returnToDay(){if(busy)return;let d=editing?.date||selected;$('editor').close();if(showingWorks)renderWorks();else openDay(d)}
 $('closeEditor').onclick=returnToDay;
 $('editor').addEventListener('cancel',e=>{e.preventDefault();returnToDay()});
 async function resizePhoto(file){let url=URL.createObjectURL(file);try{let img=new Image();img.src=url;await img.decode();let scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));let ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.86)}finally{URL.revokeObjectURL(url)}}
@@ -1007,20 +1077,36 @@ $('recordForm').onsubmit=async e=>{
   let date=$('dateInput').value;if(date>todayKey()){toast('今日以前の日付を選んでください');return}
   let rec={id:editing?.id||crypto.randomUUID?.()||String(Date.now())+'-'+Math.random(),date,moss:selectedMoss().join('、'),memo:$('memo').value.trim(),photos:photoData.filter(Boolean),created:editing?.created||Date.now(),updated:Date.now()};
   busy=true;$('saveRecord').disabled=true;$('deleteRecord').disabled=true;
-  try{await store.write([rec]);records=await store.all();selected=date;month=new Date(fromKey(date).getFullYear(),fromKey(date).getMonth(),1);$('editor').close();render();openDay(date,rec.id);toast('記録を保存しました')}
+  try{await store.write([rec]);records=await store.all();selected=date;month=new Date(fromKey(date).getFullYear(),fromKey(date).getMonth(),1);$('editor').close();render();if(!showingWorks)openDay(date,rec.id);toast('記録を保存しました')}
   catch(e){toast('保存できませんでした。通信状態と編集権限を確認してください')}
   finally{busy=false;$('saveRecord').disabled=false;$('deleteRecord').disabled=false}
 };
 $('deleteRecord').onclick=async()=>{
   if(busy||!isAdmin||!editing||!confirm('この制作記録を削除しますか？'))return;
   let date=editing.date;busy=true;
-  try{await store.write([editing.id],true);records=await store.all();$('editor').close();render();openDay(date);toast('記録を削除しました')}
+  try{await store.write([editing.id],true);records=await store.all();$('editor').close();render();if(!showingWorks)openDay(date);toast('記録を削除しました')}
   catch(e){toast('削除できませんでした')}finally{busy=false}
 };
 $('prev').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);selected=key(month);render()};$('next').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);selected=key(month);render()};
 $('today').onclick=()=>{let d=calendarToday();selected=key(d);month=new Date(d.getFullYear(),d.getMonth(),1);render()};
-$('newTop').onclick=()=>{let date=todayKey();selected=date;month=new Date(fromKey(date).getFullYear(),fromKey(date).getMonth(),1);render();openEditor(date)};
-$('settings').onclick=()=>$('settingsDialog').showModal();document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.dataset.close==='dayDialog'?animateCloseDay():$(b.dataset.close).close());
+let cornerOpen=false;
+function setCornerMenu(open,{restoreFocus=false}={}){
+  cornerOpen=open;
+  $('cornerMenu').classList.toggle('is-open',open);
+  $('cornerToggle').setAttribute('aria-expanded',String(open));
+  $('cornerToggle').setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');
+  $('cornerToggle').querySelector('span').innerHTML=icon(open?'x':'menu');
+  $('cornerActions').inert=!open;
+  $('cornerActions').setAttribute('aria-hidden',String(!open));
+  $('menuDismiss').hidden=!open;
+  if(restoreFocus)$('cornerToggle').focus({preventScroll:true});
+}
+$('cornerToggle').onclick=()=>setCornerMenu(!cornerOpen);
+$('menuDismiss').onclick=()=>setCornerMenu(false,{restoreFocus:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cornerOpen){e.preventDefault();setCornerMenu(false,{restoreFocus:true})}});
+$('switchWorks').onclick=()=>{setCornerMenu(false,{restoreFocus:true});setWorksView(!showingWorks)};
+$('newTop').onclick=()=>{if(!isAdmin)return;setCornerMenu(false,{restoreFocus:true});let date=todayKey();selected=date;month=new Date(fromKey(date).getFullYear(),fromKey(date).getMonth(),1);render();openEditor(date)};
+$('settings').onclick=()=>{setCornerMenu(false,{restoreFocus:true});$('settingsDialog').showModal()};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.dataset.close==='dayDialog'?animateCloseDay():$(b.dataset.close).close());
 async function exportRecord(r){
   const photos=await Promise.all(photosOf(r).map(async src=>{
     if(src.startsWith('data:'))return src;
