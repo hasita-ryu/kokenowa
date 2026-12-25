@@ -397,17 +397,23 @@ body{background:#fff}
 
 /* Corner menu: animate a true circular radius from the top-right viewport corner. */
 #menuDismiss{position:fixed;inset:0 0 0 0;z-index:29}
-#cornerMenu{--menu-radius:min(330px,100vw,100dvh);--menu-small:70px;position:fixed;z-index:30;top:0;right:0;width:var(--menu-radius);height:var(--menu-radius);pointer-events:none;isolation:isolate;clip-path:circle(var(--menu-small) at 100% 0%);transition:clip-path 480ms cubic-bezier(.2,.75,.25,1);background:var(--green);color:var(--paper)}
+#cornerMenu{--menu-radius:min(228px,100vw,100dvh);--menu-small:70px;position:fixed;z-index:30;top:0;right:0;width:var(--menu-radius);height:var(--menu-radius);pointer-events:none;isolation:isolate;clip-path:circle(var(--menu-small) at 100% 0%);transition:clip-path 480ms cubic-bezier(.2,.75,.25,1);background:var(--green);color:var(--paper)}
 #cornerMenu.is-open{clip-path:circle(var(--menu-radius) at 100% 0%)}
 #cornerToggle{position:absolute;top:0;right:0;width:var(--menu-small);height:var(--menu-small);border-radius:0 0 0 100%;padding:0;pointer-events:auto;display:block;color:var(--paper);background:transparent}
 #cornerToggle>span{position:absolute;left:58%;top:42%;transform:translate(-50%,-50%);display:grid;place-items:center}
 #cornerToggle svg{width:25px;height:25px;stroke-width:2}
 #cornerToggle:focus-visible{outline-offset:-6px;outline-color:var(--paper)}
-#cornerActions{position:absolute;top:calc(var(--menu-radius)*.23);right:calc(var(--menu-radius)*.075);width:calc(var(--menu-radius)*.67);display:flex;flex-direction:column;align-items:stretch;gap:4px;visibility:hidden;transition:visibility 0ms 480ms}
+#cornerActions{position:absolute;top:35px;right:12px;width:calc(100% - 24px);display:flex;flex-direction:column;align-items:flex-end;gap:0;visibility:hidden;transition:visibility 0ms 480ms}
+#cornerMenu #newTop{margin-right:60px}
+#cornerMenu #settings{margin-right:30px}
+#cornerMenu #switchWorks{margin-right:0}
+#cornerMenu:has(#newTop[hidden]){--menu-radius:min(202px,100vw,100dvh)}
+#cornerActions:has(#newTop[hidden]){top:54px}
+#cornerActions:has(#newTop[hidden]) #settings{margin-right:20px}
 #cornerMenu.is-open #cornerActions{visibility:visible;transition-delay:0ms}
-#cornerMenu .corner-item,#cornerMenu #newTop{position:relative;display:flex;justify-content:flex-end;align-items:center;gap:12px;width:100%;height:auto;min-height:44px;padding:5px 4px;background:transparent;color:var(--paper);border:0;border-radius:0;font:500 clamp(13px,4.2vw,17px)/1.3 "Zen Kaku Gothic New",sans-serif;white-space:nowrap;opacity:0;transform:translate(10px,-5px);pointer-events:none;transition:opacity 150ms ease,transform 180ms ease}
+#cornerMenu .corner-item,#cornerMenu #newTop{position:relative;display:flex;justify-content:flex-end;align-items:center;gap:8px;width:auto;height:44px;min-height:44px;padding:5px 4px;background:transparent;color:var(--paper);border:0;border-radius:0;font:500 15px/1.3 "Zen Kaku Gothic New",sans-serif;white-space:nowrap;opacity:0;transform:translate(10px,-5px);pointer-events:none;transition:opacity 150ms ease,transform 180ms ease}
 #cornerMenu #newTop>span{position:static;transform:none;display:inline}
-#cornerMenu #newTop svg,#cornerMenu .corner-item svg{width:23px;height:23px;stroke-width:1.8}
+#cornerMenu #newTop svg,#cornerMenu .corner-item svg{width:20px;height:20px;stroke-width:1.8}
 #cornerMenu .corner-item:hover,#cornerMenu #newTop:hover{color:#B7D719;background:transparent}
 #cornerMenu.is-open .corner-item,#cornerMenu.is-open #newTop{pointer-events:auto;opacity:1;transform:none;transition:opacity 240ms ease 180ms,transform 250ms ease 180ms}
 #cornerMenu.is-open #settings{transition-delay:235ms}
@@ -423,7 +429,7 @@ body{background:#fff}
 #worksEmpty{color:var(--muted);margin:32px 0}
 @media(min-width:1500px){#worksGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:750px){#cornerMenu{--menu-small:58px}#worksGrid{grid-template-columns:1fr;gap:16px}#worksTitle{font-size:clamp(32px,10vw,54px)}}
-@media(max-height:300px){#cornerActions{top:54px;gap:0}#cornerMenu .corner-item,#cornerMenu #newTop{min-height:34px;font-size:13px;gap:7px}}
+@media(max-height:240px),(max-width:240px){#cornerActions{top:31px;right:8px}#cornerActions:has(#newTop[hidden]){top:48px}#cornerMenu .corner-item,#cornerMenu #newTop{height:36px;min-height:36px;font-size:13px;gap:7px}#cornerMenu #newTop{margin-right:48px}#cornerMenu #settings{margin-right:24px}}
 @media(prefers-reduced-motion:reduce){#cornerMenu,#cornerMenu .corner-item,#cornerMenu #newTop,#cornerActions{transition:none!important}}
 </style>
 </head>
