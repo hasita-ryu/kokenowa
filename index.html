@@ -468,6 +468,84 @@ body{background:#fff}
 @media(max-width:750px){#cornerMenu{--menu-small:58px}#worksGrid{grid-template-columns:1fr;gap:16px}#worksTitle{font-size:clamp(32px,10vw,54px)}}
 @media(max-height:240px),(max-width:240px){#cornerActions{top:31px;right:8px}#cornerActions:has(#newTop[hidden]){top:48px}#cornerMenu .corner-item,#cornerMenu #newTop{height:36px;min-height:36px;font-size:13px;gap:7px}#cornerMenu #newTop{margin-right:48px}#cornerMenu #settings{margin-right:24px}}
 @media(prefers-reduced-motion:reduce){#cornerMenu,#cornerMenu .corner-item,#cornerMenu #newTop,#cornerActions{transition:none!important}}
+
+/* Wardian — shared geometric modules */
+.week{font-family:Jost,system-ui,sans-serif;font-weight:700}
+.day .count{position:absolute;top:4%;left:4%;right:auto;bottom:auto;width:22%;height:22%;padding:0;display:grid;place-items:center;border-radius:0 100% 0 0;background:var(--green);color:var(--paper);font:700 12cqi/1 Jost,system-ui,sans-serif;box-shadow:none;z-index:4;isolation:isolate}
+.day .count>span{transform:translate(-12%,13%)}
+.calendarfoot .dot{width:14px;height:14px;border-radius:0 100% 0 0;background:var(--green);display:inline-block}
+#settingsDialog{width:min(492px,calc(100vw - 28px),calc((100dvh - 105px)*.75));max-height:calc(100dvh - 24px);background:var(--paper);border:0;border-radius:0;padding:0;box-shadow:none;color:var(--green);container-type:inline-size;font-family:"Zen Kaku Gothic New",sans-serif}
+#settingsDialog [hidden]{display:none!important}
+.admin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));aspect-ratio:3/4}
+.admin-heading{grid-area:1/1/2/3;background:var(--green);color:var(--paper);display:flex;align-items:center;padding:0 7cqi}
+.admin-heading h2{margin:0;font-weight:700;font-size:clamp(18px,6.4cqi,34px);line-height:1.3}
+.admin-close{grid-area:1/3/2/4;background:#009E98;border-radius:0 0 0 100%;color:var(--paper);display:grid;place-items:center;padding:0}
+.admin-close svg{width:28%;height:28%;stroke-width:1.8}
+.admin-ornament{display:block;pointer-events:none}
+.admin-ornament.a{grid-area:2/1/3/2;background:#692A80;border-radius:100% 0 100% 0}
+.admin-ornament.b{grid-area:3/1/4/2;background:#B7D719;border-radius:100% 0 0 0}
+.admin-ornament.c{grid-area:4/1/5/2;background:#009E98;border-radius:0 100% 0 0}
+#settingsDialog #loginForm,#settingsDialog #ownerSettings{grid-area:2/2/5/4;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));margin:0;min-height:0}
+#settingsDialog .admin-action{border:0;border-radius:0;padding:4cqi;display:flex;align-items:center;justify-content:space-between;gap:3cqi;text-align:left;font:700 clamp(13px,4.05cqi,22px)/1.4 "Zen Kaku Gothic New",sans-serif;margin:0;min-height:0;width:100%;color:var(--paper)}
+#settingsDialog .admin-action:first-child{background:#B7D719;color:var(--green)}
+#settingsDialog .admin-action:nth-child(2){background:#009E98;color:var(--paper)}
+#settingsDialog .admin-action:last-of-type{background:var(--green);color:var(--paper)}
+#settingsDialog .admin-action svg{width:5.8cqi;height:5.8cqi;flex:none}
+#settingsDialog .admin-action:hover{filter:brightness(.92)}
+#settingsDialog .admin-field{display:flex;flex-direction:column;justify-content:center;gap:1.5cqi;padding:3.3cqi 4cqi;margin:0;min-height:0;font-size:clamp(12px,3.6cqi,18px);font-weight:700;background:#EAEEDF}
+#settingsDialog .admin-field:nth-child(2){background:#D9E5D3}
+#settingsDialog .admin-field input{width:100%;min-width:0;background:var(--paper);border:0;border-radius:0;padding:2.2cqi 2.5cqi;color:var(--green);font-size:clamp(12px,4cqi,18px);font-weight:500}
+#settingsDialog .admin-status{padding:3.5cqi 5cqi 0;margin:0;color:var(--green);font:500 clamp(11px,3.2cqi,14px)/1.5 "Zen Kaku Gothic New",sans-serif}
+#settingsDialog #loginMessage:empty{display:none}
+#settingsDialog .admin-footer{display:flex;justify-content:flex-end;padding:3.5cqi 5cqi}
+#settingsDialog .admin-footer img{width:38%;height:auto;display:block}
+/* The photo viewer follows a four-column square-module grid. */
+#photoDialog{--photo-edge:min(720px,calc(100vw - 24px),calc(100dvh - 24px));width:var(--photo-edge);height:var(--photo-edge);max-width:none;max-height:none;padding:0;overflow:hidden;container-type:inline-size;background:var(--paper);color:var(--green);border:0;border-radius:0;box-shadow:none}
+#photoDialog[open]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr 2fr 1fr}
+#photoDialog .photo-heading{grid-area:1/1/2/4;display:flex;flex-direction:column;justify-content:center;padding:3cqi 5cqi;position:relative;overflow:hidden}
+#photoDialog .photo-heading:before{content:"";position:absolute;top:0;left:0;width:25cqi;height:25cqi;background:#B7D719;border-radius:0 0 100% 0;z-index:0}
+#photoTitle,#photoDateLine{position:relative;z-index:1;margin:0;font-family:Jost,system-ui,sans-serif;color:var(--green)}
+#photoTitle{font-size:12cqi;font-weight:700;letter-spacing:-.04em;line-height:1}
+#photoDateLine{font-size:3cqi;font-weight:700;margin-top:1.2cqi}
+#photoDialog .photo-close{grid-area:1/4/2/5;background:#009E98;border-radius:0 0 0 100%;display:grid;place-items:center;color:var(--paper);padding:0}
+#photoDialog .photo-close svg{width:26%;height:26%}
+#photoViewport{grid-area:2/1/4/5;align-self:start;height:66.6667%;min-height:0;overflow:hidden;position:relative;touch-action:pan-y;background:#EAEEDF}
+#photoTrack{height:100%;display:flex;align-items:stretch;gap:4cqi;will-change:transform;transition:transform 380ms cubic-bezier(.22,.75,.25,1)}
+#photoTrack.is-dragging{transition:none}
+.photo-slide{flex:0 0 72%;min-width:0;height:100%;padding:0;position:relative;background:transparent;opacity:.46;transition:opacity 280ms}
+.photo-slide.is-active{opacity:1}
+.photo-slide img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;user-select:none}
+#photoDialog .photo-nav{grid-area:3/1/4/5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;min-height:0}
+#photoDialog .photo-nav>button{min-width:0;border:0;border-radius:0;background:transparent;color:var(--paper);height:100%;display:grid;place-items:center;padding:0;position:relative;isolation:isolate}
+#photoDialog .photo-nav>button:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--green)}
+#photoDialog #photoPrev:before{border-radius:0 100% 0 0;background:#009E98}
+#photoDialog #photoNext:before{border-radius:100% 0 0 0;background:var(--green)}
+#photoDialog .photo-nav>button svg{width:30%;height:30%}
+#photoDialog .photo-nav>button:disabled{opacity:.22}
+#photoDialog .photo-progress{grid-column:2/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqi}
+#photoPosition{font:700 5.7cqi/1 Jost,system-ui,sans-serif;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+#photoSteps{display:flex;justify-content:center;gap:1cqi;max-width:90%;flex-wrap:wrap}
+#photoSteps button{width:2.8cqi;min-width:9px;aspect-ratio:1;border-radius:0 100% 0 0;background:#CBD9CA;padding:0}
+#photoSteps button[aria-current=true]{background:var(--green)}
+#photoZoom{background:var(--paper);width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden}
+#photoZoom[open]{display:grid;place-items:center}
+#photoZoom img{width:100%;height:100%;object-fit:contain;min-height:0;min-width:0}
+#photoZoom button{position:absolute;top:0;right:0;width:64px;height:64px;background:var(--green);color:var(--paper);border-radius:0 0 0 100%;display:grid;place-items:center}
+@media(prefers-reduced-motion:reduce){#photoTrack,.photo-slide{transition:none}}
+/* Animation-only layers; the original calendar grid is never reflowed into a different design. */
+.calendar{position:relative}
+.days.month-old-grid{position:absolute;left:0;right:0;width:100%;pointer-events:none;z-index:6}
+.day.tile-motion{background:transparent!important;overflow:visible!important}
+.day.tile-motion .day-pattern{overflow:visible}
+.day.tile-motion:before{opacity:0}
+.tile-motion svg :is(path,rect,circle,polygon,ellipse){transform-box:fill-box;transform-origin:center}
+#days.is-animating .day{pointer-events:none;transform:none!important;transition:none!important}
+.wardian-flight-layer{position:fixed;inset:0;z-index:35;pointer-events:none;overflow:hidden}
+.wardian-flight-layer .day{position:absolute;inset:0;width:100%;height:100%;margin:0;transform:none!important;transition:none!important}
+.wardian-flight-stage{position:absolute;transform-origin:0 0;pointer-events:none;overflow:visible}
+.wardian-flight-stage .puzzle-piece{overflow:visible}
+body.view-transitioning :is(#calendarView,#worksView,#cornerMenu){pointer-events:none}
+
 </style>
 </head>
 <body>
@@ -525,7 +603,17 @@ body{background:#fff}
     <nav id="mossPager" aria-label="苔のページ"><button type="button" id="mossPrev" aria-label="前の苔">←</button><span id="mossPosition" aria-live="polite"></span><button type="button" id="mossNext" aria-label="次の苔">→</button></nav>
   </div>
 </dialog>
-<dialog id="photoDialog" aria-labelledby="photoTitle"><div class="modalhead"><h2 id="photoTitle">制作写真</h2><button type="button" class="iconbtn" aria-label="記録に戻る" data-close="photoDialog" data-icon="x"></button></div><img class="full-photo" id="fullPhoto" alt="制作写真"><p id="detailNoPhoto" class="detail-empty" hidden>写真はまだ登録されていません</p><div class="photo-controls" id="photoControls"><button type="button" id="photoPrev" aria-label="前の写真">←</button><span id="photoPosition" aria-live="polite"></span><button type="button" id="photoNext" aria-label="次の写真">→</button></div><section class="detail-memo" id="detailMemo" hidden><h3>制作メモ</h3><p id="detailMemoText"></p></section><button type="button" id="detailMoss" class="detail-moss" hidden><span>使用した苔</span><span aria-hidden="true">→</span></button></dialog>
+<dialog id="photoDialog" aria-labelledby="photoTitle">
+  <header class="photo-heading"><h2 id="photoTitle"></h2><p id="photoDateLine"></p></header>
+  <button type="button" class="photo-close" aria-label="記録に戻る" data-close="photoDialog" data-icon="x"></button>
+  <div id="photoViewport" aria-label="制作写真"><div id="photoTrack"></div></div>
+  <nav class="photo-nav" aria-label="写真のページ">
+    <button type="button" id="photoPrev" aria-label="前の写真" data-icon="left"></button>
+    <div class="photo-progress"><span id="photoPosition" aria-live="polite"></span><div id="photoSteps"></div></div>
+    <button type="button" id="photoNext" aria-label="次の写真" data-icon="right"></button>
+  </nav>
+</dialog>
+<dialog id="photoZoom" aria-label="写真の全画面表示"><img id="zoomPhoto" alt="制作写真"><button type="button" data-close="photoZoom" data-icon="x" aria-label="写真閲覧に戻る"></button></dialog>
 <dialog id="memoDialog" aria-labelledby="memoTitle"><div class="modalhead"><div><h2 id="memoTitle">制作メモ</h2><div id="memoDate" class="date-label"></div></div><button type="button" class="iconbtn" data-close="memoDialog" data-icon="x" aria-label="記録に戻る"></button></div><div id="memoFull" class="memo-full"></div></dialog>
 <dialog id="editor" aria-labelledby="editorTitle">
   <div class="modalhead"><h2 id="editorTitle">制作記録を追加</h2><button class="iconbtn" type="button" id="closeEditor" data-icon="x" aria-label="閉じる"></button></div>
@@ -542,20 +630,26 @@ body{background:#fff}
 </dialog>
 <dialog id="cropDialog"><div class="modalhead"><h2>写真の調整</h2><button type="button" class="iconbtn" id="cropClose" data-icon="x" aria-label="閉じる"></button></div><div id="cropStage"><img id="cropImage" alt="調整する写真"></div><label class="field">拡大・縮小<input id="cropZoom" type="range" min="1" max="4" step=".01" value="1"></label><p>写真をドラッグして位置を調整</p><div class="savebar"><button type="button" id="cropReplace">写真を変更</button><button type="button" id="cropRemove">削除</button><button type="button" class="primary" id="cropSave">適用</button></div></dialog>
 <dialog id="settingsDialog" aria-labelledby="adminTitle">
-<div class="modalhead"><h2 id="adminTitle">管理者ログイン</h2><button class="iconbtn" data-close="settingsDialog" data-icon="x" aria-label="閉じる"></button></div>
-<form id="loginForm">
-  <label class="field">メールアドレス<input id="loginEmail" type="email" required autocomplete="username"></label>
-  <label class="field">パスワード<input id="loginPassword" type="password" required autocomplete="current-password"></label>
-  <button class="primary" type="submit" id="loginSubmit">ログイン</button>
-  <p id="loginMessage" class="notice" role="status"></p>
-</form>
-<div id="ownerSettings" hidden>
-<p class="notice">管理者としてログイン中。保存した記録と写真は一般公開されます。</p>
-<button class="settings-btn" id="export"><span data-icon="download"></span>バックアップを書き出す</button>
-<button class="settings-btn" id="import"><span data-icon="upload"></span>旧版・バックアップを読み込む</button>
-<input type="file" accept=".json,application/json" id="backupInput" hidden>
-<button class="settings-btn" id="logout">ログアウト</button>
-</div></dialog>
+  <div class="admin-grid">
+    <header class="admin-heading"><h2 id="adminTitle">管理者ログイン</h2></header>
+    <button type="button" class="admin-close" data-close="settingsDialog" data-icon="x" aria-label="閉じる"></button>
+    <i class="admin-ornament a" aria-hidden="true"></i><i class="admin-ornament b" aria-hidden="true"></i><i class="admin-ornament c" aria-hidden="true"></i>
+    <form id="loginForm">
+      <label class="admin-field">メールアドレス<input id="loginEmail" type="email" required autocomplete="username"></label>
+      <label class="admin-field">パスワード<input id="loginPassword" type="password" required autocomplete="current-password"></label>
+      <button type="submit" class="admin-action" id="loginSubmit">ログイン <span aria-hidden="true">→</span></button>
+    </form>
+    <div id="ownerSettings" hidden>
+      <button class="admin-action" id="export">バックアップを書き出す<span data-icon="download"></span></button>
+      <button class="admin-action" id="import">旧版・バックアップを読み込む<span data-icon="upload"></span></button>
+      <button class="admin-action" id="logout">ログアウト<span aria-hidden="true">→</span></button>
+      <input type="file" accept=".json,application/json" id="backupInput" hidden>
+    </div>
+  </div>
+  <p id="loginMessage" class="admin-status" role="status"></p>
+  <p id="adminNotice" class="admin-status" hidden>管理者としてログイン中。保存した記録と写真は一般公開されます。</p>
+  <footer class="admin-footer"><img src="assets/wardian.svg?v=mixed" alt="Wardian"></footer>
+</dialog>
 <div class="toast" role="status" id="toast" hidden></div>
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
@@ -746,8 +840,8 @@ async function syncAdmin(){
   if(session){let result=await cloud.from('kokenowa_admin_access').select('singleton').maybeSingle();allowed=!result.error&&!!result.data}
   isAdmin=allowed;
   $('newTop').hidden=!allowed;$('loginForm').hidden=allowed;$('ownerSettings').hidden=!allowed;$('settingsMenuLabel').textContent=allowed?'管理者設定':'管理者ログイン';
-  if(showingWorks)renderWorks();
-  $('adminTitle').textContent=allowed?'管理者設定':'管理者ログイン';
+  if(showingWorks){if(viewMotionBusy||monthMotionBusy)pendingRender=true;else renderWorks()}
+  $('adminTitle').textContent=allowed?'管理者設定':'管理者ログイン';$('adminNotice').hidden=!allowed;if(allowed)$('loginMessage').textContent='';
   if(!allowed&&$('editor').open)$('editor').close();
   if($('dayDialog').open&&!puzzleBusy)openDay(selected);
   return allowed
@@ -772,7 +866,8 @@ function photoImage(src,i){let img=el('img');img.src=src;img.alt='制作写真 '
 function dated(s){let d=fromKey(s);return d.toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'long'})}
 function sorted(rs){return [...rs].sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created)}
 function streak(){let set=new Set(records.map(r=>r.date)),d=calendarToday(),n=0;if(!set.has(key(d)))d.setDate(d.getDate()-1);while(set.has(key(d))){n++;d.setDate(d.getDate()-1)}return n}
-function render(){
+function render(force=false){
+  if((viewMotionBusy||monthMotionBusy)&&!force){pendingRender=true;return}
   const today=todayKey(),byDate=new Map();
   if(selected>today)selected=today;
   const y=month.getFullYear(),m=month.getMonth();
@@ -790,7 +885,7 @@ function render(){
     b.disabled=future;
     b.setAttribute('aria-label',k+(future?'（まだ開けません）':' '+rs.length+'件'));b.setAttribute('aria-pressed',String(k===selected));
     b.insertAdjacentHTML('afterbegin',patternSvg(patterns.get(d)));b.append(el('span','num',d));
-    if(rs.length)b.append(el('span','count','● '+rs.length));
+    if(rs.length){const mark=el('span','count');mark.append(el('span','',rs.length));b.append(mark)}
     b.dataset.date=k;if(!future)b.onclick=()=>animateOpenDay(k,patterns.get(d),d,b);days.append(b);
   }
   if(showingWorks)renderWorks();
@@ -892,7 +987,7 @@ function selectDayCard(date){
   selected=date;document.querySelectorAll('#days .day[data-date]').forEach(b=>{const yes=b.dataset.date===date;b.classList.toggle('selected',yes);b.setAttribute('aria-pressed',String(yes))})
 }
 async function animateOpenDay(date,pattern,d,button){
-  if(puzzleBusy||$('dayDialog').open||date>todayKey())return;
+  if(puzzleBusy||monthMotionBusy||viewMotionBusy||$('dayDialog').open||date>todayKey())return;
   selectDayCard(date);
   if(puzzleReduced()){puzzleSession=null;openDay(date);return}
   const rect=button.getBoundingClientRect(),session={date,pattern,d,future:date>todayKey(),regions:null};
@@ -939,34 +1034,56 @@ async function animateCloseDay(){
   finally{dlg.close();puzzleSession=null;clearPuzzle();button.focus({preventScroll:true})}
 }
 $('dayDialog').addEventListener('cancel',e=>{e.preventDefault();animateCloseDay()});
-let galleryPhotos=[],galleryIndex=0,detailRecord=null;
+let galleryPhotos=[],galleryIndex=0,photoDrag=null,photoSuppressClick=false;
+function positionPhotoTrack(dx=0){
+  const viewport=$('photoViewport'),track=$('photoTrack'),slide=track.firstElementChild;
+  if(!slide)return;
+  const w=viewport.clientWidth,sw=slide.getBoundingClientRect().width,gap=parseFloat(getComputedStyle(track).columnGap)||0;
+  track.style.transform='translate3d('+((w-sw)/2-galleryIndex*(sw+gap)+dx)+'px,0,0)';
+}
 function renderPhotoViewer(){
-  const has=galleryPhotos.length>0,img=$('fullPhoto');
-  img.hidden=!has;$('detailNoPhoto').hidden=has;$('photoControls').hidden=!has;
-  if(has){img.src=galleryPhotos[galleryIndex];img.alt='制作写真 '+(galleryIndex+1)}else img.removeAttribute('src');
-  $('photoPosition').textContent=has?(galleryIndex+1)+' / '+galleryPhotos.length:'';
-  $('photoPrev').disabled=galleryIndex===0;
-  $('photoNext').disabled=galleryIndex>=galleryPhotos.length-1;
+  $('photoPosition').textContent=String(galleryIndex+1).padStart(2,'0')+' / '+String(galleryPhotos.length).padStart(2,'0');
+  $('photoPrev').disabled=galleryIndex===0;$('photoNext').disabled=galleryIndex>=galleryPhotos.length-1;
+  [...$('photoTrack').children].forEach((b,i)=>{b.classList.toggle('is-active',i===galleryIndex);b.setAttribute('aria-label','制作写真 '+(i+1)+(i===galleryIndex?' を全画面表示':' を表示'));b.tabIndex=i===galleryIndex?0:-1});
+  [...$('photoSteps').children].forEach((b,i)=>b.setAttribute('aria-current',String(i===galleryIndex)));
+  positionPhotoTrack();
 }
-function openPhotoViewer(photos,i,record=null){
-  if(!photos.length&&!record)return;
-  detailRecord=record;galleryPhotos=photos;galleryIndex=Math.max(0,Math.min(i,photos.length-1));
-  $('photoTitle').textContent=record?dated(record.date)+'の記録':'制作写真';
-  $('detailMemo').hidden=!record?.memo;$('detailMemoText').textContent=record?.memo||'';
-  $('detailMoss').hidden=!record;
-  renderPhotoViewer();
+function selectPhoto(i){galleryIndex=Math.max(0,Math.min(i,galleryPhotos.length-1));renderPhotoViewer()}
+function openPhotoViewer(photos,i,date){
+  if(!photos.length)return;
+  galleryPhotos=photos.filter(Boolean);galleryIndex=Math.max(0,Math.min(i,galleryPhotos.length-1));photoDrag=null;photoSuppressClick=false;
+  const d=fromKey(date),track=$('photoTrack'),steps=$('photoSteps');
+  $('photoTitle').textContent=String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+  $('photoDateLine').textContent=d.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase()+' / '+d.getFullYear();
+  track.classList.add('is-dragging');track.replaceChildren();steps.replaceChildren();
+  galleryPhotos.forEach((src,idx)=>{
+    const b=el('button','photo-slide'),image=photoImage(src,idx);b.type='button';image.loading='eager';image.draggable=false;b.append(image);
+    b.onclick=()=>{if(photoSuppressClick)return;if(idx!==galleryIndex){selectPhoto(idx);return}$('zoomPhoto').src=galleryPhotos[idx];$('zoomPhoto').alt='制作写真 '+(idx+1);$('photoZoom').showModal()};
+    track.append(b);
+    const dot=el('button');dot.type='button';dot.setAttribute('aria-label','写真 '+(idx+1));dot.onclick=()=>selectPhoto(idx);steps.append(dot)
+  });
   if(!$('photoDialog').open)$('photoDialog').showModal();
+  renderPhotoViewer();requestAnimationFrame(()=>track.classList.remove('is-dragging'));
 }
-
-function movePhoto(delta){const next=galleryIndex+delta;if(next>=0&&next<galleryPhotos.length){galleryIndex=next;renderPhotoViewer()}}
-$('photoPrev').onclick=()=>movePhoto(-1);
-$('photoNext').onclick=()=>movePhoto(1);
-$('detailMoss').onclick=()=>{if(detailRecord)openMossDetail(detailRecord)};
+function movePhoto(delta){selectPhoto(galleryIndex+delta)}
+$('photoPrev').onclick=()=>movePhoto(-1);$('photoNext').onclick=()=>movePhoto(1);
 $('photoDialog').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();movePhoto(e.key==='ArrowLeft'?-1:1)}});
-let photoTouchStart=null;
-$('fullPhoto').addEventListener('touchstart',e=>{const t=e.changedTouches[0];photoTouchStart={x:t.clientX,y:t.clientY}},{passive:true});
-$('fullPhoto').addEventListener('touchend',e=>{if(!photoTouchStart)return;const t=e.changedTouches[0],dx=t.clientX-photoTouchStart.x,dy=t.clientY-photoTouchStart.y;photoTouchStart=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)movePhoto(dx<0?1:-1)},{passive:true});
-$('fullPhoto').addEventListener('touchcancel',()=>{photoTouchStart=null},{passive:true});
+const viewport=$('photoViewport');
+viewport.addEventListener('pointerdown',e=>{if(e.button!==0||!e.isPrimary)return;photoSuppressClick=false;photoDrag={id:e.pointerId,x:e.clientX,dx:0,dragging:false};});
+viewport.addEventListener('pointermove',e=>{
+  if(!photoDrag||photoDrag.id!==e.pointerId)return;
+  const dx=e.clientX-photoDrag.x;if(!photoDrag.dragging&&Math.abs(dx)<8)return;
+  if(!photoDrag.dragging){photoDrag.dragging=true;viewport.setPointerCapture(e.pointerId);$('photoTrack').classList.add('is-dragging')}
+  photoDrag.dx=dx;positionPhotoTrack((galleryIndex===0&&dx>0||galleryIndex===galleryPhotos.length-1&&dx<0)?dx*.3:dx);
+});
+function endPhotoDrag(e,cancel=false){
+  if(!photoDrag||photoDrag.id!==e.pointerId)return;const {dx,dragging}=photoDrag;photoDrag=null;
+  $('photoTrack').classList.remove('is-dragging');
+  if(dragging){photoSuppressClick=true;setTimeout(()=>photoSuppressClick=false,250);if(!cancel&&Math.abs(dx)>Math.min(75,viewport.clientWidth*.16))movePhoto(dx<0?1:-1);else positionPhotoTrack()}
+}
+viewport.addEventListener('pointerup',e=>endPhotoDrag(e));viewport.addEventListener('pointercancel',e=>endPhotoDrag(e,true));viewport.addEventListener('lostpointercapture',e=>endPhotoDrag(e,true));
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if($('photoDialog').open)positionPhotoTrack()}).observe(viewport);
+
 const mossCatalog=[["fissidens","ホウオウゴケ","Fissidens nobilis","鳥の羽のように葉が左右に並ぶ苔。渓流沿いの湿った岩や斜面に生育する。","","agnestrekker","CC0 1.0","同定未確定の参考写真","https://www.inaturalist.org/photos/347317518","fissidens-natural.jpg"],["bartramia","タマゴケ","Bartramia pomiformis","細い葉が密集して丸みのある群落をつくる。球形の胞子嚢が特徴で、湿った土や岩に生育する。","Bartramia_pomiformis_(b,_152752-482425)_8589.JPG","HermannSchachner","CC0 1.0"],["pyrrhobryum","ヒノキゴケ","Pyrrhobryum dozyanum","細長い葉が茎を包み、小さな針葉樹のように見える。湿った林内の地面などに生育する。","Pyrrhobryum_dozyanum.jpg","Show ryu","CC BY-SA 3.0"],["hypnum","ハイゴケ","Hypnum plumaeforme","地面を這うように枝を伸ばして広がる苔。林内の地面や岩などを覆う緑のじゅうたんをつくる。","","damienxw","CC0 1.0","","https://www.inaturalist.org/photos/626258222","hypnum-natural.jpg"],["plagiomnium","コツボゴケ","Plagiomnium acutum","丸みのある葉が特徴で、湿ったときは葉が広がる。湿り気のある林内の地面などに生育する。","Plagiomnium_acutum.jpg","Show ryu","CC BY-SA 3.0"],["leucobryum","ホソバオキナゴケ","Leucobryum juniperoideum","白緑色の細い葉が集まってクッション状の群落をつくる。林内の地面や樹木の根元に見られる。","Leucobryum_juniperoideum_(a,_143222-475506)_1261.JPG","HermannSchachner","CC0 1.0"],["bryum","ギンゴケ","Bryum argenteum","葉の先が白っぽく、銀緑色に見える小さな苔。街中の石垣や舗装の隙間でも見られる。","Bryum_argenteum,_silvergreen_bryum_moss_or_silvery_thread_moss_on_dark_moist_ground.jpg","Leo219","CC BY-SA 4.0"],["pogonatum","コスギゴケ","Pogonatum inflexum","細い葉が茎を取り囲み、上から見ると小さな星のように見える。土の斜面などに生育する。","","harum.koh","CC BY-SA","","https://www.inaturalist.org/photos/2707143","pogonatum-natural.jpg"],["polytrichum","ウマスギゴケ","Polytrichum commune","直立する茎に細長い葉がつく大型の苔。湿った地面にまとまって生育する。","Polytrichum_commune_.jpg","Hans Hillewaert","CC BY-SA 4.0"]].map(([id,name,latin,description,file,author,license,note,source,asset])=>({id,name,latin,description,file,author,license,note,source,asset}));
 const mossAliases={'鳳凰ゴケ':'ホウオウゴケ','鳳凰ごけ':'ホウオウゴケ','たまコケ':'タマゴケ','タマコケ':'タマゴケ'};
 function parseMoss(value){return [...new Set(String(value||'').split(/[、,，;；\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>Object.hasOwn(mossAliases,s)?mossAliases[s]:s))]}
@@ -1006,17 +1123,17 @@ function recordHero(date,photos,lazy=false){
   const hero=el('div','record-hero'),d=fromKey(date);
   const makeImage=(cls,idx)=>{
     if(!photos[idx]){const blank=el('div','record-photo '+cls+' empty-photo');blank.setAttribute('aria-hidden','true');return blank}
-    const b=el('button','record-photo '+cls);b.type='button';b.setAttribute('aria-label','制作写真 '+(idx+1)+' を拡大');b.onclick=()=>openPhotoViewer(photos.slice(0,3),idx);const img=photoImage(photos[idx],idx);img.loading=lazy?'lazy':'eager';b.append(img);return b;
+    const b=el('button','record-photo '+cls);b.type='button';b.setAttribute('aria-label','制作写真 '+(idx+1)+' を拡大');b.onclick=()=>openPhotoViewer(photos,idx,date);const img=photoImage(photos[idx],idx);img.loading=lazy?'lazy':'eager';b.append(img);return b;
   };
   hero.append(makeImage('main',0),makeImage('detail-cut',1),makeImage('third-cut',2));
   for(const c of ['rm-lime','rm-teal','rm-leaf']){const m=el('span','record-motif '+c);m.setAttribute('aria-hidden','true');hero.append(m)}
   const dt=el('div','record-date');dt.append(el('strong','',String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')),el('span','',d.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase()+' / '+d.getFullYear()));hero.append(dt);
   return hero
 }
-function recordFooter(r,details=false){
+function recordFooter(r){
   const footer=el('div','record-footer');
   for(const c of ['fm1','fm2','fm3']){const m=el('span',c);m.setAttribute('aria-hidden','true');footer.append(m)}
-  const link=el('button','moss-link');link.type='button';link.append(el('span','',details?'詳細':'使用した苔'),el('span','moss-arrow','→'));link.onclick=()=>details?openPhotoViewer(photosOf(r),0,r):openMossDetail(r);footer.append(link);
+  const link=el('button','moss-link');link.type='button';link.append(el('span','','使った苔'),el('span','moss-arrow','→'));link.onclick=()=>openMossDetail(r);footer.append(link);
   return footer
 }
 let dayRecordId=null,dayMemoObserver=null;
@@ -1047,14 +1164,14 @@ function renderWorks(){
   const fragment=document.createDocumentFragment();
   for(const r of rs){
     const entry=el('article','day-record');
-    entry.setAttribute('aria-label',dated(r.date)+'の制作記録');
+    entry.dataset.date=r.date;entry.dataset.recordId=r.id;entry.setAttribute('aria-label',dated(r.date)+'の制作記録');
     entry.append(recordHero(r.date,photosOf(r),true));
     if(isAdmin){const head=el('div','entry-head'),edit=el('button','smallbtn','編集');edit.type='button';edit.onclick=()=>openEditor(r.date,r);head.append(edit);entry.append(head)}
-    entry.append(makeMemo(r,true),recordFooter(r,true));fragment.append(entry);
+    entry.append(makeMemo(r,true),recordFooter(r));fragment.append(entry);
   }
   dest.append(fragment);
 }
-function setWorksView(show){
+function setWorksViewInstant(show){
   showingWorks=show;
   $('calendarView').hidden=show;$('worksView').hidden=!show;
   $('switchWorksLabel').textContent=show?'カレンダー':'制作一覧';
@@ -1062,6 +1179,125 @@ function setWorksView(show){
   if(show)renderWorks();else clearWorks();
   window.scrollTo(0,0);
 }
+let viewMotionBusy=false,monthMotionBusy=false,queuedMonth=null,pendingRender=false;
+const waitMotion=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const visibleRect=r=>r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;
+function calendarColumn(date){return fromKey(date).getDay()}
+function tileMotion(tile,incoming,duration,delay=0,angle=90){
+  tile.classList.add('tile-motion');
+  const elements=[...tile.querySelectorAll('.day-pattern rect,.day-pattern circle,.day-pattern path,.day-pattern polygon,.day-pattern ellipse,.num,.count')];
+  const from={transform:'rotate('+angle+'deg) scale(.08)',opacity:0},to={transform:'none',opacity:1};
+  return elements.map(part=>part.animate(incoming?[from,to]:[to,from],{duration,delay,fill:'both',easing:incoming?'cubic-bezier(.18,.75,.24,1)':'cubic-bezier(.55,0,.7,.4)'}));
+}
+function clearTileMotion(tiles,animations){animations.forEach(a=>a.cancel());tiles.forEach(t=>t.classList.remove('tile-motion'))}
+const animationDone=as=>Promise.allSettled(as.map(a=>a.finished));
+function setMonthNow(target,selection){month=target;selected=selection;render(true)}
+async function navigateMonth(target,selection=key(target)){
+  if(viewMotionBusy)return;
+  if(monthMotionBusy){queuedMonth={target,selection};return}
+  const change=target.getFullYear()*12+target.getMonth()-(month.getFullYear()*12+month.getMonth());
+  if(!change||puzzleReduced()||showingWorks){setMonthNow(target,selection);return}
+  monthMotionBusy=true;
+  const grid=$('days'),old=grid.cloneNode(true),oldTiles=[...old.children],top=grid.offsetTop;
+  old.removeAttribute('id');old.classList.add('month-old-grid');old.style.top=top+'px';old.inert=true;old.setAttribute('aria-hidden','true');
+  grid.before(old);grid.classList.add('is-animating');grid.inert=true;
+  const columnDelay=t=>(change>0?calendarColumn(t.dataset.date):6-calendarColumn(t.dataset.date))*25;
+  let fresh=[],animations=[];
+  try{
+    animations.push(...oldTiles.flatMap(t=>tileMotion(t,false,220,columnDelay(t),change>0?90:-90)));
+    setMonthNow(target,selection);
+    fresh=[...grid.children];
+    animations.push(...fresh.flatMap(t=>tileMotion(t,true,420,220+columnDelay(t),change>0?-90:90)));
+    await animationDone(animations);
+  }finally{
+    old.remove();clearTileMotion(fresh,animations);grid.classList.remove('is-animating');grid.inert=false;monthMotionBusy=false;
+    if(pendingRender){pendingRender=false;render()}
+    if(queuedMonth){const q=queuedMonth;queuedMonth=null;navigateMonth(q.target,q.selection)}
+  }
+}
+function captureTiles(){
+  return new Map([...$('days').querySelectorAll('.day[data-date]')].map(b=>[b.dataset.date,{date:b.dataset.date,rect:b.getBoundingClientRect(),tile:b.cloneNode(true),recorded:b.classList.contains('has'),node:b}]));
+}
+function setStageRect(stage,r){Object.assign(stage.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'})}
+function stageFor(layer,r,tile){
+  const stage=el('div','wardian-flight-stage');setStageRect(stage,r);tile.inert=true;tile.classList.remove('selected','today');stage.append(tile);layer.append(stage);return stage
+}
+async function flightTo(stage,from,to){
+  const a=stage.animate([{transform:'none'},{transform:'translate('+(to.left-from.left)+'px,'+(to.top-from.top)+'px) scale('+to.width/from.width+','+to.height/from.height+')'}],{duration:450,easing:'cubic-bezier(.22,.75,.25,1)',fill:'both'});
+  await animationDone([a]);setStageRect(stage,to);a.cancel();
+}
+async function flightPieces(stage,tile,date,incoming){
+  const d=fromKey(date),pattern=monthPatterns(d.getFullYear(),d.getMonth()).get(d.getDate()),r=stage.getBoundingClientRect();
+  try{
+    const regions=await getPuzzleRegions(pattern),serial=++puzzleSerial;
+    const pieces=regions.map((region,i)=>{
+      const part=el('div','puzzle-piece');part.innerHTML=puzzlePieceMarkup(pattern,region,d.getDate(),false,'flight'+serial+'p'+i);
+      stage.append(part);return {part,travel:puzzleVector(region,r.width,i)}
+    });
+    tile.hidden=true;
+    const stagger=Math.min(22,100/Math.max(1,pieces.length-1));
+    const animations=pieces.map(({part,travel},i)=>part.animate(incoming?
+      [{transform:travel,opacity:0},{transform:'none',opacity:1}]:[{transform:'none',opacity:1},{transform:travel,opacity:0}],
+      {duration:350-stagger*(pieces.length-1),delay:i*stagger,fill:'both',easing:'cubic-bezier(.22,.75,.25,1)'}));
+    await animationDone(animations);
+    if(incoming)tile.hidden=false;
+    pieces.forEach(({part})=>part.remove());
+  }catch(e){
+    tile.hidden=false;const as=tileMotion(tile,incoming,350);await animationDone(as);if(incoming)clearTileMotion([tile],as);
+  }
+}
+async function setWorksView(show){
+  if(show===showingWorks||viewMotionBusy||monthMotionBusy)return;
+  if(puzzleReduced()){setWorksViewInstant(show);return}
+  viewMotionBusy=true;document.body.classList.add('view-transitioning');
+  const layer=el('div','wardian-flight-layer');layer.setAttribute('aria-hidden','true');layer.inert=true;document.body.append(layer);
+  let hidden=[],animated=[],animations=[];
+  const keepHidden=n=>{n.style.visibility='hidden';hidden.push(n)};
+  const restore=n=>{n.style.visibility=''};
+  try{
+    if(show){
+      const source=captureTiles();
+      // The unrecorded dates rotate away; recorded squares remain intact until their flight.
+      const empty=[...source.values()].filter(t=>!t.recorded&&visibleRect(t.rect));
+      animated=empty.map(t=>t.node);animations=animated.flatMap(t=>tileMotion(t,false,200,0,90));
+      await animationDone(animations);
+      setWorksViewInstant(true);
+      const targets=[...$('worksGrid').children].filter(n=>visibleRect(n.getBoundingClientRect()));
+      const flights=[];
+      for(const target of targets){
+        const from=source.get(target.dataset.date),to=target.getBoundingClientRect();keepHidden(target);
+        if(from){const tile=from.tile.cloneNode(true),stage=stageFor(layer,from.rect,tile);flights.push({stage,tile,target,from:from.rect,to,date:target.dataset.date})}
+      }
+      await Promise.all([waitMotion(450),...flights.map(f=>flightTo(f.stage,f.from,f.to))]);
+      const linked=new Set(flights.map(f=>f.target));
+      const fades=targets.filter(t=>!linked.has(t)).map(t=>{restore(t);return t.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:350,fill:'both',easing:'ease-out'})});
+      await Promise.all([waitMotion(350),animationDone(fades),...flights.map(async f=>{restore(f.target);await flightPieces(f.stage,f.tile,f.date,false);f.stage.remove()})]);
+      fades.forEach(a=>a.cancel());
+    }else{
+      const works=[...$('worksGrid').children].filter(n=>visibleRect(n.getBoundingClientRect())).map(node=>({date:node.dataset.date,node,rect:node.getBoundingClientRect()}));
+      // Measure the destination without clearing the original works yet.
+      $('calendarView').hidden=false;$('calendarView').style.visibility='hidden';
+      const targetTiles=captureTiles();
+      $('calendarView').hidden=true;$('calendarView').style.visibility='';
+      const flights=[],used=new Set();
+      for(const w of works){
+        const to=targetTiles.get(w.date);
+        if(to&&!used.has(w.date)){used.add(w.date);const tile=to.tile.cloneNode(true),stage=stageFor(layer,w.rect,tile);tile.hidden=true;flights.push({stage,tile,date:w.date,from:w.rect})}
+      }
+      const fade=works.map(w=>w.node.animate([{opacity:1},{opacity:0}],{duration:350,fill:'both'}));
+      await Promise.all([waitMotion(350),animationDone(fade),...flights.map(f=>flightPieces(f.stage,f.tile,f.date,true))]);
+      setWorksViewInstant(false);
+      const now=captureTiles();
+      for(const t of now.values())if(visibleRect(t.rect))keepHidden(t.node);
+      await Promise.all([waitMotion(450),...flights.map(async f=>{const dest=now.get(f.date);if(dest){await flightTo(f.stage,f.from,dest.rect);restore(dest.node)}f.stage.remove()})]);
+      const others=[...now.values()].filter(t=>t.node.style.visibility==='hidden');others.forEach(t=>restore(t.node));
+      const returning=others.map(t=>t.node),ins=returning.flatMap(t=>tileMotion(t,true,200,0,-90));
+      await animationDone(ins);clearTileMotion(returning,ins);fade.forEach(a=>a.cancel());
+    }
+  }catch(e){console.warn('View transition fallback',e);if(showingWorks!==show)setWorksViewInstant(show)}
+  finally{clearTileMotion(animated,animations);hidden.forEach(restore);layer.remove();document.body.classList.remove('view-transitioning');viewMotionBusy=false;if(pendingRender){pendingRender=false;render()}}
+}
+
 function openDay(date,recordId=null){
    if(date>todayKey())return;
    if(puzzleSession&&puzzleSession.date!==date)puzzleSession=null;
@@ -1163,8 +1399,9 @@ $('deleteRecord').onclick=async()=>{
   try{await store.write([editing.id],true);records=await store.all();$('editor').close();render();if(!showingWorks)openDay(date);toast('記録を削除しました')}
   catch(e){toast('削除できませんでした')}finally{busy=false}
 };
-$('prev').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);selected=key(month);render()};$('next').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);selected=key(month);render()};
-$('today').onclick=()=>{let d=calendarToday();selected=key(d);month=new Date(d.getFullYear(),d.getMonth(),1);render()};
+function stepMonth(delta){const base=queuedMonth?.target||month;const next=new Date(base.getFullYear(),base.getMonth()+delta,1);navigateMonth(next)}
+$('prev').onclick=()=>stepMonth(-1);$('next').onclick=()=>stepMonth(1);
+$('today').onclick=()=>{let d=calendarToday();navigateMonth(new Date(d.getFullYear(),d.getMonth(),1),key(d))};
 // Shared heading-to-center motion and an independent rolling month/year selector.
 let monthPickerPhase='closed',pickerMonth=1,pickerYear=2026;
 const pickerFormat=(v,kind)=>kind==='month'?String(v).padStart(2,'0'):String(v);
@@ -1240,7 +1477,7 @@ async function animateMonthFlight(f,from,to){
  try{await a.finished}catch(_){}finally{a.cancel()}
 }
 async function openMonthPicker(){
- if(monthPickerPhase!=='closed'||showingWorks)return;
+ if(monthPickerPhase!=='closed'||showingWorks||monthMotionBusy||viewMotionBusy)return;
  const dlg=$('monthPicker'),heading=$('monthTitle'),panel=$('monthPickerPanel'),flight=$('monthPickerFlight'),source=heading.getBoundingClientRect();
  monthPickerPhase='opening';pickerMonth=month.getMonth()+1;pickerYear=month.getFullYear();
  paintMonthWheel('month');paintMonthWheel('year');panel.classList.remove('is-ready');
@@ -1256,11 +1493,11 @@ async function openMonthPicker(){
 async function closeMonthPicker(apply){
  if(monthPickerPhase!=='ready')return;
  monthPickerPhase='closing';const dlg=$('monthPicker'),heading=$('monthTitle'),panel=$('monthPickerPanel'),flight=$('monthPickerFlight');
- if(apply){month=new Date(pickerYear,pickerMonth-1,1);selected=key(month);render()}
+ const monthMotion=apply?navigateMonth(new Date(pickerYear,pickerMonth-1,1)):Promise.resolve();
  panel.classList.remove('is-ready');setPickerFlight(month.getMonth()+1,month.getFullYear());flight.hidden=false;
  const center=flight.getBoundingClientRect(),target=heading.getBoundingClientRect(),to=pickerFlightTransform(target,center);
  dlg.classList.remove('is-shaded');await animateMonthFlight(flight,'translate(-50%,-50%)',to);
- flight.hidden=true;heading.classList.remove('is-moving');heading.setAttribute('aria-expanded','false');dlg.close();monthPickerPhase='closed';heading.focus({preventScroll:true});
+ flight.hidden=true;heading.classList.remove('is-moving');heading.setAttribute('aria-expanded','false');dlg.close();monthPickerPhase='closed';heading.focus({preventScroll:true});await monthMotion;
 }
 $('monthTitle').onclick=openMonthPicker;
 $('monthPickerConfirm').onclick=()=>closeMonthPicker(true);
@@ -1279,7 +1516,7 @@ function setCornerMenu(open,{restoreFocus=false}={}){
   $('menuDismiss').hidden=!open;
   if(restoreFocus)$('cornerToggle').focus({preventScroll:true});
 }
-$('cornerToggle').onclick=()=>setCornerMenu(!cornerOpen);
+$('cornerToggle').onclick=()=>{if(!viewMotionBusy&&!monthMotionBusy)setCornerMenu(!cornerOpen)};
 $('menuDismiss').onclick=()=>setCornerMenu(false,{restoreFocus:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cornerOpen){e.preventDefault();setCornerMenu(false,{restoreFocus:true})}});
 $('switchWorks').onclick=()=>{setCornerMenu(false,{restoreFocus:true});setWorksView(!showingWorks)};
