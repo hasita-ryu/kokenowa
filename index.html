@@ -716,19 +716,17 @@ const key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.ge
 const fromKey=s=>new Date(...s.split('-').map((v,i)=>Number(v)-(i===1?1:0)));
 function todayKey(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
 function calendarToday(){return fromKey(todayKey())}
-// KOKENOWA pattern engine v2. All geometry uses a 120-unit tile, 60-unit
-// quadrants, and fixed circle radii (30, 60, 120). Do not use Math.random().
+// WARDIAN pattern engine v3: one seeded monthly palette, joint geometry/color
+// selection, and visible-area/adjacency constraints. The 120-unit geometry
+// and the date quarter are shared by SVG rendering and the puzzle animation.
 const PATTERN_COLORS=Object.freeze({
   forest:'#07583B',green:'#15934D',lime:'#B7D719',teal:'#009E98',
   violet:'#692A80',berry:'#9D1D62',ivory:'#F9F6E8'
 });
 const patternPalette=Object.values(PATTERN_COLORS);
-const colorWeights=[23,25,19,19,5,5,22];
 const patternCache=new Map();
 function seedHash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function seededRandom(seed){let a=seed;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),a|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
-function weightedColor(rng,excluded=[]){let possible=patternPalette.map((color,i)=>({color,w:colorWeights[i]})).filter(p=>!excluded.includes(p.color));let n=rng()*possible.reduce((s,p)=>s+p.w,0);for(let p of possible){n-=p.w;if(n<0)return p.color}return possible[possible.length-1].color}
-function tileColors(rng,accent){if(accent){const greens=patternPalette.slice(0,4),a=greens[Math.floor(rng()*greens.length)];return[a,accent,rng()<.7?PATTERN_COLORS.ivory:weightedColor(rng,[a,accent])]};let a=rng()<.48?PATTERN_COLORS.ivory:weightedColor(rng);let b=weightedColor(rng,[a]);if(![a,b].some(c=>patternPalette.slice(0,4).includes(c)))b=patternPalette[Math.floor(rng()*4)];return[a,b,weightedColor(rng,[a,b])]}
 const shapeKinds=['triangle','quarter','lens','circle'];
 function canonicalPattern(a){let codes=[];for(let k=0;k<4;k++){let p=a.map((_,i)=>a[(i+k)%4]),q=[p[0],p[3],p[2],p[1]];codes.push(p.join(''),q.join(''),p.map(v=>v^1).join(''),q.map(v=>v^1).join(''))}return codes.sort()[0]}
 const baseCodes=new Set();
@@ -759,23 +757,62 @@ function contains(kind,x,y,s){if(x<0||y<0||x>s||y>s)return false;let sq=(a,b)=>a
  default:return false
 }}
 function quarterRotate(x,y,n){switch((n%4+4)%4){case 1:return[-y,x];case 2:return[-x,-y];case 3:return[y,-x];default:return[x,y]}}
-function makePattern(rng,accent){
-  let colors=tileColors(rng,accent),rot=Math.floor(rng()*4),p={colors,rot,mirror:rng()<.5,layers:[],code:'',mode:''};
-  const whole=[
-    ['circle'],['half'],['quarter'],['lens'],['halfLens'],
-    ['quarter','triangle'],['triangle','lens'],['halfDown','dot']
-  ];
-  let draw=rng();
-  if(draw<.57){
-    let i=Math.floor(rng()*whole.length);p.mode='whole';p.code='whole-'+i;
-    p.layers=whole[i].map((kind,i)=>({kind,color:colors[i+1]}));
+
+const C=PATTERN_COLORS;
+const DATE_COLORS=[C.forest,C.green,C.teal];
+const VIVID=[C.violet,C.berry];
+const SPACE_LIMITS={ [C.ivory]:.81,[C.forest]:.55,[C.green]:.57,[C.teal]:.53,[C.lime]:.25,[C.violet]:.125,[C.berry]:.125 };
+// Each month chooses a compatible main pair. Remaining colors are ordered by
+// compatibility with that pair, rather than receiving a fixed global share.
+const MONTH_THEMES=[
+  ['woodland',C.forest,C.green,C.teal,C.lime,C.berry,C.violet],
+  ['fern',C.green,C.forest,C.lime,C.teal,C.violet,C.berry],
+  ['stream',C.teal,C.forest,C.green,C.lime,C.violet,C.berry],
+  ['canopy',C.green,C.teal,C.forest,C.lime,C.berry,C.violet],
+  ['spring',C.teal,C.green,C.lime,C.forest,C.violet,C.berry]
+];
+function monthTheme(y,m){
+  const rng=seededRandom(seedHash('WARDIAN/theme/v3/'+y+'/'+m));
+  const [name,...rank]=MONTH_THEMES[Math.floor(rng()*MONTH_THEMES.length)];
+  // Targets are soft. They are assigned by role in this month's palette, not
+  // attached to any particular color. Ivory is the common neutral base.
+  const base=.42+rng()*.055;
+  const roleWeights=rank[2]===C.lime?[.43,.23,.19,.10,.035,.015]:[.43,.32,.13,.075,.03,.015];
+  const targets={[C.ivory]:base};
+  rank.forEach((c,i)=>targets[c]=(1-base)*roleWeights[i]);
+  return {name,rank,targets};
+}
+function pickWeighted(rng,items,weight){
+  let weights=items.map(x=>Math.max(0,weight(x))),total=weights.reduce((a,b)=>a+b,0);
+  if(!total)return items[Math.floor(rng()*items.length)];
+  let n=rng()*total;for(let i=0;i<items.length;i++){n-=weights[i];if(n<0)return items[i]}return items[items.length-1];
+}
+const basicWhole=[['circle'],['half'],['quarter'],['lens'],['halfLens']];
+const layeredWhole=[['quarter','triangle'],['triangle','lens'],['halfDown','dot']];
+const orderlyCodes=monoCodes.filter(c=>[...c].filter(n=>Number(n)>=2).length>=2);
+const intricateCodes=mixedCodes.filter(c=>[...c].filter(n=>Number(n)>=2).length>=3);
+const accentCodes=orderlyCodes.filter(c=>[...c].some(n=>[5,7,9].includes(Number(n))));
+// Build geometry first using color roles. Determine visible area only after
+// rotation, mirror, and the existing date quarter have all been applied.
+function makePatternGeometry(rng,complexity,accent=false){
+  const p={colors:['base','main','accent'],rot:Math.floor(rng()*4),mirror:rng()<.5,layers:[],code:'',mode:'',dateQuarter:'date',complexity};
+  if(accent){
+    p.mode='mono';p.code=accentCodes[Math.floor(rng()*accentCodes.length)];p.quads=[...p.code].map(Number);
+    const eligible=p.quads.map((n,i)=>[5,7,9].includes(n)?i:-1).filter(i=>i>=0);
+    const accentIndex=eligible[Math.floor(rng()*eligible.length)];
+    p.quadColors=p.quads.map((_,i)=>i===accentIndex?'accent':'main');
+  }else if(complexity===0||(complexity===1&&rng()<.35)){
+    const whole=complexity===0?basicWhole:layeredWhole, i=Math.floor(rng()*whole.length);
+    p.mode='whole';p.code='whole-'+(complexity===0?i:i+basicWhole.length);
+    p.layers=whole[i].map((kind,j)=>({kind,color:j?'accent':'main'}));
   }else{
-    p.mode=draw<.77?'mono':'mixed';let choices=p.mode==='mono'?monoCodes:mixedCodes;
-    let code=choices[Math.floor(rng()*choices.length)];p.code=code;p.quads=[...code].map(Number);
-    p.quadColors=p.quads.map(()=>rng()<.36?colors[2]:colors[1]);
-    // A transition between different colors must never erase a required curve.
-    if(rng()<.5){p.quadColors=p.quads.map(()=>colors[1])}
-  }return p;
+    p.mode=complexity===1?'mono':'mixed';
+    const choices=complexity===1?orderlyCodes:intricateCodes;
+    p.code=choices[Math.floor(rng()*choices.length)];p.quads=[...p.code].map(Number);
+    // Intricate geometry needs fewer color boundaries, never more.
+    p.quadColors=p.quads.map(()=>complexity===1&&rng()<.25?'accent':'main');
+  }
+  return p;
 }
 function patternColorAt(p,x,y){
   if(p.dateQuarter&&x>=60&&y>=60&&(x-120)**2+(y-120)**2<=3600)return p.dateQuarter;
@@ -787,25 +824,7 @@ function patternColorAt(p,x,y){
   let inverse=state%2,kind=shapeKinds[Math.floor(state/2)-1];
   return contains(kind,qx,qy,60)?(inverse?a:b):(inverse?b:a);
 }
-// Preserve the geometric rules: select tiles whose existing lower-right
-// quadrant is already a single high-contrast color, not an overlaid date badge.
-const dateColors=[PATTERN_COLORS.forest,PATTERN_COLORS.violet,PATTERN_COLORS.berry];
-function dateFieldValid(p){
-  const c=patternColorAt(p,119.99,119.99);
-  if(!dateColors.includes(c))return false;
-  // Include margins and the complete digit area (quadrant interior).
-  for(let x of [60.01,70,80,90,100,110,119.99])
-    for(let y of [60.01,70,80,90,100,110,119.99])
-      if(patternColorAt(p,x,y)!==c)return false;
-  return true;
-}
-function fallbackDatePattern(rng,accent){
-  // Upper semicircle leaves the lower half as the original dark base.
-  // Accent days keep a green + accent pairing.
-  const bg=accent||dateColors[Math.floor(rng()*dateColors.length)];
-  const fg=weightedColor(rng,[bg,...(accent?[PATTERN_COLORS.ivory,PATTERN_COLORS.berry,PATTERN_COLORS.violet]:[])]);
-  return {colors:[bg,fg],rot:0,mirror:false,layers:[{kind:'half',color:fg}],code:'whole-1',mode:'whole'};
-}
+
 function patternSvg(p){
   let inside='<rect width="120" height="120" fill="'+p.colors[0]+'"/>';
   if(p.mode==='whole'){for(const l of p.layers)inside+=shapeSvg(l.kind,120,l.color)}
@@ -816,29 +835,184 @@ function patternSvg(p){
 }
 function patternEdge(p,side){const ep=.05;return [10,30,50,70,90,110].map(n=>side==='left'?patternColorAt(p,ep,n):side==='right'?patternColorAt(p,120-ep,n):side==='top'?patternColorAt(p,n,ep):patternColorAt(p,n,120-ep))}
 function edgeScore(a,b){let score=0;for(let i=0;i<a.length;i++){if(a[i]===b[i])score+=1.55;if(i>0&&(a[i]!==a[i-1])===(b[i]!==b[i-1]))score+=.28;}return score}
+
+const PATTERN_ROLES=['base','main','accent','date'];
+const SAMPLE_SIDE=24,geometryCache=new Map();
+function geometryInfo(p){
+  const k=p.code+'/'+p.rot+'/'+Number(p.mirror)+'/'+(p.quadColors||[]).join(',');
+  if(geometryCache.has(k))return geometryCache.get(k);
+  const sizes={base:0,main:0,accent:0,date:0},arc=[];
+  for(let j=0;j<SAMPLE_SIDE;j++)for(let i=0;i<SAMPLE_SIDE;i++){
+    const role=patternColorAt(p,(i+.5)*120/SAMPLE_SIDE,(j+.5)*120/SAMPLE_SIDE);
+    sizes[role]+=1/(SAMPLE_SIDE*SAMPLE_SIDE);
+  }
+  // Check outside of the date quarter's curved edge so its shape cannot be
+  // swallowed by an identically colored shape behind it.
+  for(let i=1;i<=9;i++){
+    const a=i*Math.PI/20;
+    arc.push(patternColorAt(p,120-61.5*Math.cos(a),120-61.5*Math.sin(a)));
+  }
+  const info={sizes,arc};if(geometryCache.size>=1000)geometryCache.delete(geometryCache.keys().next().value);geometryCache.set(k,info);return info;
+}
+function pairAffinity(a,b){
+  if(a===b)return 0;
+  if(VIVID.includes(a)&&VIVID.includes(b))return 0;
+  if((VIVID.includes(a)&&b===C.lime)||(VIVID.includes(b)&&a===C.lime))return 0;
+  if(VIVID.includes(a)||VIVID.includes(b))return .72;
+  if(a===C.lime||b===C.lime)return .9;
+  return 1.35;
+}
+function colorPattern(p,map){
+  const colored={...p,colors:p.colors.map(r=>map[r]),dateQuarter:map.date};
+  // Keep all actual fills in the palette for SVG rasterization/puzzle regions.
+  if(p.mode==='whole')colored.layers=p.layers.map(l=>({...l,color:map[l.color]}));
+  else colored.quadColors=p.quadColors.map(r=>map[r]);
+  return colored;
+}
+function paletteChoice(rng,theme,totals,remaining,three){
+  // Remaining budget steers the choice without making every tile contain all
+  // colors. The main pair retains its priority even in the final week.
+  const weight=c=>Math.pow(Math.max(.002,theme.targets[c]),.65)*(.6+Math.max(0,Math.min(2.4,(theme.targets[c]*(remaining.dayCount)-totals[c])/(remaining.days*Math.max(.025,theme.targets[c])))));
+  const first=pickWeighted(rng,DATE_COLORS,weight);
+  if(!three)return [C.ivory,first];
+  const candidates=theme.rank.filter(c=>c!==first&&pairAffinity(first,c)>0);
+  return [C.ivory,first,pickWeighted(rng,candidates,c=>weight(c)*pairAffinity(first,c))];
+}
+function colorsForGeometry(rng,p,info,palette,requiredAccent=null,baseOverride=null){
+  const date=pickWeighted(rng,palette.filter(c=>DATE_COLORS.includes(c)),()=>1);
+  const base=baseOverride||(rng()<.84?C.ivory:pickWeighted(rng,palette,c=>c===C.ivory?1.5:1));
+  if(requiredAccent&&VIVID.includes(base))return null;
+  const main=requiredAccent?(base===date?C.ivory:date):pickWeighted(rng,palette.filter(c=>c!==base),()=>1);
+  let accent;
+  if(requiredAccent)accent=requiredAccent;
+  else if(p.mode==='whole'&&p.layers.length>1)accent=pickWeighted(rng,palette.filter(c=>c!==main),()=>1);
+  else accent=pickWeighted(rng,palette.filter(c=>c!==base),()=>1);
+  const map={base,main,accent,date},area=Object.fromEntries(patternPalette.map(c=>[c,0]));
+  for(const r of PATTERN_ROLES)area[map[r]]+=info.sizes[r];
+  // A curve on a colored base should remain visible and the accent must
+  // actually be a small accent, measured after all occlusion.
+  if(area[C.ivory]<.19||area[C.ivory]>.81)return null;
+  if(patternPalette.some(c=>area[c]>SPACE_LIMITS[c]+.00001))return null;
+  if(VIVID.some(c=>area[c]>0&&(area[c]<.015||area[c]>.117)))return null;
+  if(requiredAccent&&area[requiredAccent]<.02)return null;
+  if(info.arc.filter(r=>map[r]!==date).length<7)return null;
+  const used=patternPalette.filter(c=>area[c]>.005);
+  if(used.length<2||used.length>3)return null;
+  if(p.mode==='whole'&&info.sizes.main<.035)return null;
+  if(p.mode==='whole'&&p.layers.length>1){
+    if(info.sizes.accent<.012||map.accent===map.main)return null;
+  }
+  // Reject colors that erase the actual motif, even if its bounding box is
+  // present. In quadrant patterns, both sides of every curve stay distinct.
+  if(p.mode!=='whole'&&p.quadColors.some((r,i)=>p.quads[i]>=2&&map[r]===base))return null;
+  return {pattern:colorPattern(p,map),area,used};
+}
 function monthPatterns(y,m){
   const id=y+'-'+m;if(patternCache.has(id))return patternCache.get(id);
   const count=new Date(y,m+1,0).getDate(),start=new Date(y,m,1).getDay(),slots=new Map(),days=new Map();
-  // A few seeded accent days keep the vivid purple and berry palette visible.
-  const accentRng=seededRandom(seedHash('KOKENOWA/accents/'+y+'/'+m)),order=Array.from({length:count},(_,i)=>i+1);
-  for(let i=order.length-1;i>0;i--){let j=Math.floor(accentRng()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
-  const accentDays=new Map(order.slice(0,Math.round(count*.18)).map((d,i)=>[d,i%2?PATTERN_COLORS.berry:PATTERN_COLORS.violet]));
-  for(let d=1;d<=count;d++){let pos=start+d-1,left=pos%7===0?null:slots.get(pos-1),top=slots.get(pos-7),rng=seededRandom(seedHash('KOKENOWA/pattern/v2/'+y+'/'+m+'/'+d)),best=null,bestScore=-Infinity;
-    for(let i=0;i<72;i++){let accent=accentDays.get(d),p=makePattern(rng,accent),score=rng()*3.5;
-      if(!dateFieldValid(p))continue;
-      if(accent){let hits=0,greens=0;for(let a=10;a<120;a+=20)for(let b=10;b<120;b+=20){let c=patternColorAt(p,a,b);if(c===accent)hits++;if(patternPalette.slice(0,4).includes(c))greens++}if(!hits||!greens)score-=30;else score+=Math.min(hits,10)*.12;}
-      if(left){score+=edgeScore(patternEdge(left,'right'),patternEdge(p,'left'));if(left.code===p.code)score-=4}
-      if(top){score+=edgeScore(patternEdge(top,'bottom'),patternEdge(p,'top'));if(top.code===p.code)score-=4}
-      if(p.colors.includes(PATTERN_COLORS.violet)&&p.colors.includes(PATTERN_COLORS.berry))score-=1.2;
-      if(score>bestScore){best=p;bestScore=score}
-    }
-    if(!best)best=fallbackDatePattern(rng,accentDays.get(d));
-    slots.set(pos,best);days.set(d,best)
+  const theme=monthTheme(y,m),totals=Object.fromEntries(patternPalette.map(c=>[c,0]));
+  const remainingComplexity=[Math.round(count*.6),Math.round(count*.3),0];remainingComplexity[2]=count-remainingComplexity[0]-remainingComplexity[1];
+  // Scatter four small accent opportunities (three of the more compatible
+  // accent, one of the less compatible). No touching accent days.
+  const accentDays=new Map(),accentRng=seededRandom(seedHash('WARDIAN/accents/v3/'+y+'/'+m));
+  const unordered=Array.from({length:count},(_,i)=>i+1);
+  for(let i=unordered.length-1;i>0;i--){const j=Math.floor(accentRng()*(i+1));[unordered[i],unordered[j]]=[unordered[j],unordered[i]]}
+  for(const d of unordered){
+    if([...accentDays.keys()].some(n=>Math.abs(n-d)===1||Math.abs(n-d)===7))continue;
+    accentDays.set(d,theme.rank[accentDays.size===3?5:4]);if(accentDays.size===4)break;
   }
-  // Preserve every existing tile selection, then replace only its date quadrant
-  // with the same upper-left quarter circle. Independent seeded colors keep dates stable.
-  const quarterColors=[PATTERN_COLORS.forest,PATTERN_COLORS.green,PATTERN_COLORS.teal,PATTERN_COLORS.violet,PATTERN_COLORS.berry];
-  for(const [d,p] of days){const base=patternColorAt(p,119.99,119.99),choices=quarterColors.filter(c=>c!==base),rng=seededRandom(seedHash('WARDIAN/date-quarter/'+y+'/'+m+'/'+d));days.set(d,{...p,dateQuarter:choices[Math.floor(rng()*choices.length)]})}
+  let threeLeft=Math.round(count*(theme.rank[2]===C.lime?.40:.33));
+  const codeUses=new Map();
+  for(let d=1;d<=count;d++){
+    const pos=start+d-1,left=pos%7===0?null:slots.get(pos-1),top=slots.get(pos-7);
+    const neighbors=[left,top].filter(Boolean),rng=seededRandom(seedHash('WARDIAN/pattern/v3/'+y+'/'+m+'/'+d));
+    const requiredAccent=accentDays.get(d),futureAccents=[...accentDays.keys()].filter(n=>n>d).length;
+    const levels=[0,1,2].filter(i=>remainingComplexity[i]>(i===1?futureAccents:0)&&(i!==2||!neighbors.some(n=>n.pattern.complexity===2)));
+    const requested=requiredAccent?1:pickWeighted(rng,levels.length?levels:[0,1],i=>Math.max(1,remainingComplexity[i]-(i===1?futureAccents:0)));
+    const wantThree=!!requiredAccent||(threeLeft>futureAccents&&rng()<Math.min(1,(threeLeft-futureAccents)/(Math.max(1,count-d+1-futureAccents)))*[1.3,1,.38][requested]);
+    let best=null,bestScore=-Infinity;
+    const vividNeighbor=neighbors.some(n=>VIVID.some(c=>n.area[c]>.005));
+    for(let i=0;i<64;i++){
+      const complexity=requiredAccent||i<54?requested:0;
+      const geom=makePatternGeometry(rng,complexity,!!requiredAccent),info=geometryInfo(geom);
+      for(let attempt=0;attempt<3;attempt++){
+        const three=requiredAccent||wantThree;
+        const palette=requiredAccent
+          ?[C.ivory,paletteChoice(rng,theme,totals,{dayCount:count,days:count-d+1},false)[1],requiredAccent]
+          :paletteChoice(rng,theme,totals,{dayCount:count,days:count-d+1},three);
+        // Off-theme accents are reserved for their planned small motifs.
+        if(!requiredAccent&&palette.some(c=>VIVID.includes(c)))continue;
+        const candidate=colorsForGeometry(rng,geom,info,palette,requiredAccent);
+        if(!candidate)continue;
+        const {pattern:p,area,used}=candidate;
+        if(vividNeighbor&&VIVID.some(c=>area[c]>.005))continue;
+        if(requiredAccent&&!used.includes(requiredAccent))continue;
+        if(!requiredAccent&&used.length!==(wantThree?3:2)&&i<54)continue;
+        if(neighbors.some(n=>n.pattern.code===p.code))continue;
+        // Minimize monthly color-budget error. Targets stay soft so shape and
+        // legibility constraints can take precedence.
+        let score=rng()*1.35-(complexity===requested?0:3)-(used.length===(wantThree?3:2)?0:5);
+        for(const c of patternPalette){
+          const prev=totals[c]-theme.targets[c]*(d-1),next=prev+area[c]-theme.targets[c];
+          score-=10*(next*next-prev*prev);
+        }
+        // Ivory should remain visually dominant; strong colors have a lower
+        // preferred area even before the hard limit is reached.
+        score+=.8*area[C.ivory]-.45*area[C.forest];
+        // Keep all five large motifs in rotation; do not let the easy-to-color
+        // crescent take over an otherwise well-balanced month.
+        score-=1.55*(codeUses.get(p.code)||0);
+        score-=Math.max(0,used.length-2)*[.08,.22,.65][complexity];
+        if(left)score+=.16*edgeScore(patternEdge(left.pattern,'right'),patternEdge(p,'left'));
+        if(top)score+=.16*edgeScore(patternEdge(top.pattern,'bottom'),patternEdge(p,'top'));
+        for(const n of neighbors){
+          const overlap=used.filter(c=>n.used.includes(c)).length;
+          if(overlap===1)score-=.35;
+          if(used.length===n.used.length&&overlap===used.length)score-=.12;
+          if(complexity===2&&n.pattern.complexity===2)score-=4;
+        }
+        if(score>bestScore){best=candidate;bestScore=score}
+      }
+    }
+    // Rare exhausted candidate sets: search actual legal geometry rather than
+    // throwing on a valid month or silently dropping the date/area rules.
+    if(!best&&requiredAccent&&!vividNeighbor){
+      outer:for(const code of accentCodes)for(let rot=0;rot<4;rot++)for(const mirror of [false,true]){
+        if(neighbors.some(n=>n.pattern.code===code))continue;
+        const quads=[...code].map(Number);
+        for(let idx=0;idx<4;idx++)if([5,7,9].includes(quads[idx])){
+          const g={colors:['base','main','accent'],rot,mirror,layers:[],mode:'mono',code,quads,quadColors:quads.map((_,i)=>i===idx?'accent':'main'),dateQuarter:'date',complexity:1};
+          const info=geometryInfo(g);
+          for(const c of theme.rank.filter(c=>DATE_COLORS.includes(c)))for(const base of [C.ivory,c]){
+            best=colorsForGeometry(rng,g,info,[C.ivory,c,requiredAccent],requiredAccent,base);
+            if(best)break outer;
+          }
+        }
+      }
+    }
+    if(!best){
+      const fallback=[];
+      for(let kind=0;kind<basicWhole.length;kind++)for(let rot=0;rot<4;rot++){
+        const g={colors:['base','main','accent'],rot,mirror:false,layers:[{kind:basicWhole[kind][0],color:'main'}],mode:'whole',code:'whole-'+kind,dateQuarter:'date',complexity:0};
+        const info=geometryInfo(g);
+        for(const c of theme.rank.filter(c=>DATE_COLORS.includes(c)))for(const base of [C.ivory,c]){
+          const candidate=colorsForGeometry(rng,g,info,[C.ivory,c],null,base);
+          if(candidate)fallback.push(candidate);
+        }
+      }
+      // Prefer variation and the month's main colors even in fallback.
+      fallback.sort((a,b)=>{
+        const quality=x=>(neighbors.some(n=>n.pattern.code===x.pattern.code)?-100:0)-(codeUses.get(x.pattern.code)||0)-theme.rank.indexOf(x.pattern.dateQuarter)*.5;
+        return quality(b)-quality(a);
+      });
+      best=fallback[0]||null;
+    }
+    if(!best)throw Error('WARDIAN pattern palette exhausted');
+    remainingComplexity[best.pattern.complexity]--;if(best.used.length===3)threeLeft--;
+    for(const c of patternPalette)totals[c]+=best.area[c];
+    codeUses.set(best.pattern.code,(codeUses.get(best.pattern.code)||0)+1);
+    slots.set(pos,best);days.set(d,best.pattern);
+  }
   if(patternCache.size>=36)patternCache.delete(patternCache.keys().next().value);patternCache.set(id,days);return days;
 }
 
