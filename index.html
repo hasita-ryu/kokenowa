@@ -363,7 +363,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <label class="field">制作日<input id="dateInput" type="date" required></label>
     <div class="field"><div class="photo-label">写真 <span id="photoCount"></span></div>
       <div id="preview" class="photo-grid" hidden></div>
-      <label class="upload" for="photo"><div class="uptext"><span data-icon="camera"></span><div>写真を追加</div><small>複数枚選択できます</small></div></label>
+      <label class="upload" for="photo"><div class="uptext"><span data-icon="camera"></span><div>写真を追加</div><small>最大3枚まで選択できます</small></div></label>
       <input id="photo" type="file" accept="image/*" multiple hidden>
     </div>
     <label class="field">制作メモ<textarea id="memo" maxlength="3000" placeholder="今日作った苔テラリウムについて"></textarea></label>
@@ -779,7 +779,7 @@ function openPhotoViewer(photos,i,record=null){
   renderPhotoViewer();
   if(!$('photoDialog').open)$('photoDialog').showModal();
 }
-function openRecordDetail(r){openPhotoViewer(photosOf(r),0,r)}
+
 function movePhoto(delta){const next=galleryIndex+delta;if(next>=0&&next<galleryPhotos.length){galleryIndex=next;renderPhotoViewer()}}
 $('photoPrev').onclick=()=>movePhoto(-1);
 $('photoNext').onclick=()=>movePhoto(1);
@@ -828,7 +828,7 @@ function recordHero(date,photos){
   const hero=el('div','record-hero'),d=fromKey(date);
   const makeImage=(cls,idx)=>{
     if(!photos[idx]){const blank=el('div','record-photo '+cls+' empty-photo');blank.setAttribute('aria-hidden','true');return blank}
-    const b=el('button','record-photo '+cls);b.type='button';b.setAttribute('aria-label','制作写真 '+(idx+1)+' を拡大');b.onclick=()=>openPhotoViewer(photos,idx);const img=photoImage(photos[idx],idx);img.loading='eager';b.append(img);return b;
+    const b=el('button','record-photo '+cls);b.type='button';b.setAttribute('aria-label','制作写真 '+(idx+1)+' を拡大');b.onclick=()=>openPhotoViewer(photos.slice(0,3),idx);const img=photoImage(photos[idx],idx);img.loading='eager';b.append(img);return b;
   };
   hero.append(makeImage('main',0),makeImage('detail-cut',1),makeImage('third-cut',2));
   for(const c of ['rm-lime','rm-teal','rm-leaf']){const m=el('span','record-motif '+c);m.setAttribute('aria-hidden','true');hero.append(m)}
@@ -838,7 +838,7 @@ function recordHero(date,photos){
 function recordFooter(r){
   const footer=el('div','record-footer');
   for(const c of ['fm1','fm2','fm3']){const m=el('span',c);m.setAttribute('aria-hidden','true');footer.append(m)}
-  const link=el('button','moss-link');link.type='button';link.append(el('span','','詳細'),el('span','moss-arrow','→'));link.onclick=()=>openRecordDetail(r);footer.append(link);
+  const link=el('button','moss-link');link.type='button';link.append(el('span','','使用した苔'),el('span','moss-arrow','→'));link.onclick=()=>openMossDetail(r);footer.append(link);
   return footer
 }
 let dayRecordId=null,dayMemoObserver=null;
@@ -893,7 +893,7 @@ function openDay(date,recordId=null){
 function updatePreview(){
   const p=$('preview');p.replaceChildren();p.hidden=!photoData.length;
   p.className='photo-grid'+(photoData.length===1?' single':'');
-  $('photoCount').textContent=photoData.length+'枚';
+  $('photoCount').textContent=photoData.length+' / 3枚';
   photoData.forEach((src,i)=>{
     let frame=el('div','photo-frame'),btn=el('button','photo-remove');btn.type='button';
     btn.setAttribute('aria-label','写真'+(i+1)+'を削除');btn.innerHTML=icon('x');
@@ -917,6 +917,7 @@ $('editor').addEventListener('cancel',e=>{e.preventDefault();returnToDay()});
 async function resizePhoto(file){let url=URL.createObjectURL(file);try{let img=new Image();img.src=url;await img.decode();let scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));let ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.86)}finally{URL.revokeObjectURL(url)}}
 $('photo').onchange=async()=>{
   const files=[...$('photo').files];$('photo').value='';if(!files.length||busy)return;
+  if(photoData.length+files.length>3){toast('写真は最大3枚まで登録できます');return}
   busy=true;$('saveRecord').disabled=true;$('photo').disabled=true;$('deleteRecord').disabled=true;
   let failures=0;
   try{for(let file of files){try{photoData.push(await resizePhoto(file))}catch(e){failures++}}updatePreview();
@@ -925,6 +926,7 @@ $('photo').onchange=async()=>{
 };
 $('recordForm').onsubmit=async e=>{
   e.preventDefault();if(busy||!isAdmin)return;
+  if(photoData.length>3){toast('写真を3枚以下にしてください');return}
   let date=$('dateInput').value;if(date>todayKey()){toast('今日以前の日付を選んでください');return}
   let rec={id:editing?.id||crypto.randomUUID?.()||String(Date.now())+'-'+Math.random(),date,moss:selectedMoss().join('、'),memo:$('memo').value.trim(),photos:[...photoData],created:editing?.created||Date.now(),updated:Date.now()};
   busy=true;$('saveRecord').disabled=true;$('deleteRecord').disabled=true;
