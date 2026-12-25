@@ -730,7 +730,7 @@ function seededRandom(seed){let a=seed;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.
 const shapeKinds=['triangle','quarter','lens','circle'];
 function canonicalPattern(a){let codes=[];for(let k=0;k<4;k++){let p=a.map((_,i)=>a[(i+k)%4]),q=[p[0],p[3],p[2],p[1]];codes.push(p.join(''),q.join(''),p.map(v=>v^1).join(''),q.map(v=>v^1).join(''))}return codes.sort()[0]}
 const baseCodes=new Set();
-for(let i=0;i<10000;i++){let a=String(i).padStart(4,'0').split('').map(Number);if(a.some(n=>n>=4))baseCodes.add(canonicalPattern(a))}
+for(let i=0;i<10000;i++){let a=String(i).padStart(4,'0').split('').map(Number);if(a.some(n=>n>=4)&&!a.some(n=>n===2||n===3))baseCodes.add(canonicalPattern(a))}
 const patternCodes=[...baseCodes].sort();
 const monoCodes=patternCodes.filter(p=>new Set([...p].filter(n=>Number(n)>=2).map(n=>Math.floor(Number(n)/2))).size===1);
 const mixedCodes=patternCodes.filter(p=>!monoCodes.includes(p));
@@ -788,7 +788,7 @@ function pickWeighted(rng,items,weight){
   let n=rng()*total;for(let i=0;i<items.length;i++){n-=weights[i];if(n<0)return items[i]}return items[items.length-1];
 }
 const basicWhole=[['circle'],['half'],['quarter'],['lens'],['halfLens']];
-const layeredWhole=[['quarter','triangle'],['triangle','lens'],['halfDown','dot']];
+const layeredWhole=[['halfDown','dot']];
 const orderlyCodes=monoCodes.filter(c=>[...c].filter(n=>Number(n)>=2).length>=2);
 const intricateCodes=mixedCodes.filter(c=>[...c].filter(n=>Number(n)>=2).length>=3);
 const accentCodes=orderlyCodes.filter(c=>[...c].some(n=>[5,7,9].includes(Number(n))));
@@ -852,7 +852,9 @@ function geometryInfo(p){
     const a=i*Math.PI/20;
     arc.push(patternColorAt(p,120-61.5*Math.cos(a),120-61.5*Math.sin(a)));
   }
-  const info={sizes,arc};if(geometryCache.size>=1000)geometryCache.delete(geometryCache.keys().next().value);geometryCache.set(k,info);return info;
+  const raw={...p,dateQuarter:null},under=new Set();
+  for(let j=0;j<24;j++)for(let i=0;i<24;i++){const x=60+(i+.5)*2.5,y=60+(j+.5)*2.5;if((x-120)**2+(y-120)**2<3600)under.add(patternColorAt(raw,x,y));}
+  const info={sizes,arc,under:[...under]};if(geometryCache.size>=1000)geometryCache.delete(geometryCache.keys().next().value);geometryCache.set(k,info);return info;
 }
 function pairAffinity(a,b){
   if(a===b)return 0;
@@ -887,7 +889,9 @@ function colorsForGeometry(rng,p,info,palette,requiredAccent=null,baseOverride=n
   if(requiredAccent)accent=requiredAccent;
   else if(p.mode==='whole'&&p.layers.length>1)accent=pickWeighted(rng,palette.filter(c=>c!==main),()=>1);
   else accent=pickWeighted(rng,palette.filter(c=>c!==base),()=>1);
-  const map={base,main,accent,date},area=Object.fromEntries(patternPalette.map(c=>[c,0]));
+  const map={base,main,accent,date};
+  if(new Set(info.under.map(r=>map[r])).size!==1)return null;
+  const area=Object.fromEntries(patternPalette.map(c=>[c,0]));
   for(const r of PATTERN_ROLES)area[map[r]]+=info.sizes[r];
   // A curve on a colored base should remain visible and the accent must
   // actually be a small accent, measured after all occlusion.
