@@ -598,6 +598,9 @@ body.view-transitioning :is(#calendarView,#worksView,#cornerMenu){pointer-events
 #daySheet>.modalhead .iconbtn:focus-visible{outline:2px solid var(--paper);outline-offset:-5px}
 /* Keep the close control visually independent on the day sheet. */
 #dayRecords>.day-record .rm-teal{display:none}
+/* No focus/selection outlines on interactive controls; preserve keyboard operation. */
+button:focus,button:focus-visible,input:focus,input:focus-visible,textarea:focus,textarea:focus-visible,select:focus,select:focus-visible,a:focus,a:focus-visible,[tabindex]:focus,[tabindex]:focus-visible{outline:none!important;box-shadow:none!important}
+.editor-card-wrap:has(#dateInput:focus-visible) #editCard .record-date{outline:none!important;box-shadow:none!important}
 </style>
 </head>
 <body>
