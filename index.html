@@ -460,7 +460,7 @@ body{background:#fff}
   <div id="cornerActions" inert aria-hidden="true">
     <button type="button" class="corner-item" id="newTop" hidden><span>記録を追加</span><span data-icon="plus"></span></button>
     <button type="button" class="corner-item" id="settings"><span id="settingsMenuLabel">管理者ログイン</span><span data-icon="settings"></span></button>
-    <button type="button" class="corner-item" id="switchWorks"><span id="switchWorksLabel">WORKS</span><span id="switchWorksIcon" data-icon="gallery"></span></button>
+    <button type="button" class="corner-item" id="switchWorks"><span id="switchWorksLabel">制作一覧</span><span id="switchWorksIcon" data-icon="gallery"></span></button>
   </div>
 </div>
 <dialog id="dayDialog" aria-labelledby="dayTitle"><div id="daySheet">
@@ -1009,7 +1009,7 @@ function renderWorks(){
 function setWorksView(show){
   showingWorks=show;
   $('calendarView').hidden=show;$('worksView').hidden=!show;
-  $('switchWorksLabel').textContent=show?'CALENDAR':'WORKS';
+  $('switchWorksLabel').textContent=show?'カレンダー':'制作一覧';
   $('switchWorksIcon').innerHTML=icon(show?'calendar':'gallery');
   if(show)renderWorks();else clearWorks();
   window.scrollTo(0,0);
