@@ -827,11 +827,37 @@ function patternColorAt(p,x,y){
   return contains(kind,qx,qy,60)?(inverse?a:b):(inverse?b:a);
 }
 
+// Compose each color into a single compound path so adjacent quadrants of
+// the same color are painted once, not antialiased as separate SVG objects.
+function quadrantPath(kind,i){
+  const pt=(x,y)=>{const [u,v]=quarterRotate(x,y,i);return (u+60)+' '+(v+60)};
+  const M=(x,y)=>'M'+pt(x,y),L=(x,y)=>'L'+pt(x,y),A=(r,x,y)=>'A'+r+' '+r+' 0 0 1 '+pt(x,y);
+  switch(kind){
+    case 'full':return M(0,0)+L(60,0)+L(60,60)+L(0,60)+'Z';
+    case 'triangle':return M(0,0)+L(60,0)+L(0,60)+'Z';
+    case 'quarter':return M(0,0)+L(60,0)+A(60,0,60)+'Z';
+    case 'lens':return M(0,0)+A(60,60,60)+A(60,0,0)+'Z';
+    case 'circle':return M(60,30)+A(30,0,30)+A(30,60,30)+'Z';
+    default:return '';
+  }
+}
 function patternSvg(p){
   let inside='<rect width="120" height="120" fill="'+p.colors[0]+'"/>';
   if(p.mode==='whole'){for(const l of p.layers)inside+=shapeSvg(l.kind,120,l.color)}
-  else for(let i=0;i<4;i++){let s=p.quads[i],a=p.colors[0],b=p.quadColors[i],inv=s%2;
-    inside+='<g transform="translate(60 60) rotate('+(i*90)+')">'+shapeSvg('full',60,s<2?(s===0?a:b):(inv?b:a))+(s<2?'':shapeSvg(shapeKinds[Math.floor(s/2)-1],60,inv?a:b))+'</g>';
+  else {
+    const regions=new Map(),add=(c,path)=>regions.set(c,(regions.get(c)||'')+path);
+    // Pixel-snapped backing prevents a neutral hairline between different
+    // colors; continuous compound fills above it retain smooth curved edges.
+    for(let i=0;i<4;i++){
+      const s=p.quads[i],a=p.colors[0],b=p.quadColors[i],inv=s%2;
+      const backing=s<2?(s===0?a:b):(inv?b:a);
+      const full=quadrantPath('full',i);
+      inside+='<path d="'+full+'" fill="'+backing+'" shape-rendering="crispEdges"/>';
+      if(s<2||a===b){add(backing,full);continue;}
+      const shape=quadrantPath(shapeKinds[Math.floor(s/2)-1],i);
+      add(backing,full+shape);add(inv?a:b,shape);
+    }
+    for(const [color,path] of regions)inside+='<path d="'+path+'" fill="'+color+'" fill-rule="evenodd"/>';
   }
   return '<svg class="day-pattern" viewBox="0 0 120 120" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="rotate('+(p.rot*90)+' 60 60)">'+(p.mirror?'<g transform="translate(120 0) scale(-1 1)">':'')+inside+(p.mirror?'</g>':'')+'</g>'+(p.dateQuarter?'<path d="M120 120 H60 A60 60 0 0 1 120 60 Z" fill="'+p.dateQuarter+'"/>':'')+'</svg>';
 }
